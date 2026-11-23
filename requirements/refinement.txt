@@ -1,0 +1,9 @@
+tensorflow==2.21.0
+tf-keras==2.21.0
+POT==0.9.7
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.18.0
+scikit-learn==1.9.0
+h5py==3.14.0
+anndata==0.13.2

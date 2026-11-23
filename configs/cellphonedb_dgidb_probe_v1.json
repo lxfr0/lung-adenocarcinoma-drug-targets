@@ -1,0 +1,22 @@
+{
+  "source_run": "results/biology/cellphonedb_dgidb_v1",
+  "target": "TGFBR1",
+  "agent": "SB-431542",
+  "dgidb_drug_concept": "iuphar.ligand:8216",
+  "cellphonedb_interaction_id": "CPI-SC0DABCC4B5",
+  "cellphonedb_pair": "TGFB1_TGFbeta_receptor1",
+  "mechanism": "ATP-competitive ALK5/TGFBR1 inhibitor and research probe with activity on related kinases",
+  "mechanism_source": "https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId=8216&tab=biology",
+  "structural_publication": "https://doi.org/10.1016/j.cellsig.2011.09.027",
+  "selection": "TGFBR1 was the remaining source-reviewed small-molecule target without an exact experimental complex in the starting inventory. Galunisertib graph-exact chemical-component search returned no RCSB hit. The fresh exact TGFBR1/SB-431542 claim had a 1.70 A human cognate co-crystal and direct pharmacology, so this compound was selected as an additional research probe before its pose metrics were generated.",
+  "pair": {
+    "id": "TGFBR1_sb431542_3TZM",
+    "target": "TGFBR1",
+    "drug": "SB-431542",
+    "pdb_id": "3TZM",
+    "chain": "A",
+    "ligand": "085",
+    "ligand_residue": 1,
+    "run_docking": true
+  }
+}

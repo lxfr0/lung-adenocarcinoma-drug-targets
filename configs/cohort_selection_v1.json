@@ -1,0 +1,21 @@
+{
+  "version": "1",
+  "status": "preprocessing_release_only",
+  "selected_without_expression_association_testing": true,
+  "discovery_study": "Kim_Lee_2020",
+  "discovery_samples": ["LUNG_T06", "LUNG_T08", "LUNG_T09", "LUNG_T18", "LUNG_T19", "LUNG_T20", "LUNG_T25", "LUNG_T28", "LUNG_T30", "LUNG_T31", "LUNG_T34"],
+  "subtype": "lung adenocarcinoma",
+  "origin": "tumor_primary",
+  "treatment_evidence": "GSE131907 overall design: eleven surgical tumor samples collected without prior treatment",
+  "treatment_source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131907",
+  "sample_mapping_source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3827125",
+  "count_input": "LuCA layers/count, original study provides UMI data; direct original-matrix equivalence not yet tested",
+  "luad_validation_reserved_studies": ["He_Fan_2021", "Laughney_Massague_2020"],
+  "luad_advanced_generalization_reserved_studies": ["Wu_Zhou_2021"],
+  "lusc_discovery_candidate_studies": ["Wu_Zhou_2021"],
+  "all_other_studies": "unassigned_or_excluded_per_cohort_rules",
+  "validation_release": false,
+  "differential_expression_release": false,
+  "qc": {"min_genes": 200, "max_mito_fraction": 0.2, "normalization_target": 10000},
+  "qc_limitations": "Atlas gene universe is already filtered and contains no mitochondrial genes. Mitochondrial QC is unavailable; metadata zeros are not evidence of low mitochondrial fraction. Basic gene-count filtering only; no fresh doublet detection. Production QC incomplete."
+}

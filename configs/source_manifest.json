@@ -1,0 +1,20 @@
+[
+  {
+    "path": "data/raw/Thienpont_Tumors_52k_v4_R_fixed.loom",
+    "bytes": 702005373,
+    "sha256": "1e23119913a18003c77d59f64750af9e6dc9d7006247d9cca8c3b1b2a7c82f5f",
+    "status": "sha256_verified"
+  },
+  {
+    "path": "data/processed/lung_preprocessed.h5ad",
+    "bytes": 1190533798,
+    "sha256": "3cb23caef17bd2c91967221cbd8431db15799e19aae4add2a652eab74d6bc648",
+    "status": "sha256_verified"
+  },
+  {
+    "path": "data/raw/lung_cancer_raw.h5ad",
+    "bytes": 12897594282,
+    "sha256": "83df80f7a3a160a510be760ab94f88a5c8bf553736dbb4df47ce9832ac54f395",
+    "status": "sha256_verified"
+  }
+]

@@ -1,0 +1,25 @@
+# Input matrices and analysis products are written locally by the stage scripts.
+/data/
+/results/
+/tmp/
+/archive/
+/tools/
+/docs/*_results.md
+/docs/*_results.html
+/docs/original_count_benchmark_v2.md
+/docs/exploratory_priorities_v2.md
+/docs/biological_interpretation_and_targets_v1.md
+/docs/lung_analysis_results_v1.html
+/docs/drug_target_followup_v2.*
+*.h5ad
+*.loom
+*.pse
+__pycache__/
+*.py[cod]
+.venv*/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.env

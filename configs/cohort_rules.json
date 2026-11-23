@@ -1,0 +1,31 @@
+{
+  "version": "0.2",
+  "status": "exploratory_analysis_active",
+  "exploratory_policy": "configs/exploratory_analysis_policy_v2.json",
+  "significance_required_for_exploratory_followup": false,
+  "limited_replication_config": "configs/validation_metadata_v1.json",
+  "limited_replication_result": "no_candidate_met_all_predefined_criteria",
+  "primary_origin": "tumor_primary",
+  "primary_subtypes": ["lung adenocarcinoma", "squamous cell lung carcinoma"],
+  "unspecified_nsclc": "separate_exploratory_group",
+  "external_validation_excluded_studies": ["Lambrechts_Thienpont_2018"],
+  "count_model_excluded_datasets_pending_provenance": ["Guo_Zhang_2018", "Maynard_Bivona_2020"],
+  "split_unit": "study_then_donor",
+  "inferential_unit": "donor",
+  "stage_policy": "within_subtype_adjustment_and_sensitivity_when_estimable",
+  "region_policy": "paired_within_donor_when_annotations_verified",
+  "unknown_treatment_policy": "retain_unknown_do_not_label_untreated",
+  "integration_fit_on_validation": false,
+  "discovery_released": true,
+  "discovery_scope": "exploratory_state_marker_communication_and_target_prioritization",
+  "external_validation_released": true,
+  "external_validation_scope": "provisional_atlas_replication_and_explicitly_labeled_exploratory_followup",
+  "confirmatory_validation_complete": false,
+  "open_provenance_questions_not_global_exploration_gates": [
+    "dataset_specific_count_provenance_for_fractional_luca_count_layer",
+    "primary_source_donor_and_sample_crosswalk",
+    "treatment_metadata_review",
+    "cross_study_donor_reuse_review",
+    "donor_counts_support_subtype_specific_design"
+  ]
+}

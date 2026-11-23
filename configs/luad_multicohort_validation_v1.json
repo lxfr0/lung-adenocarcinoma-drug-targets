@@ -1,0 +1,45 @@
+{
+  "planned_studies": 10,
+  "primary_endpoint": "Study-paired difference in cell-type silhouette, GenoRefine minus Scanorama",
+  "seed": 42,
+  "eligible_tissue": "Human primary lung adenocarcinoma tumor",
+  "minimum_donors": 3,
+  "minimum_cells_per_donor": 100,
+  "minimum_cells_per_cohort": 1500,
+  "max_cells_for_embedding": 40000,
+  "minimum_detected_genes": 200,
+  "maximum_mitochondrial_fraction": 0.2,
+  "n_highly_variable_genes": 2000,
+  "silhouette_sample_size": 3000,
+  "reference_label": "Published major cell type or independently curated reference annotation, recorded per study",
+  "minimum_cells_per_communication_group": 10,
+  "minimum_endpoint_detection_fraction": 0.1,
+  "minimum_donor_recurrence_fraction": 0.6666666666666666,
+  "minimum_frozen_gene_universe_coverage": 0.90,
+  "fixed_edges": [
+    {
+      "edge": "CXCL12_CXCR4",
+      "id": "CPI-SS0A28DCA72",
+      "sender": "Stromal",
+      "ligand": "CXCL12",
+      "receiver": "T",
+      "receptor": ["CXCR4"],
+      "t_states": [0, 1, 2, 3, 4, 5, 6, 7],
+      "target": "CXCR4",
+      "agent": "Mavorixafor",
+      "pdb": "8ZPM"
+    },
+    {
+      "edge": "TGFB1_TGFBR1_TGFBR2",
+      "id": "CPI-SC0DABCC4B5",
+      "sender": "T",
+      "ligand": "TGFB1",
+      "receiver": "Myeloid",
+      "receptor": ["TGFBR1", "TGFBR2"],
+      "t_states": [0, 1, 2, 3, 4, 5, 6],
+      "target": "TGFBR1",
+      "agent": "SB-431542",
+      "pdb": "3TZM"
+    }
+  ]
+}

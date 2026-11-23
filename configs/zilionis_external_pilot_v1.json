@@ -1,0 +1,25 @@
+{
+  "scope": "Independent single-cohort seed-42 pilot of the Scanorama refinement contrast",
+  "series": "GSE127465",
+  "metadata": "GSE127465_human_cell_metadata_54773x25.tsv.gz",
+  "untreated_luad_libraries": {
+    "p3t1": "GSM3635288",
+    "p3t2": "GSM3635289",
+    "p3t3": "GSM3635290",
+    "p4t1": "GSM3635292",
+    "p4t2": "GSM3635293",
+    "p4t3": "GSM3635294",
+    "p5t1": "GSM3635296",
+    "p5t2": "GSM3635297",
+    "p6t1": "GSM3635298",
+    "p6t2": "GSM3635299",
+    "p7t1": "GSM3635301",
+    "p7t2": "GSM3635302"
+  },
+  "seed": 42,
+  "min_detected_genes": 200,
+  "max_mitochondrial_fraction": 0.2,
+  "n_highly_variable_genes": 2000,
+  "silhouette_sample_size": 3000,
+  "reference_label": "Published Major cell type with patient-specific categories combined as one label"
+}

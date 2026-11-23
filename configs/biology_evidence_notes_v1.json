@@ -1,0 +1,20 @@
+{
+  "clinical_counterevidence": {
+    "IDO1": {
+      "note": "Epacadostat plus pembrolizumab did not improve progression-free or overall survival in the ECHO-301 melanoma trial; this is counterevidence to assuming IDO1 inhibition will improve checkpoint therapy, not a direct test of this lung-state hypothesis.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/31221619/"
+    },
+    "TIGIT": {
+      "note": "SKYSCRAPER-01 did not demonstrate a statistically significant progression-free or overall survival benefit from adding tiragolumab to atezolizumab in previously untreated PD-L1-high advanced NSCLC. Retain as a mechanistic comparator with negative clinical evidence, not a newly proven treatment.",
+      "source": "https://ascopubs.org/doi/10.1200/JCO-25-02777"
+    }
+  },
+  "annotation_reviews": {
+    "scanorama_genorefine|Myeloid_7": "Mixed dendritic-cell labels with a strong LAMP3/FSCN1/CCR7/IDO1 migratory program and a cDC1 component; do not treat as a pure cDC1 population.",
+    "scanorama_genorefine|Myeloid_5": "Macrophage-labeled state with weak differential matching to the cDC2 panel; a cDC2 identity is unresolved.",
+    "scanorama_genorefine|T_NK_7": "Rare CD4-labeled mixed-marker state. IL2RA/TNFRSF18 enrichment alone does not establish Treg identity; FOXP3 is not positively enriched in this comparison.",
+    "scanorama_genorefine|B_plasma_6": "Rare B/plasma-lineage state with cytoskeletal and NKG7 markers; mixed identity, ambient RNA and doublets remain plausible.",
+    "scanorama_genorefine|Mast_2": "Mast-labeled state with weak differential mast-marker support and SFTPB among top markers; epithelial ambient RNA or a mixture remains possible."
+  },
+  "interpretation": "Program panels are project-curated annotation aids informed by lung reference literature, not exact published gene sets. Annotation notes never remove a state from exploration."
+}

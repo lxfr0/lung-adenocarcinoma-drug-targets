@@ -1,0 +1,58 @@
+{
+  "review_date": "2026-11-18",
+  "scope": "Direct-target curation for experimental prioritization; not an exhaustive drug database or prescribing guidance",
+  "base_map": "configs/biology_reference_v1.json",
+  "new_drugs": [
+    ["CXCR4", "Mavorixafor", "antagonist", "small molecule", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/218709s000lbl.pdf", "CXCR4 antagonist; approved in WHIM syndrome, not evidence of lung cancer efficacy. Orthogonal comparator for plerixafor."],
+    ["CSF1R", "Vimseltinib", "kinase inhibitor", "small molecule", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/219304s000lbl.pdf", "CSF1R kinase inhibitor; use an independent inhibitor to distinguish CSF1R effects from pexidartinib KIT/FLT3 effects. Approved indication is TGCT; lung efficacy is not inferred."],
+    ["CSF1R", "Axatilimab", "receptor-blocking antibody", "antibody", "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/axatilimab", "Binds the extracellular CSF1R ligand-binding domain; distinct modality from kinase inhibitors. Macrophage depletion and functional change must be separated."],
+    ["CTLA4", "Tremelimumab", "checkpoint-blocking antibody", "antibody", "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tremelimumab", "Direct CTLA4 binding; established-mechanism comparator. Fc context differs from ipilimumab."],
+    ["PDCD1", "Nivolumab", "checkpoint-blocking antibody", "antibody", "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nivolumab", "Direct PD-1 binding; useful checkpoint comparator, not a new target discovery."],
+    ["CD274", "Durvalumab", "checkpoint-blocking antibody", "antibody", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761289s006lbl.pdf", "Direct PD-L1 binding; corrects the legacy PDCD1-durvalumab mapping. Established-mechanism comparator."],
+    ["CCL2", "Carlumab", "ligand-neutralizing antibody", "antibody", "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/carlumab", "Binds CCL2, not CCR2. Negative clinical pharmacodynamic/efficacy evidence retained; monitor free ligand and rebound."],
+    ["CD74", "Milatuzumab", "CD74-directed antibody", "antibody", "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/milatuzumab", "Direct CD74 binding; cell killing and MIF-pathway effects are not interchangeable. Antigen-presenting-cell consequences need testing."],
+    ["GPNMB", "Glembatumumab vedotin", "targeted cytotoxic conjugate", "antibody-drug conjugate", "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/glembatumumab-vedotin", "GPNMB binding delivers MMAE; payload acts on tubulin. Transcript enrichment in macrophages is not proof of a safe tumor-cell ADC target."],
+    ["CTSC", "Brensocatib", "enzyme inhibitor", "small molecule", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/217673s000lbl.pdf", "Reversible DPP1/cathepsin-C inhibitor; approval is for non-cystic-fibrosis bronchiectasis. Neutrophil protease biology requires a suitable model; current data poorly capture neutrophils."],
+    ["IL6", "Siltuximab", "ligand-neutralizing antibody", "antibody", "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/siltuximab", "Direct IL6 binding, distinct from IL6R-targeting tocilizumab. Cytokine protein and signaling must be measured."],
+    ["LAG3", "Relatlimab", "checkpoint-blocking antibody", "antibody", "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/relatlimab", "Direct LAG3 binding. A mechanistic follow-up candidate; expression is not proof of exhausted or reversibly dysfunctional T cells."]
+  ],
+  "clinical_counterevidence": [
+    ["Epacadostat", "IDO1", "ECHO-301: no added PFS/OS benefit with pembrolizumab in advanced melanoma; does not directly test this LUAD-state hypothesis", "https://pubmed.ncbi.nlm.nih.gov/31221619/"],
+    ["Tiragolumab", "TIGIT", "SKYSCRAPER-01: addition to atezolizumab did not meet prespecified PFS/OS significance in PD-L1-high advanced NSCLC", "https://ascopubs.org/doi/10.1200/JCO-25-02777"],
+    ["Carlumab", "CCL2", "Phase 2 metastatic castration-resistant prostate cancer: no PSA/RECIST responses and no sustained free-CCL2 suppression; not a direct LUAD trial", "https://pubmed.ncbi.nlm.nih.gov/22907596/"],
+    ["Glembatumumab vedotin", "GPNMB", "METRIC phase 2b in GPNMB-overexpressing triple-negative breast cancer did not improve PFS over capecitabine; not a direct LUAD trial", "https://www.nature.com/articles/s41523-021-00244-6"]
+  ],
+  "legacy_corrections": [
+    ["PDCD1", "DURVALUMAB", "CD274", "Direct antibody target is PD-L1/CD274", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761289s006lbl.pdf"],
+    ["CTLA4", "ATEZOLIZUMAB", "CD274", "Direct antibody target is PD-L1/CD274", "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/atezolizumab"],
+    ["HLA-DRA", "ATEZOLIZUMAB", "CD274", "Association does not establish HLA-DRA binding; direct antibody target is PD-L1/CD274", "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/atezolizumab"],
+    ["CTLA4", "ABATACEPT", "CD80;CD86", "CTLA4-Fc fusion binds CD80/CD86 and suppresses costimulation; it is not a CTLA4-blocking anticancer antibody", "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/abatacept"]
+  ],
+  "ranking": {
+    "base_transcript_weight": 0.8,
+    "normal_expression_weight": 20,
+    "normal_component": "Mean across three cohorts of max(median_difference,0)/(1+max(median_difference,0))*positive_donor_fraction*n/(n+3), matching the discovery-state majority atlas cell type",
+    "negative_clinical_evidence_adjustment": 10,
+    "clinical_adjustment_note": "Heuristic follow-up penalty only; not a quantitative estimate of failure or efficacy. Rankings with zero penalty are also saved.",
+    "sensitivity_normal_weights": [10,20,30],
+    "sensitivity_clinical_penalties": [0,10],
+    "missing": "Missing normal comparisons contribute no positive support and stay missing in evidence columns; they are not evidence of absent expression",
+    "tumor_cell_category": "No normal counterpart: do not compare tumor-labelled cells in normal samples as an equivalent cell type",
+    "normal_safety": "Relative expression is not a therapeutic-window or systemic-toxicity measurement",
+    "shortlist": "Three highest scoring distinct targets outside established-mechanism benchmarks and negative-clinical-evidence comparators, plus CTLA4 and PDCD1 benchmarks; retain all other candidates in full table"
+  },
+  "benchmark_targets": ["CTLA4", "PDCD1", "CD274", "KDR", "VEGFA"],
+  "structures": [
+    ["CXCR4", "Plerixafor", "8ZPN", "electron microscopy", 3.31, "https://www.rcsb.org/structure/8ZPN", "Cognate AMD3100 complex; engineered fusion/nanobody construct. Check local ligand density, protonation and receptor pocket before redocking."],
+    ["CXCR4", "Mavorixafor", "8ZPM", "electron microscopy", 3.20, "https://www.rcsb.org/structure/8ZPM", "Cognate AMD070 complex; engineered fusion/nanobody construct. Cross-docking with plerixafor requires receptor-conformation sensitivity."],
+    ["CSF1R", "Pexidartinib", "4R7H", "X-ray diffraction", 2.80, "https://www.rcsb.org/structure/4R7H", "Cognate PLX3397 complex in autoinhibited kinase; engineered mutations and missing regions require review."],
+    ["CCR5", "Maraviroc", "4MBS", "X-ray diffraction", 2.71, "https://www.rcsb.org/structure/4MBS", "Cognate maraviroc complex; engineered receptor construct. Do not assume orthosteric chemokine-blocking pose."],
+    ["CSF1R", "Vimseltinib", "7MFC", "X-ray diffraction", 2.80, "https://www.rcsb.org/structure/7MFC", "Cognate vimseltinib complex; engineered kinase construct. Compare with the pexidartinib complex, without equating cross-target docking scores."],
+    ["CTLA4", "Ipilimumab", "5TRU", "X-ray diffraction", 3.00, "https://www.rcsb.org/structure/5TRU", "Cognate antibody complex supports interface/epitope review. Not a small-molecule docking receptor-ligand pair."],
+    ["PDCD1", "Pembrolizumab", "5JXE", "X-ray diffraction", 2.90, "https://www.rcsb.org/structure/5JXE", "Cognate Fab/PD-1 ectodomain complex with engineered mutation; interface evidence, not a small-molecule docking pair."]
+  ],
+  "normal_sources": [
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131907",
+    "https://www.nature.com/articles/s41467-020-16164-1"
+  ]
+}

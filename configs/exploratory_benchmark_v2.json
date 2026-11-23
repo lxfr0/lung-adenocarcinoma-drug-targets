@@ -1,0 +1,23 @@
+{
+  "status": "exploratory_method_development_only",
+  "input": "data/processed/kim_luad_original_counts_qc_v2.h5ad",
+  "methods": [
+    "PCA",
+    "Harmony"
+  ],
+  "seed": 42,
+  "n_highly_variable_genes": 2000,
+  "hvg_flavor": "seurat",
+  "hvg_batch_key": "donor_id",
+  "n_pcs": 30,
+  "n_neighbors": 15,
+  "leiden_resolution": 0.5,
+  "silhouette_sample_size": 3000,
+  "harmony_max_iter": 20,
+  "claims": "Same-cell exploratory comparison. Atlas annotations are reference labels, not independent truth. Donor correction may remove biology. No resistance signatures or validation claims.",
+  "output": "results/benchmarks/original_counts_v2",
+  "input_verification": "results/reports/05_output_verification.json",
+  "comparison_run": "results/benchmarks/exploratory_v1",
+  "require_mito_qc": true,
+  "plot_title": "Original-count benchmark \u2014 basic and mitochondrial QC verified; validation pending"
+}

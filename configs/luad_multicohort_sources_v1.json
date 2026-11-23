@@ -1,0 +1,112 @@
+{
+  "Kim_GSE131907": {
+    "kind": "h5ad",
+    "path": "data/processed/kim_luad_original_counts_qc_v2.h5ad",
+    "matrix": "counts",
+    "gene": "gene_symbol",
+    "label": "cell_type_major",
+    "donor": "donor_id",
+    "sample": "sample",
+    "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131907",
+    "count_provenance": "Original study UMI counts recovered by barcode. LuCA major labels.",
+    "treatment": "Treatment-naive surgical tumors",
+    "role": "discovery_anchor",
+    "reuse": "kim"
+  },
+  "Zilionis_GSE127465": {
+    "kind": "h5ad",
+    "path": "results/benchmarks/zilionis_external_pilot_v1/counts_and_labels.h5ad",
+    "matrix": "X",
+    "label": "cell_type_major",
+    "donor": "donor_id",
+    "sample": "library",
+    "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE127465",
+    "count_provenance": "Original per-library integer counts joined to original major label metadata.",
+    "treatment": "Treatment-naive primary tumors",
+    "role": "external",
+    "reuse": "zilionis"
+  },
+  "Laughney_GSE123902": {
+    "kind": "atlas",
+    "study": "Laughney_Massague_2020",
+    "samples_from": "primary_samples",
+    "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123902",
+    "count_provenance": "LuCA integer count layer traced to original processed UMI data and original GEO sample records.",
+    "treatment": "No prior chemotherapy recorded in selected GEO samples",
+    "role": "external"
+  },
+  "He_CRA001963": {
+    "kind": "atlas",
+    "study": "He_Fan_2021",
+    "samples_from": "secondary_samples",
+    "source_url": "https://ngdc.cncb.ac.cn/gsa/browse/CRA001963",
+    "count_provenance": "LuCA integer counts reconstructed from the original FASTQ input. LuCA major labels.",
+    "treatment": "Treatment timing unresolved in accessible records",
+    "role": "external"
+  },
+  "Lambrechts_EMTAB6149": {
+    "kind": "atlas",
+    "study": "Lambrechts_Thienpont_2018",
+    "source_url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-6149",
+    "count_provenance": "LuCA integer counts reconstructed from study FASTQ and LuCA major labels. The original conference analysis used samples from this source.",
+    "treatment": "Treatment timing unresolved in accessible records",
+    "role": "external"
+  },
+  "Wu_GSE148071": {
+    "kind": "atlas",
+    "study": "Wu_Zhou_2021",
+    "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE148071",
+    "count_provenance": "LuCA integer count layer traced to the individual GEO UMI files. LuCA retained primary lung tumor labels.",
+    "treatment": "Advanced disease biopsies. Treatment timing reviewed as an analysis stratum.",
+    "role": "external"
+  },
+  "Histologic_LUAD_CXG": {
+    "kind": "h5ad",
+    "path": "data/raw/luad_multicohort_v1/tatsumi_h5ad.h5ad",
+    "matrix": "X",
+    "gene": "feature_name",
+    "label": "cell_type",
+    "donor": "donor_id",
+    "source_url": "https://cellxgene.cziscience.com/collections/0bebef1a-4607-4584-9070-dacf89a0d635",
+    "count_provenance": "Direct CELLxGENE deposit of original study with original cell-type annotation.",
+    "treatment": "Treatment-naive surgical primary LUAD",
+    "role": "external"
+  },
+  "Guo_GSE117570": {
+    "kind": "h5ad",
+    "path": "data/raw/luad_multicohort_v1/guo_prepared.h5ad",
+    "matrix": "X",
+    "label": "label",
+    "donor": "donor_id",
+    "sample": "sample",
+    "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117570",
+    "count_provenance": "Original GEO integer UMI tables, TISCH2 cell-type labels reconciled by within-sample index and marker checks. Three histologically confirmed LUAD tumors.",
+    "treatment": "Treatment-naive primary surgical tumors",
+    "role": "external"
+  },
+  "Maroni_GSE136246": {
+    "kind": "h5ad",
+    "path": "data/raw/luad_multicohort_v1/maroni_prepared.h5ad",
+    "matrix": "X",
+    "label": "label",
+    "donor": "donor_id",
+    "sample": "sample",
+    "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136246",
+    "count_provenance": "Original per-library integer counts with exact join to published reanalysis labels. Five LUAD donors overlapping Zilionis were excluded. GSM4043244 had zero barcode matches to its reference; five libraries from the five remaining donors had exact matches.",
+    "treatment": "Surgical primary LUAD. Prior treatment markers were unresolved in the available records.",
+    "role": "external"
+  },
+  "Yang_GSE171145": {
+    "kind": "h5ad",
+    "path": "data/raw/luad_multicohort_v1/yang_prepared.h5ad",
+    "matrix": "X",
+    "label": "label",
+    "donor": "donor_id",
+    "sample": "sample",
+    "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171145",
+    "count_provenance": "Original integer UMI gene-by-cell tables for nine libraries from eight patients. Major labels predicted from fixed canonical markers using Kim donor reference. No endpoint genes in the classifier.",
+    "treatment": "Treatment-naive primary LUAD resections",
+    "role": "external",
+    "annotation_inferred": true
+  }
+}

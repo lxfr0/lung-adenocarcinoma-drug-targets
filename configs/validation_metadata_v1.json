@@ -1,0 +1,88 @@
+{
+  "status": "limited_atlas_based_state_replication_only",
+  "primary_validation_study": "Laughney_Massague_2020",
+  "primary_samples": [
+    "GSM3516662",
+    "GSM3516663",
+    "GSM3516665",
+    "GSM3516667",
+    "GSM3516672",
+    "GSM3516674"
+  ],
+  "primary_sample_evidence": {
+    "GSM3516662": {
+      "donor": "LX653",
+      "stage": "IA",
+      "chemotherapy": "No",
+      "histology": "LUAD"
+    },
+    "GSM3516663": {
+      "donor": "LX661",
+      "stage": "IA",
+      "chemotherapy": "No",
+      "histology": "LUAD"
+    },
+    "GSM3516665": {
+      "donor": "LX675",
+      "stage": "IV",
+      "chemotherapy": "No",
+      "histology": "LUAD"
+    },
+    "GSM3516667": {
+      "donor": "LX676",
+      "stage": "IA",
+      "chemotherapy": "No",
+      "histology": "LUAD"
+    },
+    "GSM3516672": {
+      "donor": "LX682",
+      "stage": "IB",
+      "chemotherapy": "No",
+      "histology": "LUAD"
+    },
+    "GSM3516674": {
+      "donor": "LX684",
+      "stage": "IA",
+      "chemotherapy": "No",
+      "histology": "LUAD"
+    }
+  },
+  "excluded_primary_samples": {
+    "GSM3516669": "LX679: chemotherapy Yes; not part of no-chemotherapy primary replication",
+    "GSM3516670": "LX680: mixed adenocarcinoma and large-cell neuroendocrine carcinoma; exclude from pure LUAD primary replication"
+  },
+  "secondary_study": "He_Fan_2021",
+  "secondary_samples": [
+    "LUAD1",
+    "LUAD2",
+    "LUAD3",
+    "LUAD4",
+    "LUAD5"
+  ],
+  "secondary_status": "separate_exploratory_EGFR_mutant_cohort_treatment_timing_unresolved",
+  "secondary_accession": "CRA001963",
+  "evidence_urls": [
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3516662",
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3516663",
+    "https://www.ncbi.nlm.nih.gov/biosample/SAMN10600750",
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3516667",
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3516669",
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3516670",
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3516672",
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3516674",
+    "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA510251",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7808940/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9767679/",
+    "https://ngdc.cncb.ac.cn/gsa/browse/CRA001963"
+  ],
+  "count_evidence": "LuCA publication identifies He/Fan as raw-fastq input and Laughney as processed input. GEO Laughney sample records describe unnormalized cell-by-gene UMI matrices. Local count values passed the complete numerical audit. Exact equivalence to source matrices has not been established.",
+  "remaining_limits": [
+    "No new raw-droplet, mitochondrial or doublet QC for the held-out atlas subsets",
+    "Sample identifiers and collection institutions support separation; cross-study identity is not genotype-verified",
+    "Atlas broad-lineage annotations may carry information from its original cross-study processing",
+    "No chemotherapy is not proof of absence of every other treatment",
+    "Discovery signatures are being fixed before any held-out expression is loaded"
+  ],
+  "clinical_response_inference_released": false,
+  "raw_count_confirmatory_inference_released": false
+}

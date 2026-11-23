@@ -1,0 +1,32 @@
+{
+  "scope": "Exploratory revision after failed 8ZPM redocking; original v1 remains frozen",
+  "seeds": [11, 29, 47],
+  "exhaustiveness": 32,
+  "cpu_per_run": 4,
+  "max_parallel_runs": 2,
+  "num_modes": 20,
+  "energy_range": 6,
+  "validation_rule": "Top-scoring fixed-frame symmetry-corrected heavy-atom RMSD <=2 A in at least 2/3 runs; unchanged from v1",
+  "unchanged": "Experimental receptor heavy coordinates, primary pH7.4 ligand, binding box, seeds and search settings",
+  "charge_bug_fix": "Open Babel 3.1 Gasteiger plugin consumes pre-existing partial charges as seeds. Explicit formal-charge seeding and symmetric carboxylate oxygen seeds restore total-charge conservation before electrostatic scoring. Original Vina results ignore partial-charge columns and remain preserved.",
+  "histidine_revision": "Switch neutral NE2-H to neutral ND1-H only for modeled histidines within 6 A of experimental ligand; change matching ring bond orders; no coordinate fitting or ligand-distance scoring restraint",
+  "protocols": [
+    {"id":"vinardo_HIE","scoring":"vinardo","receptor":"HIE","requires_autogrid":false},
+    {"id":"vina_HID","scoring":"vina","receptor":"HID","requires_autogrid":false},
+    {"id":"vinardo_HID","scoring":"vinardo","receptor":"HID","requires_autogrid":false},
+    {"id":"ad4_HIE","scoring":"ad4","receptor":"HIE","requires_autogrid":true},
+    {"id":"ad4_HID","scoring":"ad4","receptor":"HID","requires_autogrid":true}
+  ],
+  "selection_priority_if_passed": ["ad4_HIE", "vinardo_HIE", "ad4_HID", "vinardo_HID", "vina_HID"],
+  "selection_rule": "First available protocol in the prespecified priority list that meets top-pose criterion on 8ZPM; never select by an individual best pose",
+  "transfer_control": {"pdb_id":"3ODU","chain":"A","ligand":"ITD","ligand_residue":1500,"drug":"IT1t","role":"Different ligand and experimental structure; run baseline and the locked selected protocol after selection on 8ZPM. No retuning on this control."},
+  "autogrid_policy": "Use official executable/source if compatible; record unavailable rather than substitute an unverified electrostatic score",
+  "limitations": "Post-hoc same-complex optimization is exploratory; transfer success is still retrospective redocking. Fixed rings and rigid receptor remain. No efficacy claim or change to biological priorities.",
+  "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11929458/",
+    "https://autodock-vina.readthedocs.io/en/stable/faq.html",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10683950/",
+    "https://www.rcsb.org/structure/3ODU",
+    "https://autodock.scripps.edu/download-autodock4/"
+  ]
+}

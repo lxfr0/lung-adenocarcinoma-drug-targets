@@ -1,0 +1,45 @@
+{
+  "version": "2",
+  "status": "original_count_basic_qc_complete",
+  "selected_without_expression_association_testing": true,
+  "discovery_study": "Kim_Lee_2020",
+  "discovery_samples": [
+    "LUNG_T06",
+    "LUNG_T08",
+    "LUNG_T09",
+    "LUNG_T18",
+    "LUNG_T19",
+    "LUNG_T20",
+    "LUNG_T25",
+    "LUNG_T28",
+    "LUNG_T30",
+    "LUNG_T31",
+    "LUNG_T34"
+  ],
+  "subtype": "lung adenocarcinoma",
+  "origin": "tumor_primary",
+  "treatment_evidence": "GSE131907 overall design: eleven surgical tumor samples collected without prior treatment",
+  "treatment_source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131907",
+  "sample_mapping_source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM3827125",
+  "count_input": "Original GEO raw UMI matrix; source SHA256 b44a9c6635d0b59ec66b5eb6b40b40e7292c3a75aaf8afc4f933eb0550a26372",
+  "luad_validation_reserved_studies": [
+    "He_Fan_2021",
+    "Laughney_Massague_2020"
+  ],
+  "luad_advanced_generalization_reserved_studies": [
+    "Wu_Zhou_2021"
+  ],
+  "lusc_discovery_candidate_studies": [
+    "Wu_Zhou_2021"
+  ],
+  "all_other_studies": "unassigned_or_excluded_per_cohort_rules",
+  "validation_release": false,
+  "differential_expression_release": false,
+  "qc": {
+    "min_genes": 200,
+    "max_mito_fraction": 0.2,
+    "normalization_target": 10000
+  },
+  "qc_limitations": "Published source-filtered matrix; atlas-preselected 39030 cells only. Original 45149 cells in the eleven samples have not all been reprocessed. Fresh doublet assessment pending; 11 gene symbol count discrepancies documented.",
+  "input": "data/processed/kim_luad_original_counts_qc_v2.h5ad"
+}

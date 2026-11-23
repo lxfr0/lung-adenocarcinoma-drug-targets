@@ -1,0 +1,82 @@
+{
+  "scope": "Known-ligand redocking validation, not novel-compound screening or efficacy prediction",
+  "vina_version": "1.2.7",
+  "vina_executable": "vina",
+  "preparation": "Open Babel with explicit CCD residue and ligand bonds. PyMOL proposes rotamers for missing side-chain atoms.",
+  "receptor_model": "Rigid experimental receptor chain; choose one altloc; retain all observed atoms and add missing sidechain atoms from PyMOL rotamers selected without ligand coordinates; remove crystallographic ligands, water, ions and other chains; no missing-loop modeling or protein minimization",
+  "ligand_model": "CCD atom identities and bond orders with experimental heavy-atom geometry; pH 7.4 Open Babel protonation hypothesis; nonpolar H merged in PDBQT; ring conformations fixed",
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "exhaustiveness": 32,
+  "cpu_per_run": 4,
+  "max_parallel_runs": 2,
+  "num_modes": 20,
+  "energy_range": 6,
+  "box_padding_each_side_angstrom": 6,
+  "minimum_box_side_angstrom": 20,
+  "maximum_box_side_angstrom": 32,
+  "primary_validation": "Top-scoring pose nonaligned symmetry-corrected heavy-atom RMSD <=2 A in at least two of three primary protonation runs",
+  "secondary_validation": "Best RMSD among returned poses is reported separately; it cannot substitute for top-score success",
+  "protonation_sensitivity": "One additional seed 11 in the unadjusted CCD formal-charge state when it differs from the pH 7.4 hypothesis; cannot replace primary validation",
+  "pairs": [
+    {
+      "id": "CCR5_maraviroc_4MBS",
+      "target": "CCR5",
+      "drug": "Maraviroc",
+      "pdb_id": "4MBS",
+      "chain": "A",
+      "ligand": "MRV",
+      "ligand_residue": 1101,
+      "run_docking": true
+    },
+    {
+      "id": "CSF1R_pexidartinib_4R7H",
+      "target": "CSF1R",
+      "drug": "Pexidartinib",
+      "pdb_id": "4R7H",
+      "chain": "A",
+      "ligand": "P31",
+      "ligand_residue": 1001,
+      "run_docking": true
+    },
+    {
+      "id": "CSF1R_vimseltinib_7MFC",
+      "target": "CSF1R",
+      "drug": "Vimseltinib",
+      "pdb_id": "7MFC",
+      "chain": "A",
+      "ligand": "Z6V",
+      "ligand_residue": 1000,
+      "run_docking": true
+    },
+    {
+      "id": "CXCR4_mavorixafor_8ZPM",
+      "target": "CXCR4",
+      "drug": "Mavorixafor",
+      "pdb_id": "8ZPM",
+      "chain": "R",
+      "ligand": "A1D8L",
+      "ligand_residue": 401,
+      "run_docking": true
+    },
+    {
+      "id": "CXCR4_plerixafor_8ZPN",
+      "target": "CXCR4",
+      "drug": "Plerixafor",
+      "pdb_id": "8ZPN",
+      "chain": "R",
+      "ligand": "VH6",
+      "ligand_residue": 402,
+      "run_docking": false,
+      "reason": "Two large macrocycles: the available Open Babel PDBQT preparation fixes ring geometry. Prepare structural view, but do not present a rigid-ring result as validated flexible-macrocycle docking."
+    }
+  ],
+  "sources": [
+    "https://autodock-vina.readthedocs.io/en/stable/docking_basic.html",
+    "https://openbabel.org/docs/FileFormats/AutoDock_PDBQT_format.html",
+    "https://openbabel.org/api/3.0/group__substructure.shtml"
+  ]
+}

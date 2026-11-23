@@ -1,0 +1,32 @@
+{
+  "scope": "Matched integration and training-seed sensitivity in the Kim discovery cohort",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "archived_seed": 42,
+  "input": "data/processed/kim_luad_original_counts_qc_v2.h5ad",
+  "input_sha256": "957cc1b211d167225757e779d59252e72e0a784b9da4dbe90d7f9b131c5532a2",
+  "gene_selection_sha256": "20178696918aa17e40fa015a1c0babafb168d37766b01dc46c25b62a298c195c",
+  "scvi": {
+    "n_latent": 30,
+    "n_hidden": 128,
+    "n_layers": 2,
+    "gene_likelihood": "nb",
+    "max_epochs": 100,
+    "batch_size": 256,
+    "train_size": 1.0
+  },
+  "evaluation": {
+    "graph_seed": 42,
+    "leiden_neighbors": 15,
+    "leiden_resolution": 0.5,
+    "ilisi_neighbors_excluding_self": 90,
+    "ilisi_perplexity": 30,
+    "ilisi_scaled": true
+  },
+  "scvi_training_panel_sha256": "9c58ab63abc2ef90f452632ce24d0fb280885c530f8e9cb571fc11559ebe3c0d"
+}

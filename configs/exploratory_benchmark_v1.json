@@ -1,0 +1,15 @@
+{
+  "status": "exploratory_method_development_only",
+  "input": "data/interim/kim_luad_discovery_qc_v1.h5ad",
+  "methods": ["PCA", "Harmony"],
+  "seed": 42,
+  "n_highly_variable_genes": 2000,
+  "hvg_flavor": "seurat",
+  "hvg_batch_key": "donor_id",
+  "n_pcs": 30,
+  "n_neighbors": 15,
+  "leiden_resolution": 0.5,
+  "silhouette_sample_size": 3000,
+  "harmony_max_iter": 20,
+  "claims": "Same-cell exploratory comparison. Atlas annotations are reference labels, not independent truth. Donor correction may remove biology. No resistance signatures or validation claims."
+}
