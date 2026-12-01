@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "ordering": "paper_evidence",
+  "script_numbering": "development_chronology",
+  "ordering_note": "The paper stages follow the scientific evidence path. Numbered scripts retain the order in which the analysis was developed, so script numbers are not execution instructions.",
+  "stages": [
+    {
+      "id": 1,
+      "slug": "cell_state_mapping_and_benchmarking",
+      "title": "Cell-State Mapping and Benchmarking",
+      "guide": "workflows/stage1_cell_states.md",
+      "paper_items": [
+        "Table I",
+        "Figures 1-3",
+        "Supplementary Sections S1-S3",
+        "Supplementary Section S8 benchmarking and frozen-state results"
+      ],
+      "environments": [
+        "analysis",
+        "TensorFlow/GenoRefine",
+        "scVI",
+        "metric evaluation"
+      ],
+      "scripts": [
+        {"path": "scripts/00_inventory_and_cohorts.py", "role": "Inventory the atlas and register study inputs.", "status": "current"},
+        {"path": "scripts/01_source_audit.py", "role": "Audit source counts and historical metadata.", "status": "current"},
+        {"path": "scripts/02_count_provenance.py", "role": "Trace fractional and invalid count-layer values.", "status": "current"},
+        {"path": "scripts/03_prepare_discovery.py", "role": "Prepare the Kim discovery cohort with integer counts.", "status": "current"},
+        {"path": "scripts/04_exploratory_benchmark.py", "role": "Run the earlier PCA/Harmony benchmark check.", "status": "earlier_benchmark"},
+        {"path": "scripts/05_recover_original_counts.py", "role": "Recover original Kim UMI counts and recompute QC.", "status": "current"},
+        {"path": "scripts/06_compare_benchmark_versions.py", "role": "Compare earlier benchmark count versions.", "status": "earlier_benchmark"},
+        {"path": "scripts/07_scanorama_genorefine.py", "role": "Integrate donors and fit the archived GenoRefine model.", "status": "current"},
+        {"path": "scripts/08_evaluate_integration.py", "role": "Evaluate discovery embeddings and donor diagnostics.", "status": "current"},
+        {"path": "scripts/09_descriptive_cluster_markers.py", "role": "Identify descriptive within-lineage cluster markers.", "status": "current"},
+        {"path": "scripts/10_donor_removal_sensitivity.py", "role": "Measure lineage-state sensitivity to donor removal.", "status": "current"},
+        {"path": "scripts/11_verify_discovery_extension.py", "role": "Verify discovery alignment, metrics and model artifacts.", "status": "current"},
+        {"path": "scripts/12_lineage_states.py", "role": "Define lineage states and freeze discovery signatures.", "status": "current"},
+        {"path": "scripts/13_frozen_state_replication.py", "role": "Transfer frozen states to reserved cohorts.", "status": "current"},
+        {"path": "scripts/14_verify_and_report_replication.py", "role": "Verify and summarize frozen-state replication.", "status": "current"},
+        {"path": "scripts/15_exploratory_priorities.py", "role": "Produce an intermediate state-priority layer.", "status": "intermediate"},
+        {"path": "scripts/16_annotate_states.py", "role": "Annotate states and aggregate expression.", "status": "bridge"},
+        {"path": "scripts/41_kim_seed_benchmark.py", "role": "Refit integration methods across the specified Kim seeds.", "status": "current_table_i"},
+        {"path": "scripts/42_evaluate_kim_seed_benchmark.py", "role": "Compute the metrics reported in Table I.", "status": "current_table_i"},
+        {"path": "scripts/43_zilionis_external_pilot.py", "role": "Prepare and evaluate the independent Zilionis pilot.", "status": "current"},
+        {"path": "scripts/44_luad_multicohort_benchmark.py", "role": "Prepare and benchmark the ten LUAD cohorts.", "status": "current"},
+        {"path": "scripts/45_luad_microenvironment_recurrence.py", "role": "Transfer frozen states and test donor recurrence.", "status": "shared", "shared_with": [2]},
+        {"path": "scripts/46_import_luad_public_counts.py", "role": "Import public counts for three validation cohorts.", "status": "current"},
+        {"path": "scripts/47_summarize_luad_multicohort.py", "role": "Summarize external benchmarks and recurrence.", "status": "shared", "shared_with": [2]}
+      ],
+      "shared_scripts": [],
+      "dependencies": [],
+      "primary_outputs": [
+        {"path": "results/benchmarks/scanorama_genorefine_v1/comparison.png", "paper_items": ["Figure 3"], "kind": "figure source"},
+        {"path": "results/discovery/lineage_states_v1/cell_state_assignments.csv", "paper_items": ["Figures 1 and 3"], "kind": "cell-state assignments"},
+        {"path": "results/discovery/lineage_states_v1/state_summary.csv", "paper_items": ["Figure 3"], "kind": "state summary"},
+        {"path": "results/benchmarks/kim_seed_benchmark_v1/method_summary.csv", "paper_items": ["Table I"], "kind": "benchmark summary"},
+        {"path": "results/benchmarks/kim_seed_benchmark_v1/seed_metrics.csv", "paper_items": ["Table I provenance"], "kind": "per-fit metrics"},
+        {"path": "results/validation/luad_multicohort_v1/study_paired_metrics.csv", "paper_items": ["Figure 2(a)"], "kind": "external benchmark summary"},
+        {"path": "results/validation/luad_multicohort_v1/all_frozen_marker_results.csv", "paper_items": ["Supplementary Section S8"], "kind": "frozen-state results"}
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "t_cell_communication_and_donor_recurrence",
+      "title": "T-Cell Communication and Donor Recurrence",
+      "guide": "workflows/stage2_tcell_communication.md",
+      "paper_items": [
+        "Figure 4",
+        "donor-recurrence results",
+        "Supplementary Section S4",
+        "Supplementary Section S8 recurrence and CSF1R results"
+      ],
+      "environments": [
+        "CellPhoneDB",
+        "analysis"
+      ],
+      "scripts": [
+        {"path": "scripts/17_donor_signaling.py", "role": "Score the prespecified donor-level ligand-receptor panel.", "status": "bridge"},
+        {"path": "scripts/37_run_cellphonedb.py", "role": "Screen Kim T-cell states with CellPhoneDB.", "status": "current"},
+        {"path": "scripts/40_summarize_cellphonedb_sensitivity.py", "role": "Summarize permutation resolution and Kim donor codetection.", "status": "current"},
+        {"path": "scripts/48_compare_csf1r_ligand_sources.py", "role": "Compare CSF1R ligand-source patterns across cohorts.", "status": "current"},
+        {"path": "scripts/49_check_pd_l1_pd_1_presence.py", "role": "Measure donor-level PD-L1 and PD-1 RNA presence.", "status": "current"}
+      ],
+      "shared_scripts": [
+        {"path": "scripts/45_luad_microenvironment_recurrence.py", "owned_by": 1, "role": "Test frozen communication routes by donor."},
+        {"path": "scripts/47_summarize_luad_multicohort.py", "owned_by": 1, "role": "Aggregate donor-level recurrence across cohorts."}
+      ],
+      "dependencies": [
+        {"stage": 1, "type": "cell-state assignments and validation-cohort preparation"}
+      ],
+      "primary_outputs": [
+        {"path": "results/biology/cellphonedb_v5_discovery_v1/t_cell_exploratory_calls.csv", "paper_items": ["Figure 4"], "kind": "CellPhoneDB calls"},
+        {"path": "results/biology/cellphonedb_dgidb_v1/cellphonedb_sensitivity.json", "paper_items": ["Figure 4", "Supplementary Section S4"], "kind": "permutation sensitivity"},
+        {"path": "results/biology/cellphonedb_dgidb_v1/cxcl12_cxcr4_paired_donor_detection.csv", "paper_items": ["Figure 4"], "kind": "Kim donor codetection"},
+        {"path": "results/validation/luad_multicohort_v1/study_edge_recurrence.csv", "paper_items": ["Figures 1 and 2(a)"], "kind": "cross-cohort recurrence"},
+        {"path": "results/validation/luad_multicohort_v1/all_donor_edge_detection.csv", "paper_items": ["Supplementary Section S8"], "kind": "donor-level recurrence"},
+        {"path": "results/validation/csf1r_ligand_sources_v1/cohort_summary.csv", "paper_items": ["Supplementary Section S8"], "kind": "CSF1R source summary"}
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "drug_matching_and_prioritization",
+      "title": "Drug Matching and Prioritization",
+      "guide": "workflows/stage3_drug_matching.md",
+      "paper_items": [
+        "Table II",
+        "Figure 2(b)",
+        "Supplementary Section S5 / Table S6",
+        "Supplementary Section S7 / Table S8"
+      ],
+      "environments": [
+        "analysis"
+      ],
+      "scripts": [
+        {"path": "scripts/18_target_prioritization.py", "role": "Produce intermediate transcript target priorities.", "status": "intermediate"},
+        {"path": "scripts/19_verify_biology_report.py", "role": "Review and curate annotations and historical associations.", "status": "current"},
+        {"path": "scripts/20_normal_lung_specificity.py", "role": "Compare tumor and paired nonmalignant expression.", "status": "current"},
+        {"path": "scripts/21_curate_drug_targets.py", "role": "Curate direct drug mechanisms and source evidence.", "status": "current"},
+        {"path": "scripts/22_finalize_drug_shortlist.py", "role": "Generate the final 27-pair ranking and weight sensitivity.", "status": "current_table_s6"},
+        {"path": "scripts/38_link_cellphonedb_dgidb.py", "role": "Match eligible CellPhoneDB endpoints to source-verified DGIdb agents and structures.", "status": "current_table_s8"}
+      ],
+      "shared_scripts": [],
+      "dependencies": [
+        {"stage": 1, "type": "state definitions and expression summaries"},
+        {"stage": 2, "type": "CellPhoneDB screen for the DGIdb-directed branch"}
+      ],
+      "primary_outputs": [
+        {"path": "results/biology/target_priorities_v1/all_gene_priorities.csv", "paper_items": ["intermediate analysis"], "kind": "gene priorities"},
+        {"path": "results/biology/normal_lung_v1/paired_celltype_summary.csv.gz", "paper_items": ["Figure 2(b)"], "kind": "paired tissue summary"},
+        {"path": "results/biology/drug_mapping_v2/verified_direct_drug_target_map.csv", "paper_items": ["Table II"], "kind": "curated drug map"},
+        {"path": "results/biology/drug_shortlist_v2/consensus_drug_ranking.csv", "paper_items": ["Supplementary Table S6"], "kind": "final expression-based ranking"},
+        {"path": "results/biology/drug_shortlist_v2/ranking_weight_sensitivity.csv", "paper_items": ["Supplementary Table S6"], "kind": "weight sensitivity"},
+        {"path": "results/biology/cellphonedb_dgidb_v1/verified_candidates.csv", "paper_items": ["Figure 1", "Table II", "Supplementary Table S8"], "kind": "DGIdb candidates"},
+        {"path": "results/biology/cellphonedb_dgidb_v1/structural_routes.csv", "paper_items": ["Table II", "Supplementary Table S8"], "kind": "structure routes"},
+        {"path": "results/biology/cellphonedb_dgidb_v1/screen_to_pose_crosswalk.csv", "paper_items": ["Supplementary Table S8"], "kind": "screen-to-structure crosswalk"}
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "structural_evaluation",
+      "title": "Structural Evaluation",
+      "guide": "workflows/stage4_structural_evaluation.md",
+      "paper_items": [
+        "Figure 5",
+        "Table II structural fields",
+        "Supplementary Section S6 / Table S7"
+      ],
+      "environments": [
+        "docking chemistry",
+        "AutoDock Vina",
+        "PyMOL",
+        "optional AutoGrid/C++"
+      ],
+      "scripts": [
+        {"path": "scripts/23_prepare_docking.py", "role": "Prepare baseline receptor and ligand structures.", "status": "current"},
+        {"path": "scripts/23a_model_missing_sidechains.py", "role": "Reconstruct missing protein side-chain atoms.", "status": "current"},
+        {"path": "scripts/23b_audit_docking_inputs.py", "role": "Audit ligand identity and experimental coordinates.", "status": "current"},
+        {"path": "scripts/24_run_redocking.py", "role": "Run baseline AutoDock Vina redocking.", "status": "current"},
+        {"path": "scripts/25_evaluate_redocking.py", "role": "Measure baseline cognate pose recovery.", "status": "current"},
+        {"path": "scripts/25a_diagnose_failed_redocking.py", "role": "Diagnose baseline native-pose scoring and relaxation.", "status": "diagnostic"},
+        {"path": "scripts/26_make_pymol_views.py", "role": "Render baseline experimental and predicted poses.", "status": "current"},
+        {"path": "scripts/27_report_docking.py", "role": "Summarize and fingerprint baseline outputs.", "status": "current"},
+        {"path": "scripts/28_prepare_cxcr4_revision.py", "role": "Prepare CXCR4 histidine-state sensitivity inputs.", "status": "sensitivity"},
+        {"path": "scripts/29_run_cxcr4_revision.py", "role": "Run Vina/Vinardo CXCR4 sensitivity protocols.", "status": "sensitivity"},
+        {"path": "scripts/30_prepare_autogrid_inputs.py", "role": "Prepare CXCR4 AutoGrid inputs.", "status": "sensitivity"},
+        {"path": "scripts/31_evaluate_cxcr4_revision.py", "role": "Evaluate CXCR4 protocol sensitivity.", "status": "sensitivity"},
+        {"path": "scripts/32_audit_cxcr4_revision.py", "role": "Audit prepared CXCR4 chemistry and charge totals.", "status": "sensitivity"},
+        {"path": "scripts/33_diagnose_cxcr4_revision.py", "role": "Compare native-pose scoring across CXCR4 protocols.", "status": "diagnostic"},
+        {"path": "scripts/34_make_cxcr4_views.py", "role": "Render CXCR4 sensitivity and transfer-control views.", "status": "sensitivity"},
+        {"path": "scripts/35_report_cxcr4_revision.py", "role": "Summarize and fingerprint CXCR4 sensitivity outputs.", "status": "sensitivity"},
+        {"path": "scripts/36_run_cxcr4_ad4.py", "role": "Evaluate exploratory AutoDock4 CXCR4 redocking.", "status": "sensitivity"},
+        {"path": "scripts/39_redock_cellphonedb_dgidb_probe.py", "role": "Run and evaluate the TGFBR1 probe redocking branch.", "status": "current"}
+      ],
+      "shared_scripts": [],
+      "dependencies": [
+        {"stage": 3, "type": "curated structure routes and selected TGFBR1 probe"}
+      ],
+      "primary_outputs": [
+        {"path": "results/docking/redocking_v1/pair_summary.csv", "paper_items": ["Figure 5", "Supplementary Table S7"], "kind": "baseline pair summary"},
+        {"path": "results/docking/redocking_v1/pose_metrics.csv", "paper_items": ["Supplementary Table S7"], "kind": "baseline pose metrics"},
+        {"path": "results/docking/redocking_v1/pymol", "paper_items": ["Figure 5"], "kind": "baseline structural views"},
+        {"path": "results/docking/cxcr4_revision_v2", "paper_items": ["Supplementary Section S6"], "kind": "CXCR4 sensitivity outputs"},
+        {"path": "results/docking/cxcr4_ad4_v3", "paper_items": ["Supplementary Section S6"], "kind": "AutoDock4 sensitivity outputs"},
+        {"path": "results/docking/cellphonedb_dgidb_probe_v1/protocol.json", "paper_items": ["Table II"], "kind": "probe protocol"},
+        {"path": "results/docking/cellphonedb_dgidb_probe_v1/pair_summary.csv", "paper_items": ["Figure 5", "Supplementary Table S7"], "kind": "probe pair summary"},
+        {"path": "results/docking/cellphonedb_dgidb_probe_v1/pymol", "paper_items": ["Figure 5"], "kind": "probe structural views"}
+      ]
+    }
+  ],
+  "supersession_notes": [
+    {
+      "scripts": ["scripts/04_exploratory_benchmark.py", "scripts/06_compare_benchmark_versions.py"],
+      "current_scripts": ["scripts/41_kim_seed_benchmark.py", "scripts/42_evaluate_kim_seed_benchmark.py"],
+      "current_paper_output": "Table I",
+      "relationship": "Stages 04 and 06 are earlier benchmark/version checks; Stages 41 and 42 produce the benchmark reported in Table I."
+    },
+    {
+      "scripts": ["scripts/15_exploratory_priorities.py", "scripts/18_target_prioritization.py"],
+      "current_scripts": ["scripts/22_finalize_drug_shortlist.py"],
+      "current_paper_output": "Supplementary Table S6",
+      "relationship": "Stages 15 and 18 are intermediate priority layers; Stage 22 produces the final drug-pair ranking reported in the paper."
+    }
+  ]
+}

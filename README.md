@@ -27,6 +27,26 @@ Run commands from the repository root. Each guide gives the environment, input f
 | Structural redocking | Prepare experimental receptor–ligand complexes, run AutoDock Vina, measure pose error and render PyMOL overlays. The two linked structures are CXCR4–mavorixafor and TGFBR1–SB-431542. | [Redocking and PyMOL](DOCKING.md) |
 | Cross-cohort recurrence and method comparisons | Benchmark embeddings on matched cells and measure how often eligible donors express both endpoints of a candidate signal. | [Ten-cohort validation](docs/data-and-validation.md) |
 
+### Paper-stage code map
+
+Stage numbers record development chronology; the paper presents the analyses in scientific evidence order. The four groups below reference the original numbered scripts without moving or renaming them. Some scripts contribute to more than one paper stage.
+
+| Paper stage | Numbered scripts | Main paper items | Primary reproducibility artifacts |
+| --- | --- | --- | --- |
+| **1. Cell-State Mapping and Benchmarking** | 00–16, 41–47 | Table I; Figures 1–3 state/benchmark inputs | `method_summary.csv`, `cell_state_assignments.csv`, `state_summary.csv`, `study_paired_metrics.csv` |
+| **2. T-Cell Communication and Donor Recurrence** | 17, 37, 40, 45, 47–49 | Figure 4; Figures 1–2 recurrence inputs | `t_cell_exploratory_calls.csv`, `cellphonedb_sensitivity.json`, `study_edge_recurrence.csv` |
+| **3. Drug Matching and Prioritization** | 18–22, 38 | Table II; Figure 2(b); Supplementary Tables S6 and S8 | `consensus_drug_ranking.csv`, `ranking_weight_sensitivity.csv`, `verified_candidates.csv` |
+| **4. Structural Evaluation** | 23–36, 39 | Figure 5; Table II structural fields; Supplementary Table S7 | baseline and probe `pair_summary.csv` files and PyMOL views |
+
+Stages 45 and 47 are shared by Stages 1 and 2. Stages 15 and 18 produce intermediate state- and gene-level priorities; Supplementary Table S6 reports the Stage 22 drug-pair ranking. Stages 04 and 06 document earlier benchmark-version checks; Table I uses Stages 41–42.
+
+See the [detailed four-stage workflow index](workflows/README.md) and its [machine-readable manifest](workflows/paper_stages.json). Validate or display the grouping with:
+
+```sh
+python scripts/check_paper_stage_map.py
+python scripts/check_paper_stage_map.py --stage 3
+```
+
 For a full run, complete Kim discovery first. The CellPhoneDB screen (stage 37) and the baseline structural runs (stages 23–25) can then run independently. The DGIdb script (stage 38) selects candidates from the screen and appends the baseline pose measurements. Stage 39 uses those curated records to run the additional TGFBR1 probe. The ten-cohort analysis follows the validation guide.
 
 The historical drug ranking and the CellPhoneDB-directed DGIdb query are separate analyses. The structural test measures recovery of a bound drug’s experimental pose. Demonstrating an effect on T-cell movement or treatment response requires additional experiments.
