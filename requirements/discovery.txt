@@ -1,3 +1,4 @@
+# Python 3.12.10. Direct study dependencies and recorded graph/embedding backends.
 numpy==2.4.6
 pandas==3.0.1
 anndata==0.13.2
@@ -10,7 +11,11 @@ harmonypy==0.2.0
 leidenalg==0.11.0
 igraph==1.0.0
 umap-learn==0.5.12
+numba==0.64.0
+pynndescent==0.6.0
+annoy==1.17.3
 scikit-misc==0.5.2
 matplotlib==3.10.8
 tabulate==0.10.0
 Markdown==3.10.2
+requests==2.32.5

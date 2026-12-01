@@ -1,0 +1,2 @@
+-r discovery.txt
+scib-metrics==0.5.8

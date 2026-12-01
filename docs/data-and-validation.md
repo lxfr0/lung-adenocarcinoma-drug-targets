@@ -9,11 +9,8 @@ The study used CellPhoneDB 5.0.1 with database v5.0.0. The database ZIP and the 
 ```sh
 python3.12 -m venv .venv-cpdb
 CPDB=.venv-cpdb/bin/python
-"$CPDB" -m pip install cellphonedb==5.0.1 pandas==2.3.3 numpy==2.2.6 anndata==0.13.4
-DB=data/external/cellphonedb_v5
-mkdir -p "$DB"
-curl -fL --retry 3 -o "$DB/cellphonedb.zip" https://raw.githubusercontent.com/ventolab/cellphonedb-data/v5.0.0/cellphonedb.zip
-curl -fL --retry 3 -o "$DB/gene_input.csv" https://raw.githubusercontent.com/ventolab/cellphonedb-data/v5.0.0/data/gene_input.csv
+"$CPDB" -m pip install -r requirements/cellphonedb.txt
+python scripts/download_validation_inputs.py cellphonedb
 "$CPDB" scripts/37_run_cellphonedb.py
 "$CPDB" scripts/40_summarize_cellphonedb_sensitivity.py
 ```
@@ -34,10 +31,10 @@ Use separate environments for scVI and the metric evaluator. The archived run us
 ```sh
 python3.12 -m venv .venv-scvi
 SCVI=.venv-scvi/bin/python
-"$SCVI" -m pip install torch==2.14.1 scvi-tools==1.5.1
+"$SCVI" -m pip install -r requirements/scvi.txt
 python3.12 -m venv .venv-eval
 EVAL=.venv-eval/bin/python
-"$EVAL" -m pip install scanpy==1.12.2 anndata==0.13.2 numpy==2.4.6 scipy==1.17.1 scikit-learn==1.8.0 igraph==1.0.0 leidenalg==0.11.0 scib-metrics==0.5.8
+"$EVAL" -m pip install -r requirements/evaluation.txt
 "$PY" scripts/41_kim_seed_benchmark.py harmony 43 44 45 46
 "$PY" scripts/41_kim_seed_benchmark.py scanorama 43 44 45 46
 "$TF" scripts/41_kim_seed_benchmark.py scanorama_genorefine 43 44 45 46
@@ -47,17 +44,34 @@ EVAL=.venv-eval/bin/python
 
 ## External inputs
 
-The [cohort manifest](../configs/luad_multicohort_sources_v1.json) specifies the count layer, label column, donor identifier and study role. The discovery atlas already contains Laughney, He, Lambrechts and Wu. For the remaining cohorts, prepare these inputs.
+The study starts with Kim and evaluates nine other cohorts. The cohort manifest specifies the count layer and columns for donor and cell type. The directory names `Guo_GSE117570` and `Histologic_LUAD_CXG` refer to the Song and Lee cohorts, respectively. [Cohort manifest](../configs/luad_multicohort_sources_v1.json)
 
-| Cohort | Files and destination |
+| Study | Source and count matrix used |
 | --- | --- |
-| Zilionis | Place `GSE127465_human_cell_metadata_54773x25.tsv.gz` and the 12 `*_human_*_raw_counts.tsv.gz` libraries listed in the [pilot configuration](../configs/zilionis_external_pilot_v1.json) in `data/raw/GSE127465/`. The libraries are in the series supplementary RAW archive. [GSE127465](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE127465) |
-| Lee | Save the [original CELLxGENE H5AD](https://datasets.cellxgene.cziscience.com/229e74ee-9b3e-4ab2-bddb-9eccbac85b48.h5ad) as `data/raw/luad_multicohort_v1/tatsumi_h5ad.h5ad`. |
-| Song | Place `GSE117570_RAW.tar` and `NSCLC_GSE117570_CellMetainfo_table.tsv` in `data/raw/luad_multicohort_v1/`. Select **Meta information** for NSCLC_GSE117570 in TISCH2. [GSE117570](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117570) · [TISCH2](https://tisch.compbio.cn/gallery/?cancer=NSCLC&species=Human) |
-| Maroni | Extract the supplementary count libraries from `GSE136246_RAW.tar` into `data/raw/luad_multicohort_v1/`. Save the published reannotation CSV alongside them as `figshare_metadata.csv`. The importer checks overlap with Zilionis by barcode. [GSE136246](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136246) · [Figshare metadata](https://figshare.com/articles/dataset/Metadata/22246975) |
-| Yang | Place `GSE171145_RAW.tar` in `data/raw/luad_multicohort_v1/`. Major cell labels are inferred using the fixed Kim marker panel. [GSE171145](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171145) |
+| Kim | Original GSE131907 counts joined to LuCA annotations by barcode in the discovery workflow. [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131907) |
+| Laughney | LuCA count layer for selected primary LUAD samples in the Laughney study. [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123902) |
+| He | LuCA count layer and labels for the selected He study samples. [Genome Sequence Archive](https://ngdc.cncb.ac.cn/gsa/browse/CRA001963) |
+| Lambrechts | LuCA count layer, filtered to primary lung adenocarcinoma samples. [BioStudies](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-6149) |
+| Wu | LuCA count layer, filtered to primary lung adenocarcinoma samples. [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE148071) |
+| Zilionis | Twelve per-library raw count tables joined to the authors' major cell-type labels for five donors. [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE127465) |
+| Lee | Original counts and author annotations in the deposited H5AD. The download script saves it as `tatsumi_h5ad.h5ad`. [CELLxGENE collection](https://cellxgene.cziscience.com/collections/0bebef1a-4607-4584-9070-dacf89a0d635) |
+| Song | Three LUAD tumors selected from the GEO count archive and joined to TISCH2 labels. [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117570) · [TISCH2](https://tisch.compbio.cn/gallery/?cancer=NSCLC&species=Human) |
+| Maroni | Five count libraries joined to published cell-type annotations. The importer screens for overlap with Zilionis and excludes one further library with zero matching barcodes. [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136246) · [Published reannotation and Metadata CSV](https://doi.org/10.6084/m9.figshare.c.6222221.v3) |
+| Yang | Original GEO UMI tables for nine libraries from eight donors, with cell types assigned using the fixed Kim marker panel. [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171145) |
+
+Download the LuCA atlas and original Kim matrix as described in the discovery guide. For Song, select `NSCLC_GSE117570` at TISCH2 and download its cell metadata TSV. Save it as `data/raw/luad_multicohort_v1/NSCLC_GSE117570_CellMetainfo_table.tsv`. Run the following commands to fetch the other external inputs, including the Zilionis metadata and all twelve required libraries. [Discovery data instructions](discovery.md) · [TISCH2](https://tisch.compbio.cn/gallery/?cancer=NSCLC&species=Human)
+
+```sh
+mkdir -p data/raw/luad_multicohort_v1
+python scripts/download_validation_inputs.py all
+python scripts/download_validation_inputs.py all --check-only
+```
+
+The downloader verifies 25 files by byte size and SHA-256, including the two CellPhoneDB resources. If a host is unavailable, download the named file from the corresponding study and run the check again. For Maroni, the required `GSM*_*.counts.tsv.gz` files also appear in the GEO series RAW archive. The published reannotation's **Metadata** CSV belongs at `data/raw/luad_multicohort_v1/figshare_metadata.csv`. [Filenames and SHA-256 values](../configs/validation_downloads.json)
 
 ## Fit and summarize the ten cohorts
+
+Complete stage 13 to freeze the Kim state-transfer models and stage 42 to calculate the five-seed metrics. Stage 43 fits Zilionis once. Stage 44 reuses the Kim and Zilionis seed-42 metrics, fits the other eight cohorts, and retains all eligible cells for recurrence.
 
 ```sh
 "$PY" scripts/43_zilionis_external_pilot.py prepare

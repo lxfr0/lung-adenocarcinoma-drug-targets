@@ -1,6 +1,6 @@
 # Reconstruct the Kim discovery analysis
 
-Run these commands from the repository root in a Linux or WSL shell. The discovery scripts use Python 3.12. The commands below use separate interpreters for the integration and TensorFlow steps.
+Run these commands from the repository root in a Linux or WSL shell with Python 3.12 and a C++ compiler for Scanorama's Annoy dependency. The two environments keep the scientific Python and TensorFlow versions used by the study separate. Package pins cover direct dependencies and key numerical backends. [Discovery requirements](../requirements/discovery.txt) · [Refinement requirements](../requirements/refinement.txt)
 
 ```sh
 python3.12 -m venv .venv-analysis
@@ -11,6 +11,7 @@ TF=.venv-refine/bin/python
 "$TF" -m pip install -r requirements/refinement.txt
 # Only the GenoMap and ConvIDEC modules are used. Their runtime dependencies are installed above.
 "$TF" -m pip install --no-deps genomap==1.3.6
+TF_USE_LEGACY_KERAS=1 "$TF" -c 'from genomap.genomap import construct_genomap_returnT; from genomap.utils.ConvIDEC import ConvIDEC'
 ```
 
 ## Download and prepare the count matrices
@@ -31,7 +32,9 @@ curl -fL --retry 3 -o data/raw/lung_cancer_raw.h5ad https://datasets.cellxgene.c
 "$PY" scripts/06_compare_benchmark_versions.py
 ```
 
-Stage 00 verifies the atlas SHA-256. The original-count workflow should produce `data/processed/kim_luad_original_counts_qc_v2.h5ad` with 39,030 tumor cells from 11 Kim donors. Stage 01 is an optional crosswalk to the earlier Lambrechts analysis and uses additional archival inputs.
+Stage 00 verifies the atlas SHA-256 and registers the local file. The atlas download is 12,897,594,282 bytes. Stage 05 joins Kim's original barcodes to the atlas cells and restores genes omitted by the atlas. The resulting `data/processed/kim_luad_original_counts_qc_v2.h5ad` should contain 39,030 tumor cells from 11 donors.
+
+Stage 01 is an optional historical crosswalk. It additionally requires the decompressed Lambrechts Loom at `data/raw/Thienpont_Tumors_52k_v4_R_fixed.loom` and the earlier project's processed H5AD at `data/processed/lung_preprocessed.h5ad`. The ten-cohort journal workflow gets its Lambrechts cells from LuCA. [Original Lambrechts study](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-6149) · [Download historical Loom gzip](https://humancellatlas.s3.amazonaws.com/file/c3b890cc176035121ca27d9fa13b651d6e82fb41a2f7eac80906764bf6db9df7.sha256)
 
 ## Identify cell states and rank drug–target pairs
 
@@ -41,6 +44,8 @@ Stage 00 verifies the atlas SHA-256. The original-count workflow should produce 
 "$PY" scripts/08_evaluate_integration.py
 "$PY" scripts/09_descriptive_cluster_markers.py
 "$PY" scripts/10_donor_removal_sensitivity.py
+# Refresh the report with the completed leave-one-donor-out table (cached embeddings).
+"$PY" scripts/08_evaluate_integration.py
 "$PY" scripts/11_verify_discovery_extension.py
 "$PY" scripts/12_lineage_states.py
 "$PY" scripts/13_frozen_state_replication.py
@@ -55,4 +60,6 @@ Stage 00 verifies the atlas SHA-256. The original-count workflow should produce 
 "$PY" scripts/22_finalize_drug_shortlist.py
 ```
 
-Stage 12 writes the cell-state assignments to `results/discovery/lineage_states_v1/cell_state_assignments.csv`. Stage 17 writes the donor signaling summaries used by the CellPhoneDB workflow. Stages 21–22 generate the mechanism-reviewed drug map and the six-scenario ranking from the historical association tables. Continue with [CellPhoneDB and cross-cohort validation](data-and-validation.md) and [redocking](../DOCKING.md).
+Stage 07 uses the training settings from the lung study, including five pretraining epochs, a clustering-loss weight of 0.1 and a reconstruction-loss weight of 1.0. ConvIDEC refreshes its target distribution every 50 iterations. It stops when fewer than 0.1% of training cells change cluster at a subsequent target update or after 300 iterations. The stage records the training cells, transfer matrix and model source used by later cohorts. Stage 12 writes the cell-state assignments to `results/discovery/lineage_states_v1/cell_state_assignments.csv`. [GenoRefine study adapter](../scripts/genorefine_model.py) · [GenoRefine method](https://github.com/arianarahman/GenoRefine)
+
+Stage 17 writes donor-level scores for a prespecified interaction panel. Stage 37 uses these scores for comparison with its separate CellPhoneDB permutation screen. Stages 21–22 generate the mechanism-reviewed drug map and rank 27 drug–target pairs across 21 targets. Compare `consensus_drug_ranking.csv` with `ranking_weight_sensitivity.csv` in `results/biology/drug_shortlist_v2/`. The historical association columns under `resources/legacy_drug_associations/` come from the earlier lung analysis. The November 2026 DGIdb query uses a separate screened interaction list. [CellPhoneDB and cross-cohort validation](data-and-validation.md) · [Redocking](../DOCKING.md)

@@ -1,0 +1,177 @@
+[
+  {
+    "group": "cellphonedb",
+    "path": "data/external/cellphonedb_v5/cellphonedb.zip",
+    "bytes": 115911,
+    "sha256": "b726745421b6c8f091f9b464e1d20fc676908d18a6669a969eb08877f6dff07f",
+    "url": "https://raw.githubusercontent.com/ventolab/cellphonedb-data/v5.0.0/cellphonedb.zip"
+  },
+  {
+    "group": "cellphonedb",
+    "path": "data/external/cellphonedb_v5/gene_input.csv",
+    "bytes": 65195,
+    "sha256": "538fff62a77d9077e0307337552bed087817632da015c620f17666d088066623",
+    "url": "https://raw.githubusercontent.com/ventolab/cellphonedb-data/v5.0.0/data/gene_input.csv"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSE127465_human_cell_metadata_54773x25.tsv.gz",
+    "bytes": 4092351,
+    "sha256": "74d07d798bb0dd09078e4bd19267c55541c29fa8752d102740d318fc90d503a5",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127465/suppl/GSE127465_human_cell_metadata_54773x25.tsv.gz"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSM3635288_human_p3t1_raw_counts.tsv.gz",
+    "bytes": 7644903,
+    "sha256": "78fc562d594f94b6914df1155fb5ae3a72d49703775f92054951f2157ca175d7",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3635nnn/GSM3635288/suppl/GSM3635288_human_p3t1_raw_counts.tsv.gz"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSM3635289_human_p3t2_raw_counts.tsv.gz",
+    "bytes": 7855502,
+    "sha256": "6b262cb03f6723aef69d486d8b1304849d4200083a4c0af265bf8d2d0628d91e",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3635nnn/GSM3635289/suppl/GSM3635289_human_p3t2_raw_counts.tsv.gz"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSM3635290_human_p3t3_raw_counts.tsv.gz",
+    "bytes": 8232518,
+    "sha256": "5040b348e0289b1ecae5f769ad595e6ea926ab0163a8e9444f688dee049259e3",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3635nnn/GSM3635290/suppl/GSM3635290_human_p3t3_raw_counts.tsv.gz"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSM3635292_human_p4t1_raw_counts.tsv.gz",
+    "bytes": 3351831,
+    "sha256": "9e0f1ba1430e5cac5a94e681d2b03f53186d310b8e2012049b34d7aa7f830e3b",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3635nnn/GSM3635292/suppl/GSM3635292_human_p4t1_raw_counts.tsv.gz"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSM3635293_human_p4t2_raw_counts.tsv.gz",
+    "bytes": 3468948,
+    "sha256": "7aa28b75e4ec759db7de87e131b7f3af258fc1dcef423379d19f7b9457e32025",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3635nnn/GSM3635293/suppl/GSM3635293_human_p4t2_raw_counts.tsv.gz"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSM3635294_human_p4t3_raw_counts.tsv.gz",
+    "bytes": 3873062,
+    "sha256": "19989e45db3e68c0dde12a60af801b7bc029f67bda5d5ff380f641ce2d2e499a",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3635nnn/GSM3635294/suppl/GSM3635294_human_p4t3_raw_counts.tsv.gz"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSM3635296_human_p5t1_raw_counts.tsv.gz",
+    "bytes": 4309420,
+    "sha256": "e127edca42b81c7da7fc81792d6b4136729d4821dcdcbc0607426b55a0fee0bb",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3635nnn/GSM3635296/suppl/GSM3635296_human_p5t1_raw_counts.tsv.gz"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSM3635297_human_p5t2_raw_counts.tsv.gz",
+    "bytes": 5686805,
+    "sha256": "d3910bbd9901672d514f054a1259ccd7df5217e8dacad43d54f363cc5d802ab4",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3635nnn/GSM3635297/suppl/GSM3635297_human_p5t2_raw_counts.tsv.gz"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSM3635298_human_p6t1_raw_counts.tsv.gz",
+    "bytes": 6237165,
+    "sha256": "ba13009a299f14fb838590152e65ad8452a8b3ae7cadcf589b10a035ebcd8d0c",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3635nnn/GSM3635298/suppl/GSM3635298_human_p6t1_raw_counts.tsv.gz"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSM3635299_human_p6t2_raw_counts.tsv.gz",
+    "bytes": 5307572,
+    "sha256": "959b1d4f01b042a7658bf9c588684707f46c5dc3ef3d8202abd0ebc67f81af31",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3635nnn/GSM3635299/suppl/GSM3635299_human_p6t2_raw_counts.tsv.gz"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSM3635301_human_p7t1_raw_counts.tsv.gz",
+    "bytes": 8043679,
+    "sha256": "ffb5713ff68eef7f6249ffd3cbd37186a2891f00c3c4d2594f8e433754daea59",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3635nnn/GSM3635301/suppl/GSM3635301_human_p7t1_raw_counts.tsv.gz"
+  },
+  {
+    "group": "zilionis",
+    "path": "data/raw/GSE127465/GSM3635302_human_p7t2_raw_counts.tsv.gz",
+    "bytes": 7430089,
+    "sha256": "8f29ba14ed8589e21e47b35da5af34a060680adb0f9e4830fffe223f10c66846",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3635nnn/GSM3635302/suppl/GSM3635302_human_p7t2_raw_counts.tsv.gz"
+  },
+  {
+    "group": "song",
+    "path": "data/raw/luad_multicohort_v1/GSE117570_RAW.tar",
+    "bytes": 19609600,
+    "sha256": "5439975185fbd913a73a5a37a4854635a6ba2ff4271dc0dc934c2f5d31a51fb1",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE117nnn/GSE117570/suppl/GSE117570_RAW.tar"
+  },
+  {
+    "group": "yang",
+    "path": "data/raw/luad_multicohort_v1/GSE171145_RAW.tar",
+    "bytes": 100945920,
+    "sha256": "85552c2f444e80a229af250fe6d258e46c48d38812684e371cb2ad8abd0d886d",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE171nnn/GSE171145/suppl/GSE171145_RAW.tar"
+  },
+  {
+    "group": "lee",
+    "path": "data/raw/luad_multicohort_v1/tatsumi_h5ad.h5ad",
+    "bytes": 670537560,
+    "sha256": "54a3590d4fe86743757cb95c2e0c60c08819446988951db713f407924ae45068",
+    "url": "https://datasets.cellxgene.cziscience.com/229e74ee-9b3e-4ab2-bddb-9eccbac85b48.h5ad"
+  },
+  {
+    "group": "song",
+    "path": "data/raw/luad_multicohort_v1/NSCLC_GSE117570_CellMetainfo_table.tsv",
+    "bytes": 1201663,
+    "sha256": "99faad10c235957fc80be4e6e81aa56e3682590cb5926f678fcfb35ff9e02ace",
+    "manual": "https://tisch.compbio.cn/gallery/?cancer=NSCLC&species=Human"
+  },
+  {
+    "group": "maroni",
+    "path": "data/raw/luad_multicohort_v1/GSM4043243_NSC010.t1.counts.tsv.gz",
+    "bytes": 14691901,
+    "sha256": "29fb963a8e1045600e6d1af7bffbf5928e0b76107edfae88ec752b03e3eae6fd",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4043nnn/GSM4043243/suppl/GSM4043243_NSC010.t1.counts.tsv.gz"
+  },
+  {
+    "group": "maroni",
+    "path": "data/raw/luad_multicohort_v1/GSM4043257_NSC035.counts.tsv.gz",
+    "bytes": 5186039,
+    "sha256": "ecc0eb48bca4b6d1e171726a3ebfa2078abff2defc32efd4c14193f4329d3f13",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4043nnn/GSM4043257/suppl/GSM4043257_NSC035.counts.tsv.gz"
+  },
+  {
+    "group": "maroni",
+    "path": "data/raw/luad_multicohort_v1/GSM4043258_NSC036.counts.tsv.gz",
+    "bytes": 3177600,
+    "sha256": "778f18b3fe1916288d94d82c483d23caf63909204577e0ebf715c799eff9b3b2",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4043nnn/GSM4043258/suppl/GSM4043258_NSC036.counts.tsv.gz"
+  },
+  {
+    "group": "maroni",
+    "path": "data/raw/luad_multicohort_v1/GSM4043259_NSC037.counts.tsv.gz",
+    "bytes": 9502070,
+    "sha256": "a7a2fbbcd8bc1d52f7ad7277022305d885a292f4a43a694fe85d23b26d6100f3",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4043nnn/GSM4043259/suppl/GSM4043259_NSC037.counts.tsv.gz"
+  },
+  {
+    "group": "maroni",
+    "path": "data/raw/luad_multicohort_v1/GSM4043260_NSC040.counts.tsv.gz",
+    "bytes": 3709592,
+    "sha256": "b27a118dbb1a438b4421e8fc0ab8260e8d0b42cdd7103b78bf7aee6e78993e5a",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4043nnn/GSM4043260/suppl/GSM4043260_NSC040.counts.tsv.gz"
+  },
+  {
+    "group": "maroni",
+    "path": "data/raw/luad_multicohort_v1/figshare_metadata.csv",
+    "bytes": 37653258,
+    "sha256": "d52ddb4c50ca9dce40bb91ccb0da76b378e52ab55d197e23fea2479a78f4f745",
+    "figshare_collection": 6222221
+  }
+]

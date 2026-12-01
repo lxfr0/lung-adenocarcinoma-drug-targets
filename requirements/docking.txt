@@ -1,0 +1,7 @@
+# Direct Python dependencies used for the structural analysis (Python 3.12).
+# Install the Vina executable and a PyMOL interpreter as described in DOCKING.md.
+gemmi==0.7.5
+matplotlib==3.10.8
+numpy==2.4.6
+openbabel-wheel==3.1.1.23
+requests==2.32.5
