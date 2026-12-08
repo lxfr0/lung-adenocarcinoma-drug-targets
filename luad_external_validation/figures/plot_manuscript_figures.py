@@ -205,27 +205,57 @@ def draw_compartment_fractions(ax, rows):
     ax.spines[["right", "top"]].set_visible(False)
 
 
-def draw_clinical_forest(ax, clinical):
-    rows = [r for r in clinical if r["model"] == "composition_adjusted"]
-    endpoints = list(dict.fromkeys((r["cohort"], r["endpoint"], r["effect_type"], r["n"]) for r in rows))
-    for n, (cohort, endpoint, effect, count) in enumerate(endpoints):
-        for name, color, marker, offset in [("CXCL12-CXCR4", CX, "o", .15), ("APP-CD74", APP, "s", -.15)]:
-            r, = [r for r in rows if (r["cohort"], r["endpoint"], r["pair"]) == (cohort, endpoint, name)]
-            interval(ax, len(endpoints)-1-n+offset, float(r["effect"]), float(r["ci_low"]),
-                     float(r["ci_high"]), color, marker)
+def draw_clinical_forest(individual_ax, joint_ax, clinical):
+    individual = [r for r in clinical if r["model"] == "composition_adjusted"]
+    joint = [r for r in clinical if r["model"] == "joint_contrast"]
+    endpoints = list(dict.fromkeys(
+        (r["cohort"], r["endpoint"], r["effect_type"], r["n"]) for r in individual
+    ))
+    score_styles = [("CXCL12-CXCR4", CX, "o", .15), ("APP-CD74", APP, "s", -.15)]
+
+    for index, (cohort, endpoint, effect_type, count) in enumerate(endpoints):
+        y = len(endpoints) - 1 - index
+        for name, color, marker, offset in score_styles:
+            row, = [r for r in individual
+                    if (r["cohort"], r["endpoint"], r["pair"]) == (cohort, endpoint, name)]
+            interval(individual_ax, y + offset, float(row["effect"]), float(row["ci_low"]),
+                     float(row["ci_high"]), color, marker)
+        row, = [r for r in joint if (r["cohort"], r["endpoint"], r["effect_type"], r["n"])
+                == (cohort, endpoint, effect_type, count)]
+        interval(joint_ax, y, float(row["effect"]), float(row["ci_low"]),
+                 float(row["ci_high"]), DARK, "D")
+        joint_ax.text(1.15, y, f"{float(row['q_value_joint_family']):.3f}",
+                      transform=joint_ax.get_yaxis_transform(), ha="center", va="center",
+                      color=DARK, fontsize=7.7, clip_on=False)
+
     terms = {"objective_response": "Response", "os": "OS", "pfs": "PFS"}
     cohorts = {"GSE161537": "NIVOBIO", "SU2C_MARK": "SU2C-MARK"}
-    ax.set_yticks(np.arange(len(endpoints))[::-1],
-                  [f"{cohorts[c]} {terms[e]} ({effect}, n={count})" for c, e, effect, count in endpoints],
-                  fontsize=8.3)
-    ax.set_xscale("log")
-    ax.set(xlim=(.15, 12), ylim=(-.48, len(endpoints)-.45), xlabel="Adjusted ratio per standard deviation (95% CI)")
-    ax.axvline(1, c=GRAY, lw=.85, ls="--")
-    ax.set_xticks([.2, .5, 1, 2, 5, 10], ["0.2", "0.5", "1", "2", "5", "10"])
-    ax.plot([], [], "o", color=CX, label="CXCL12–CXCR4")
-    ax.plot([], [], "s", color=APP, label="APP–CD74")
-    ax.legend(loc="lower right", bbox_to_anchor=(1.01, 1.015), ncols=2, frameon=False, fontsize=8)
-    tune(ax)
+    individual_ax.set_yticks(np.arange(len(endpoints))[::-1],
+        [f"{cohorts[c]} {terms[e]} ({effect}, n={count})" for c, e, effect, count in endpoints],
+        fontsize=7.8)
+    for axis in (individual_ax, joint_ax):
+        axis.set_xscale("log")
+        axis.set_ylim(-.48, len(endpoints)-.45)
+        axis.axvline(1, c=GRAY, lw=.85, ls="--")
+        axis.tick_params(axis="x", labelsize=7.7)
+        axis.minorticks_off()
+        tune(axis)
+
+    individual_ax.set(xlim=(.15, 12), xlabel="OR or HR (95% CI)")
+    individual_ax.set_xticks([.2, .5, 1, 2, 5, 10], ["0.2", "0.5", "1", "2", "5", "10"])
+    individual_ax.set_title("Individual estimates", loc="left", y=1.17, fontsize=8.6)
+    individual_ax.plot([], [], "o", color=CX, label="CXCL12–CXCR4")
+    individual_ax.plot([], [], "s", color=APP, label="APP–CD74")
+    individual_ax.legend(loc="lower left", bbox_to_anchor=(-.01, 1.0), ncols=2, frameon=False,
+                         fontsize=7.2, handletextpad=.29, columnspacing=.73, borderaxespad=0)
+
+    joint_ax.set(xlim=(.02, 6), xlabel="Ratio of ORs or HRs (95% CI)", yticks=[])
+    joint_ax.set_xticks([.02, .1, .5, 1, 5], ["0.02", "0.1", "0.5", "1", "5"])
+    joint_ax.set_title("Joint contrast", loc="left", y=1.17, fontsize=8.6)
+    joint_ax.text(.0, 1.035, "CXCL12–CXCR4 / APP–CD74", transform=joint_ax.transAxes,
+                  fontsize=7.1, va="bottom", color=DARK)
+    joint_ax.text(1.15, 1.035, r"$q$", transform=joint_ax.transAxes, ha="center",
+                  va="bottom", fontsize=8.1, color=DARK)
 
 
 def spatial_clinical_figure(source, out):
@@ -238,8 +268,9 @@ def spatial_clinical_figure(source, out):
     draw_compartment_fractions(fractions, records(spatial / "donor_compartment_t_fraction.csv"))
     fig.text(.555, .972, r"$\bf{b}$  Paired compartment fractions", weight="bold", color=DARK)
 
-    clinical = fig.add_axes([.31, .109, .656, .306])
-    draw_clinical_forest(clinical, records(source / "clinical/effects.csv"))
+    clinical = fig.add_axes([.30, .109, .32, .273])
+    joint = fig.add_axes([.66, .109, .265, .273])
+    draw_clinical_forest(clinical, joint, records(source / "clinical/effects.csv"))
     fig.text(.005, .478, r"$\bf{c}$  Clinical outcome associations", weight="bold", color=DARK)
     fig.savefig(out / "spatial_clinical.pdf", bbox_inches="tight", pad_inches=.08, dpi=325)
     plt.close(fig)
