@@ -6,7 +6,7 @@ Which signals between T cells and neighboring cells recur across patients with l
 
 ## Study workflow and reproducibility
 
-The [LUAD analysis guide](luad_external_validation/README.md) follows the four panels
+The [LUAD external validation guide](luad_external_validation/README.md) follows the four panels
 in Figure 1 and links each figure and table to its code and source data.
 
 Run a check using the Python standard library and the files included with this release:

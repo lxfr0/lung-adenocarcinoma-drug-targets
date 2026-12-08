@@ -1,4 +1,4 @@
-# Lung adenocarcinoma analysis and reviewer guide
+# LUAD external validation and reviewer guide
 
 **Code author:** Alexander Rahman
 
