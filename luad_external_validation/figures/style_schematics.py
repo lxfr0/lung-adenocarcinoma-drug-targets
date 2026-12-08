@@ -11,7 +11,7 @@ import fitz
 
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_OUTPUT = HERE.parents[1] / "results" / "scientific_reports_figures"
+DEFAULT_OUTPUT = HERE.parents[1] / "results" / "luad_external_validation_figures"
 COLOR = re.compile(rb"(?<!\S)([.\d]+)\s+([.\d]+)\s+([.\d]+)\s+(rg|RG)(?=\s|$)")
 WORKFLOW = {
     "11135F": "223747", "E71ED2": "527187", "FBF0FB": "F2F6F8",

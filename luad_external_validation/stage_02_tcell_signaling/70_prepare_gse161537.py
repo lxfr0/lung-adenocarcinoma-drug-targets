@@ -160,7 +160,7 @@ def main():
         "sample_id_join": "Expression Patient_number to GEO patient id, separately confirmed against GEO sample title.",
         "expression_unit": "Source log2 CPM; European decimal commas parsed on import.",
         "expression_sample_count_in_source": len(samples),
-        "luad_analysis_sample_count": len(clinical),
+        "luad_external_validation_sample_count": len(clinical),
         "targets": expression.shape[1],
         "focal_genes_present": list(FOCAL_GENES),
         "recist_categories": clinical["response"].fillna("missing").value_counts().to_dict(),

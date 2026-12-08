@@ -22,7 +22,7 @@ APP = "#A3533F"
 GRAY = "#63717A"
 DARK = "#263442"
 HERE = Path(__file__).resolve().parent
-DEFAULT_OUTPUT = HERE.parents[1] / "results" / "scientific_reports_figures"
+DEFAULT_OUTPUT = HERE.parents[1] / "results" / "luad_external_validation_figures"
 COHORT_NAMES = {
     "He_CRA001963": "He",
     "Lambrechts_EMTAB6149": "Lambrechts",

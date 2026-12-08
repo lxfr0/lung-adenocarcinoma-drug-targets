@@ -1,4 +1,4 @@
-# Lung adenocarcinoma analysis and reviewer guide
+# LUAD external validation and reviewer guide
 
 **Code author:** Alexander Rahman
 
@@ -16,7 +16,7 @@ Eight of the nine contributed the 49 matched donors for the focal comparison.
 Run from the repository root with Python 3.12:
 
 ```sh
-python scientific_reports/check_source_data.py
+python luad_external_validation/check_source_data.py
 ```
 
 This standard-library command reads the [included source tables](source_data/README.md)

@@ -12,7 +12,7 @@ import fitz
 
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_OUTPUT = HERE.parents[1] / "results" / "scientific_reports_figures"
+DEFAULT_OUTPUT = HERE.parents[1] / "results" / "luad_external_validation_figures"
 LINE = (0.32, 0.44, 0.53)
 INK = (0.13, 0.22, 0.28)
 PAGE = fitz.Rect(0, 0, 466, 324)

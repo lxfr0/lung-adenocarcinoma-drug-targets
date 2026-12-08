@@ -15,14 +15,14 @@ screen uses the environment and public database in the
 ## Start with the included evidence
 
 ```sh
-python scientific_reports/stage_02_tcell_signaling/00_verify_baseline.py
-python scientific_reports/stage_02_tcell_signaling/10_freeze_candidate_manifest.py
-python scientific_reports/stage_02_tcell_signaling/30_meta_and_loco.py --scores scientific_reports/source_data/donor_scoring/donor_candidate_scores.csv.gz --manifest scientific_reports/source_data/donor_scoring/frozen_candidate_manifest.csv
+python luad_external_validation/stage_02_tcell_signaling/00_verify_baseline.py
+python luad_external_validation/stage_02_tcell_signaling/10_freeze_candidate_manifest.py
+python luad_external_validation/stage_02_tcell_signaling/30_meta_and_loco.py --scores luad_external_validation/source_data/donor_scoring/donor_candidate_scores.csv.gz --manifest luad_external_validation/source_data/donor_scoring/frozen_candidate_manifest.csv
 ```
 
 These commands verify the archived discovery handoff, freeze the 439
 candidate routes, and refit recurrence from the released donor scores.
-The outputs are written to `scientific_reports/results/` under
+The outputs are written to `luad_external_validation/results/` under
 `00_baseline_verification`, `10_candidate_manifest` and `30_meta_and_loco`.
 Tables S2–S5 and Figure 3 trace to these results and the donor score inputs.
 
@@ -33,9 +33,9 @@ and [its screen summary](../../scripts/40_summarize_cellphonedb_sensitivity.py).
 The [input collection script](01_collect_baseline_inputs.py) copies the baseline
 discovery and recurrence results into a local snapshot. By default the
 verification and scoring scripts read the archived snapshot supplied with the release.
-To verify a regenerated snapshot, pass `--input-dir scientific_reports/data/baseline_snapshot`
-to both 00 and 10. To score from it, pass `--baseline-snapshot scientific_reports/data/baseline_snapshot`
-and `--proxy-audit scientific_reports/data/baseline_snapshot/excluded_nonprotein_proxies.csv` to 20.
+To verify a regenerated snapshot, pass `--input-dir luad_external_validation/data/baseline_snapshot`
+to both 00 and 10. To score from it, pass `--baseline-snapshot luad_external_validation/data/baseline_snapshot`
+and `--proxy-audit luad_external_validation/data/baseline_snapshot/excluded_nonprotein_proxies.csv` to 20.
 
 The [Stage 1 guides](../stage_01_cell_state_mapping/README.md) give the public
 data sources for the baseline `counts.h5ad`, cohort manifests and broad
@@ -44,13 +44,13 @@ baseline workspace, pass `--baseline-project PATH_TO_BASELINE` to 20,
 40 and 50.
 
 ```sh
-python scientific_reports/stage_02_tcell_signaling/20_score_donor_candidates.py
-python scientific_reports/stage_02_tcell_signaling/30_meta_and_loco.py
-python scientific_reports/stage_02_tcell_signaling/40_specificity_controls.py
-python scientific_reports/stage_02_tcell_signaling/50_liana_consensus.py
+python luad_external_validation/stage_02_tcell_signaling/20_score_donor_candidates.py
+python luad_external_validation/stage_02_tcell_signaling/30_meta_and_loco.py
+python luad_external_validation/stage_02_tcell_signaling/40_specificity_controls.py
+python luad_external_validation/stage_02_tcell_signaling/50_liana_consensus.py
 ```
 
-The run outputs are written under `scientific_reports/results/`.
+The run outputs are written under `luad_external_validation/results/`.
 The [matched controls and permutations](../source_data/donor_controls/) support
 Tables S6–S7. The [paired LIANA+ scores and summary](../source_data/communication_consensus/)
 support Table S8.
@@ -58,22 +58,22 @@ support Table S8.
 ## Spatial and clinical analyses
 
 ```sh
-python scientific_reports/stage_02_tcell_signaling/60_extract_spatial_cosmx.py
-python scientific_reports/stage_02_tcell_signaling/61_summarize_spatial_compartments.py
-python scientific_reports/stage_02_tcell_signaling/70_prepare_gse161537.py
-python scientific_reports/stage_02_tcell_signaling/70_prepare_su2c.py
-python scientific_reports/stage_02_tcell_signaling/70_compare_clinical.py --cohort GSE161537 --cohort SU2C_MARK
+python luad_external_validation/stage_02_tcell_signaling/60_extract_spatial_cosmx.py
+python luad_external_validation/stage_02_tcell_signaling/61_summarize_spatial_compartments.py
+python luad_external_validation/stage_02_tcell_signaling/70_prepare_gse161537.py
+python luad_external_validation/stage_02_tcell_signaling/70_prepare_su2c.py
+python luad_external_validation/stage_02_tcell_signaling/70_compare_clinical.py --cohort GSE161537 --cohort SU2C_MARK
 ```
 
 The extraction uses [He et al.'s CosMx sections](https://doi.org/10.1038/s41587-022-01483-z)
 and their labels from the pinned [SpatialCorpus-110M H5AD](https://huggingface.co/datasets/theislab/SpatialCorpus-110M/blob/5494a62f93d612cbc8a4ef773dc82f6b1e7a1218/nanostring_lung_annotated_filtered.h5ad).
 The compartment summary averages section-level fractions within each of the
-four LUAD donors. Its outputs in `scientific_reports/results/61_spatial_compartments/`
+four LUAD donors. Its outputs in `luad_external_validation/results/61_spatial_compartments/`
 support Figure 4a,b and Table S9.
 
 The clinical preparation scripts use [GSE161537](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161537)
 and [SU2C-MARK](https://doi.org/10.5281/zenodo.7849582).
-The clinical model outputs in `scientific_reports/results/70_clinical_relevance/`
+The clinical model outputs in `luad_external_validation/results/70_clinical_relevance/`
 support Figure 4c and Tables S10–S11.
 
 **Handoff to Stage 3.** Use the paired-donor specificity ranks to order the

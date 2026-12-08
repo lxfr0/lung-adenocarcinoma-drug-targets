@@ -1,7 +1,7 @@
 """Summarize the paper's key source-data values without installing analysis packages.
 
 Author: Alexander Rahman
-Inputs: The small CSV exports in scientific_reports/source_data.
+Inputs: The small CSV exports in luad_external_validation/source_data.
 Outputs: A printed summary ordered by the four Figure 1 stages.
 """
 

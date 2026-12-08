@@ -10,7 +10,7 @@ questions.
 
 ## Find the evidence
 
-| Script | Purpose | Main output under `scientific_reports/results/` |
+| Script | Purpose | Main output under `luad_external_validation/results/` |
 | --- | --- | --- |
 | [90_run_mavorixafor.py](90_run_mavorixafor.py) | Replay the frozen 8ZPM mavorixafor search and run the three additional seeds. Audit the executable, search settings and prepared inputs. | `90_docking/` run records and PDBQT poses |
 | [90_evaluate_mavorixafor.py](90_evaluate_mavorixafor.py) | Measure symmetry-corrected RMSD in the fixed receptor frame and compare top-ranked and closest returned poses. | `90_docking/run_metrics.csv`, `pose_metrics.csv` |
@@ -47,7 +47,7 @@ protocol for a byte-matched replay. The runner verifies its SHA-256 against
 the protocol before searching. Run the two commands in the same environment.
 
 ```powershell
-$Stage = "scientific_reports/stage_04_structural_evaluation"
+$Stage = "luad_external_validation/stage_04_structural_evaluation"
 $FrozenVina = "C:/path/to/vina_1.2.7_win.exe"
 python "$Stage/90_run_mavorixafor.py" --vina $FrozenVina
 python "$Stage/90_evaluate_mavorixafor.py"
@@ -67,8 +67,8 @@ Use the path to your installed Vina 1.2.7 executable below. The examples use a
 POSIX shell and separate output directories for each search protocol.
 
 ```sh
-stage=scientific_reports/stage_04_structural_evaluation
-results=scientific_reports/results
+stage=luad_external_validation/stage_04_structural_evaluation
+results=luad_external_validation/results
 vina=/path/to/vina
 
 python "$stage/91_prepare_plerixafor.py"

@@ -4,12 +4,12 @@ Alexander Rahman’s figure scripts use the [released source data](../source_dat
 
 ```sh
 python -m pip install 'numpy==2.4.6' 'matplotlib==3.10.8' 'PyMuPDF==1.28.0'
-python scientific_reports/figures/style_schematics.py
-python scientific_reports/figures/plot_workflow_figure.py
-python scientific_reports/figures/plot_manuscript_figures.py
+python luad_external_validation/figures/style_schematics.py
+python luad_external_validation/figures/plot_workflow_figure.py
+python luad_external_validation/figures/plot_manuscript_figures.py
 ```
 
-The scripts write the PDFs to `results/scientific_reports_figures/`. All three accept `--output` for a different destination. Use the same destination for the first two commands so the workflow script can find the recolored intermediate.
+The scripts write the PDFs to `results/luad_external_validation_figures/`. All three accept `--output` for a different destination. Use the same destination for the first two commands so the workflow script can find the recolored intermediate.
 
 | Paper item | Output | Inputs |
 | --- | --- | --- |
