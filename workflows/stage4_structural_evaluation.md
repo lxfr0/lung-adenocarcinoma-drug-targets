@@ -1,8 +1,11 @@
 # Stage 4 — Structural Evaluation
 
-## Paper scope
+## Current manuscript
 
-This group supports Figure 5, the structural fields in Table II and Supplementary Section S6 / Table S7.
+Use the [current Stage 4 guide](../luad_external_validation/stage_04_structural_evaluation/README.md)
+for Figure 5, Supplementary Figure S4, and Supplementary Tables S13–S14. The
+baseline mavorixafor and TGFBR1 probe workflows below also support the
+overlays in Supplementary Figure S3.
 
 ## Code branches
 
@@ -16,7 +19,11 @@ The baseline structural calculations and CellPhoneDB screen were independent com
 
 This stage uses the docking chemistry environment, a PyMOL-capable interpreter, AutoDock Vina and optionally the AutoGrid/C++ toolchain. Follow [DOCKING.md](../DOCKING.md). The helpers are `scripts/docking_chemistry.py`, `scripts/docking_tools.py` and `scripts/build_autogrid_linux.sh`.
 
-## Primary artifacts
+## Local numbered-script outputs
+
+The CXCR4 scoring and AutoDock4 sensitivity directories contain archived
+diagnostics. The manuscript's plerixafor ensemble results come from the
+current Stage 4 scripts and the associated released tables.
 
 - `results/docking/redocking_v1/pose_metrics.csv`
 - `results/docking/redocking_v1/run_metrics.csv`

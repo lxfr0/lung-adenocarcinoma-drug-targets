@@ -2,18 +2,19 @@
   "schema_version": 1,
   "ordering": "paper_evidence",
   "script_numbering": "development_chronology",
-  "ordering_note": "The paper stages follow the scientific evidence path. Numbered scripts retain the order in which the analysis was developed, so script numbers are not execution instructions.",
+  "ordering_note": "Stages follow the manuscript's evidence order. Numbered scripts retain their development order. Use the stage guides for execution order and the current paper-to-code map for figures and tables.",
   "stages": [
     {
       "id": 1,
       "slug": "cell_state_mapping_and_benchmarking",
       "title": "Cell-State Mapping and Benchmarking",
-      "guide": "workflows/stage1_cell_states.md",
+      "guide": "luad_external_validation/stage_01_cell_state_mapping/README.md",
       "paper_items": [
-        "Table I",
-        "Figures 1-3",
-        "Supplementary Sections S1-S3",
-        "Supplementary Section S8 benchmarking and frozen-state results"
+        "Figure 1a",
+        "Figure 2a",
+        "Table 1",
+        "Supplementary Figure S1",
+        "Supplementary Table S1"
       ],
       "environments": [
         "analysis",
@@ -40,7 +41,7 @@
         {"path": "scripts/15_exploratory_priorities.py", "role": "Produce an intermediate state-priority layer.", "status": "intermediate"},
         {"path": "scripts/16_annotate_states.py", "role": "Annotate states and aggregate expression.", "status": "bridge"},
         {"path": "scripts/41_kim_seed_benchmark.py", "role": "Refit integration methods across the specified Kim seeds.", "status": "current_table_i"},
-        {"path": "scripts/42_evaluate_kim_seed_benchmark.py", "role": "Compute the metrics reported in Table I.", "status": "current_table_i"},
+        {"path": "scripts/42_evaluate_kim_seed_benchmark.py", "role": "Compute the metrics reported in Table 1.", "status": "current_table_1"},
         {"path": "scripts/43_zilionis_external_pilot.py", "role": "Prepare and evaluate the independent Zilionis pilot.", "status": "current"},
         {"path": "scripts/44_luad_multicohort_benchmark.py", "role": "Prepare and benchmark the ten LUAD cohorts.", "status": "current"},
         {"path": "scripts/45_luad_microenvironment_recurrence.py", "role": "Transfer frozen states and test donor recurrence.", "status": "shared", "shared_with": [2]},
@@ -50,29 +51,38 @@
       "shared_scripts": [],
       "dependencies": [],
       "primary_outputs": [
-        {"path": "results/benchmarks/scanorama_genorefine_v1/comparison.png", "paper_items": ["Figure 3"], "kind": "figure source"},
-        {"path": "results/discovery/lineage_states_v1/cell_state_assignments.csv", "paper_items": ["Figures 1 and 3"], "kind": "cell-state assignments"},
-        {"path": "results/discovery/lineage_states_v1/state_summary.csv", "paper_items": ["Figure 3"], "kind": "state summary"},
-        {"path": "results/benchmarks/kim_seed_benchmark_v1/method_summary.csv", "paper_items": ["Table I"], "kind": "benchmark summary"},
-        {"path": "results/benchmarks/kim_seed_benchmark_v1/seed_metrics.csv", "paper_items": ["Table I provenance"], "kind": "per-fit metrics"},
-        {"path": "results/validation/luad_multicohort_v1/study_paired_metrics.csv", "paper_items": ["Figure 2(a)"], "kind": "external benchmark summary"},
-        {"path": "results/validation/luad_multicohort_v1/all_frozen_marker_results.csv", "paper_items": ["Supplementary Section S8"], "kind": "frozen-state results"}
+        {"path": "luad_external_validation/source_data/benchmarks/kim_embedding_seed_metrics.csv", "paper_items": ["Table 1"],"kind": "Kim per-fit benchmark metrics"},
+        {"path": "luad_external_validation/source_data/cell_states/cohort_inventory.csv", "paper_items": ["Supplementary Table S1"],"kind": "cohort inventory"},
+        {"path": "luad_external_validation/source_data/cell_states/kim_tnk_state_composition.csv", "paper_items": ["Figure 2a"],"kind": "Kim state composition"},
+        {"path": "luad_external_validation/source_data/benchmarks/figure_s1_paired_metrics.csv", "paper_items": ["Supplementary Figure S1"],"kind": "external embedding contrasts"}
+      ],
+      "analysis_entry_points": [
+        "scripts/12_lineage_states.py",
+        "scripts/41_kim_seed_benchmark.py",
+        "scripts/42_evaluate_kim_seed_benchmark.py",
+        "scripts/44_luad_multicohort_benchmark.py",
+        "scripts/46_import_luad_public_counts.py",
+        "scripts/47_summarize_luad_multicohort.py"
       ]
     },
     {
       "id": 2,
       "slug": "t_cell_communication_and_donor_recurrence",
       "title": "T-Cell Communication and Donor Recurrence",
-      "guide": "workflows/stage2_tcell_communication.md",
+      "guide": "luad_external_validation/stage_02_tcell_signaling/README.md",
       "paper_items": [
+        "Figure 1b",
+        "Figure 2b,c",
+        "Figure 3",
         "Figure 4",
-        "donor-recurrence results",
-        "Supplementary Section S4",
-        "Supplementary Section S8 recurrence and CSF1R results"
+        "Supplementary Figure S1",
+        "Supplementary Tables S2–S11"
       ],
       "environments": [
         "CellPhoneDB",
-        "analysis"
+        "analysis",
+        "LIANA+",
+        "spatial and clinical data preparation"
       ],
       "scripts": [
         {"path": "scripts/17_donor_signaling.py", "role": "Score the prespecified donor-level ligand-receptor panel.", "status": "bridge"},
@@ -82,31 +92,52 @@
         {"path": "scripts/49_check_pd_l1_pd_1_presence.py", "role": "Measure donor-level PD-L1 and PD-1 RNA presence.", "status": "current"}
       ],
       "shared_scripts": [
-        {"path": "scripts/45_luad_microenvironment_recurrence.py", "owned_by": 1, "role": "Test frozen communication routes by donor."},
-        {"path": "scripts/47_summarize_luad_multicohort.py", "owned_by": 1, "role": "Aggregate donor-level recurrence across cohorts."}
+        {"path": "scripts/45_luad_microenvironment_recurrence.py", "owned_by": 1,"role": "Test frozen communication routes by donor."},
+        {"path": "scripts/47_summarize_luad_multicohort.py", "owned_by": 1,"role": "Aggregate donor-level recurrence across cohorts."}
       ],
       "dependencies": [
-        {"stage": 1, "type": "cell-state assignments and validation-cohort preparation"}
+        {"stage": 1,"type": "cell-state assignments and validation-cohort preparation"}
       ],
       "primary_outputs": [
-        {"path": "results/biology/cellphonedb_v5_discovery_v1/t_cell_exploratory_calls.csv", "paper_items": ["Figure 4"], "kind": "CellPhoneDB calls"},
-        {"path": "results/biology/cellphonedb_dgidb_v1/cellphonedb_sensitivity.json", "paper_items": ["Figure 4", "Supplementary Section S4"], "kind": "permutation sensitivity"},
-        {"path": "results/biology/cellphonedb_dgidb_v1/cxcl12_cxcr4_paired_donor_detection.csv", "paper_items": ["Figure 4"], "kind": "Kim donor codetection"},
-        {"path": "results/validation/luad_multicohort_v1/study_edge_recurrence.csv", "paper_items": ["Figures 1 and 2(a)"], "kind": "cross-cohort recurrence"},
-        {"path": "results/validation/luad_multicohort_v1/all_donor_edge_detection.csv", "paper_items": ["Supplementary Section S8"], "kind": "donor-level recurrence"},
-        {"path": "results/validation/csf1r_ligand_sources_v1/cohort_summary.csv", "paper_items": ["Supplementary Section S8"], "kind": "CSF1R source summary"}
+        {"path": "luad_external_validation/source_data/cell_states/t_cell_exploratory_calls.csv", "paper_items": ["Figure 2b,c"],"kind": "Kim CellPhoneDB calls"},
+        {"path": "luad_external_validation/source_data/benchmarks/figure_s1_edge_recurrence.csv", "paper_items": ["Supplementary Figure S1"],"kind": "broad cell-group co-detection"},
+        {"path": "luad_external_validation/source_data/donor_scoring/frozen_candidate_manifest.csv", "paper_items": ["Supplementary Table S2"],"kind": "frozen candidate inventory"},
+        {"path": "luad_external_validation/source_data/donor_scoring/donor_candidate_scores.csv.gz", "paper_items": ["Supplementary Table S2"],"kind": "per-donor scores"},
+        {"path": "luad_external_validation/source_data/donor_scoring/paired_cxcl12_app_by_cohort.csv", "paper_items": ["Figure 3"],"kind": "matched-cohort fractions"},
+        {"path": "luad_external_validation/source_data/donor_scoring/candidate_meta_analysis.csv", "paper_items": ["Figure 3", "Supplementary Tables S3–S4"],"kind": "pooled recurrence"},
+        {"path": "luad_external_validation/source_data/donor_scoring/leave_one_cohort_out.csv", "paper_items": ["Figure 3", "Supplementary Table S5"],"kind": "cohort-omission results"},
+        {"path": "luad_external_validation/source_data/donor_controls/donor_permutations.csv", "paper_items": ["Supplementary Table S6"],"kind": "donor permutations"},
+        {"path": "luad_external_validation/source_data/donor_controls/matched_control_comparison.csv", "paper_items": ["Supplementary Table S7"],"kind": "matched controls"},
+        {"path": "luad_external_validation/source_data/communication_consensus/paired_consensus_summary.csv", "paper_items": ["Supplementary Table S8"],"kind": "LIANA+ consensus"},
+        {"path": "luad_external_validation/source_data/spatial_compartments/cosmx_section_map.csv.gz", "paper_items": ["Figure 4a"],"kind": "spatial section map"},
+        {"path": "luad_external_validation/source_data/spatial_compartments/donor_compartment_t_fraction.csv", "paper_items": ["Figure 4b", "Supplementary Table S9"],"kind": "donor compartment fractions"},
+        {"path": "luad_external_validation/source_data/clinical/denominators.csv", "paper_items": ["Supplementary Table S10"],"kind": "endpoint denominators"},
+        {"path": "luad_external_validation/source_data/clinical/effects.csv", "paper_items": ["Figure 4c", "Supplementary Table S11"],"kind": "clinical model effects and joint contrasts"}
+      ],
+      "analysis_entry_points": [
+        "scripts/37_run_cellphonedb.py",
+        "scripts/40_summarize_cellphonedb_sensitivity.py",
+        "luad_external_validation/stage_02_tcell_signaling/10_freeze_candidate_manifest.py",
+        "luad_external_validation/stage_02_tcell_signaling/20_score_donor_candidates.py",
+        "luad_external_validation/stage_02_tcell_signaling/30_meta_and_loco.py",
+        "luad_external_validation/stage_02_tcell_signaling/40_specificity_controls.py",
+        "luad_external_validation/stage_02_tcell_signaling/50_liana_consensus.py",
+        "luad_external_validation/stage_02_tcell_signaling/60_extract_spatial_cosmx.py",
+        "luad_external_validation/stage_02_tcell_signaling/61_summarize_spatial_compartments.py",
+        "luad_external_validation/stage_02_tcell_signaling/70_prepare_gse161537.py",
+        "luad_external_validation/stage_02_tcell_signaling/70_prepare_su2c.py",
+        "luad_external_validation/stage_02_tcell_signaling/70_compare_clinical.py"
       ]
     },
     {
       "id": 3,
       "slug": "drug_matching_and_prioritization",
       "title": "Drug Matching and Prioritization",
-      "guide": "workflows/stage3_drug_matching.md",
+      "guide": "luad_external_validation/stage_03_drug_matching/README.md",
       "paper_items": [
-        "Table II",
-        "Figure 2(b)",
-        "Supplementary Section S5 / Table S6",
-        "Supplementary Section S7 / Table S8"
+        "Figure 1c",
+        "Supplementary Figure S2",
+        "Supplementary Table S12"
       ],
       "environments": [
         "analysis"
@@ -116,34 +147,36 @@
         {"path": "scripts/19_verify_biology_report.py", "role": "Review and curate annotations and historical associations.", "status": "current"},
         {"path": "scripts/20_normal_lung_specificity.py", "role": "Compare tumor and paired nonmalignant expression.", "status": "current"},
         {"path": "scripts/21_curate_drug_targets.py", "role": "Curate direct drug mechanisms and source evidence.", "status": "current"},
-        {"path": "scripts/22_finalize_drug_shortlist.py", "role": "Generate the final 27-pair ranking and weight sensitivity.", "status": "current_table_s6"},
-        {"path": "scripts/38_link_cellphonedb_dgidb.py", "role": "Match eligible CellPhoneDB endpoints to source-verified DGIdb agents and structures.", "status": "current_table_s8"}
+        {"path": "scripts/22_finalize_drug_shortlist.py", "role": "Plot paired tissue expression and reproduce the earlier 27-pair ranking and sensitivity.", "status": "paired_tissue_figure_and_archived_ranking"},
+        {"path": "scripts/38_link_cellphonedb_dgidb.py", "role": "Match eligible CellPhoneDB endpoints to source-verified DGIdb agents and structures.", "status": "supporting_archive"}
       ],
       "shared_scripts": [],
       "dependencies": [
-        {"stage": 1, "type": "state definitions and expression summaries"},
-        {"stage": 2, "type": "CellPhoneDB screen for the DGIdb-directed branch"}
+        {"stage": 1,"type": "state definitions and expression summaries"},
+        {"stage": 2,"type": "external donor ranks and frozen discovery evidence"}
       ],
       "primary_outputs": [
-        {"path": "results/biology/target_priorities_v1/all_gene_priorities.csv", "paper_items": ["intermediate analysis"], "kind": "gene priorities"},
-        {"path": "results/biology/normal_lung_v1/paired_celltype_summary.csv.gz", "paper_items": ["Figure 2(b)"], "kind": "paired tissue summary"},
-        {"path": "results/biology/drug_mapping_v2/verified_direct_drug_target_map.csv", "paper_items": ["Table II"], "kind": "curated drug map"},
-        {"path": "results/biology/drug_shortlist_v2/consensus_drug_ranking.csv", "paper_items": ["Supplementary Table S6"], "kind": "final expression-based ranking"},
-        {"path": "results/biology/drug_shortlist_v2/ranking_weight_sensitivity.csv", "paper_items": ["Supplementary Table S6"], "kind": "weight sensitivity"},
-        {"path": "results/biology/cellphonedb_dgidb_v1/verified_candidates.csv", "paper_items": ["Figure 1", "Table II", "Supplementary Table S8"], "kind": "DGIdb candidates"},
-        {"path": "results/biology/cellphonedb_dgidb_v1/structural_routes.csv", "paper_items": ["Table II", "Supplementary Table S8"], "kind": "structure routes"},
-        {"path": "results/biology/cellphonedb_dgidb_v1/screen_to_pose_crosswalk.csv", "paper_items": ["Supplementary Table S8"], "kind": "screen-to-structure crosswalk"}
+        {"path": "luad_external_validation/source_data/cell_states/paired_tissue_estimates.csv", "paper_items": ["Supplementary Figure S2"],"kind": "paired tissue expression"},
+        {"path": "luad_external_validation/source_data/drug_targets/drug_options.csv", "paper_items": ["Figure 1c", "Supplementary Table S12"],"kind": "curated agents"},
+        {"path": "luad_external_validation/source_data/drug_targets/dgidb_four_gene_claims.tsv", "paper_items": ["Supplementary Table S12"],"kind": "DGIdb source claims"}
+      ],
+      "analysis_entry_points": [
+        "scripts/20_normal_lung_specificity.py",
+        "luad_external_validation/stage_03_drug_matching/80_rank_targets.py",
+        "luad_external_validation/stage_03_drug_matching/80_match_drugs.py"
       ]
     },
     {
       "id": 4,
       "slug": "structural_evaluation",
       "title": "Structural Evaluation",
-      "guide": "workflows/stage4_structural_evaluation.md",
+      "guide": "luad_external_validation/stage_04_structural_evaluation/README.md",
       "paper_items": [
+        "Figure 1d",
         "Figure 5",
-        "Table II structural fields",
-        "Supplementary Section S6 / Table S7"
+        "Figure 6",
+        "Supplementary Figures S3–S4",
+        "Supplementary Tables S13–S14"
       ],
       "environments": [
         "docking chemistry",
@@ -173,32 +206,56 @@
       ],
       "shared_scripts": [],
       "dependencies": [
-        {"stage": 3, "type": "curated structure routes and selected TGFBR1 probe"}
+        {"stage": 3,"type": "mechanism-reviewed candidates and curated structure routes"}
       ],
       "primary_outputs": [
-        {"path": "results/docking/redocking_v1/pair_summary.csv", "paper_items": ["Figure 5", "Supplementary Table S7"], "kind": "baseline pair summary"},
-        {"path": "results/docking/redocking_v1/pose_metrics.csv", "paper_items": ["Supplementary Table S7"], "kind": "baseline pose metrics"},
-        {"path": "results/docking/redocking_v1/pymol", "paper_items": ["Figure 5"], "kind": "baseline structural views"},
-        {"path": "results/docking/cxcr4_revision_v2", "paper_items": ["Supplementary Section S6"], "kind": "CXCR4 sensitivity outputs"},
-        {"path": "results/docking/cxcr4_ad4_v3", "paper_items": ["Supplementary Section S6"], "kind": "AutoDock4 sensitivity outputs"},
-        {"path": "results/docking/cellphonedb_dgidb_probe_v1/protocol.json", "paper_items": ["Table II"], "kind": "probe protocol"},
-        {"path": "results/docking/cellphonedb_dgidb_probe_v1/pair_summary.csv", "paper_items": ["Figure 5", "Supplementary Table S7"], "kind": "probe pair summary"},
-        {"path": "results/docking/cellphonedb_dgidb_probe_v1/pymol", "paper_items": ["Figure 5"], "kind": "probe structural views"}
+        {"path": "luad_external_validation/source_data/cell_states/primary_pose_metrics.csv", "paper_items": ["Figure 5a", "Supplementary Figure S3"],"kind": "baseline pose recovery"},
+        {"path": "luad_external_validation/source_data/docking/mavorixafor_8zpm/run_metrics.csv", "paper_items": ["Figure 5a,b", "Supplementary Table S13"],"kind": "mavorixafor comparisons"},
+        {"path": "luad_external_validation/source_data/docking/plerixafor_8zpn_flexible/run_metrics.csv", "paper_items": ["Figure 5a", "Supplementary Table S13"],"kind": "flexible-plerixafor searches"},
+        {"path": "luad_external_validation/source_data/docking/plerixafor_8zpn_rigid_ensemble/selected_pose_metrics.csv", "paper_items": ["Figure 5c", "Supplementary Figure S4"],"kind": "selected rigid-ring poses"},
+        {"path": "luad_external_validation/source_data/docking/plerixafor_8zpn_rigid_ensemble/closest_returned.sdf", "paper_items": ["Figure 5c", "Supplementary Figure S4", "Supplementary Table S14"],"kind": "representative pose coordinates"},
+        {"path": "luad_external_validation/source_data/docking/plerixafor_8zpn_rigid_ensemble/run_metrics.csv", "paper_items": ["Figure 5a", "Supplementary Table S13"],"kind": "rigid-ring search results"},
+        {"path": "luad_external_validation/source_data/docking/tgfbr1_sb431542_3tzm/run_metrics.csv", "paper_items": ["Figure 5a", "Supplementary Table S13"],"kind": "TGFBR1 probe"}
+      ],
+      "analysis_entry_points": [
+        "scripts/39_redock_cellphonedb_dgidb_probe.py",
+        "luad_external_validation/stage_04_structural_evaluation/90_run_mavorixafor.py",
+        "luad_external_validation/stage_04_structural_evaluation/90_evaluate_mavorixafor.py",
+        "luad_external_validation/stage_04_structural_evaluation/91_prepare_plerixafor.py",
+        "luad_external_validation/stage_04_structural_evaluation/91_run_plerixafor.py",
+        "luad_external_validation/stage_04_structural_evaluation/91_run_native_local_only.py",
+        "luad_external_validation/stage_04_structural_evaluation/93_prepare_plerixafor_8u4p.py",
+        "luad_external_validation/stage_04_structural_evaluation/94_plerixafor_ring_ensemble.py",
+        "luad_external_validation/stage_04_structural_evaluation/render_figure5_pockets.py"
       ]
     }
   ],
   "supersession_notes": [
     {
-      "scripts": ["scripts/04_exploratory_benchmark.py", "scripts/06_compare_benchmark_versions.py"],
-      "current_scripts": ["scripts/41_kim_seed_benchmark.py", "scripts/42_evaluate_kim_seed_benchmark.py"],
-      "current_paper_output": "Table I",
-      "relationship": "Stages 04 and 06 are earlier benchmark/version checks; Stages 41 and 42 produce the benchmark reported in Table I."
+      "scripts": [
+        "scripts/04_exploratory_benchmark.py",
+        "scripts/06_compare_benchmark_versions.py"
+      ],
+      "current_scripts": [
+        "scripts/41_kim_seed_benchmark.py",
+        "scripts/42_evaluate_kim_seed_benchmark.py"
+      ],
+      "current_paper_output": "Table 1",
+      "relationship": "Scripts 04 and 06 are earlier benchmark checks. Scripts 41 and 42 produce the benchmark reported in Table 1."
     },
     {
-      "scripts": ["scripts/15_exploratory_priorities.py", "scripts/18_target_prioritization.py"],
-      "current_scripts": ["scripts/22_finalize_drug_shortlist.py"],
-      "current_paper_output": "Supplementary Table S6",
-      "relationship": "Stages 15 and 18 are intermediate priority layers; Stage 22 produces the final drug-pair ranking reported in the paper."
+      "scripts": [
+        "scripts/15_exploratory_priorities.py",
+        "scripts/18_target_prioritization.py",
+        "scripts/22_finalize_drug_shortlist.py"
+      ],
+      "current_scripts": [
+        "luad_external_validation/stage_03_drug_matching/80_rank_targets.py",
+        "luad_external_validation/stage_03_drug_matching/80_match_drugs.py"
+      ],
+      "current_paper_output": "Supplementary Table S12",
+      "relationship": "Scripts 15 and 18 produce intermediate priorities and script 22 reproduces the earlier expression-based ranking. The current scripts 80 rank the focal pathways and audit drug claims alongside the mechanism curation."
     }
-  ]
+  ],
+  "paper_to_code_map": "luad_external_validation/README.md#paper-to-code-map"
 }

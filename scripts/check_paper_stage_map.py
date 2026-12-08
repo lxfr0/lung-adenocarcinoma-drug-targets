@@ -118,6 +118,20 @@ def validate_manifest(
             except ValueError as exc:
                 errors.append(f"stage {stage_id}: {exc}")
 
+        entry_points = stage.get("analysis_entry_points", [])
+        if not isinstance(entry_points, list):
+            errors.append(f"stage {stage_id}: analysis_entry_points must be a list")
+            entry_points = []
+        for path in entry_points:
+            if not isinstance(path, str):
+                errors.append(f"stage {stage_id}: analysis entry point must be a path")
+                continue
+            try:
+                if not resolve_repository_path(path).is_file():
+                    errors.append(f"stage {stage_id}: analysis entry point not found: {path}")
+            except ValueError as exc:
+                errors.append(f"stage {stage_id}: {exc}")
+
         script_entries = stage.get("scripts", [])
         if not isinstance(script_entries, list):
             errors.append(f"stage {stage_id}: scripts must be a list")
@@ -231,7 +245,13 @@ def print_stage(stage: dict[str, Any]) -> None:
     stage_id = stage["id"]
     print(f"\nStage {stage_id}: {stage['title']}")
     print(f"  Guide: {stage['guide']}")
-    print("  Scripts:")
+    if stage.get("paper_items"):
+        print(f"  Manuscript items: {'; '.join(stage['paper_items'])}")
+    if stage.get("analysis_entry_points"):
+        print("  Current analysis entry points:")
+        for path in stage["analysis_entry_points"]:
+            print(f"    - {path}")
+    print("  Numbered scripts:")
     for entry in stage.get("scripts", []):
         suffix = ""
         if entry.get("shared_with"):
@@ -243,9 +263,10 @@ def print_stage(stage: dict[str, Any]) -> None:
             f"    - {entry['path']}: {entry['role']} "
             f"[owned by Stage {entry['owned_by']}]"
         )
-    print("  Primary outputs:")
+    print("  Released evidence:")
     for output in stage.get("primary_outputs", []):
-        print(f"    - {output['path']}")
+        items = "; ".join(output.get("paper_items", []))
+        print(f"    - {output['path']} ({items})" if items else f"    - {output['path']}")
 
 
 def main() -> int:
