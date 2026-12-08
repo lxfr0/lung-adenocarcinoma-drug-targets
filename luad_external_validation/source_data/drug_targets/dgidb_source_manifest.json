@@ -1,0 +1,15 @@
+{
+  "url": "https://github.com/dgidb/dgidb-data/releases/download/2026-10/interactions.tsv",
+  "data_version": "2026-10",
+  "dgidb_version": "v.5.0.13",
+  "input_bytes": 19340837,
+  "input_sha256": "7116771a9d6494368b77111f62f7f30582c411dc6ebf4ce3737b822f838057c6",
+  "genes_hgnc": {
+    "CXCL12": "hgnc:10672",
+    "CXCR4": "hgnc:2561",
+    "APP": "hgnc:620",
+    "CD74": "hgnc:1697"
+  },
+  "counting": "One row per published source claim, concept counts exclude unnormalized drug claims",
+  "crosswalk": "Exact normalized drug name and gene, with independently checked pharmacology"
+}

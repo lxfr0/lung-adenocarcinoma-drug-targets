@@ -1,0 +1,19 @@
+cohort,study,accession,method,seed,cells,donors,clusters,annotation_ari,annotation_asw,donor_ilisi,source_file
+Guo_GSE117570,Song,GSE117570,Scanorama,42,3336,3,11,0.7996459597426356,0.17414742708206177,0.03995245695114136,results/benchmarks/luad_multicohort_v1/Guo_GSE117570/metrics.csv
+Guo_GSE117570,Song,GSE117570,Scanorama + GenoRefine,42,3336,3,19,0.2972635825402926,0.28793594241142273,0.24663567543029785,results/benchmarks/luad_multicohort_v1/Guo_GSE117570/metrics.csv
+He_CRA001963,He,CRA001963,Scanorama,42,40000,5,20,0.6695734190589132,0.11407796293497086,0.16868004202842712,results/benchmarks/luad_multicohort_v1/He_CRA001963/metrics.csv
+He_CRA001963,He,CRA001963,Scanorama + GenoRefine,42,40000,5,19,0.5061511213521461,0.16450469195842743,0.2186833620071411,results/benchmarks/luad_multicohort_v1/He_CRA001963/metrics.csv
+Histologic_LUAD_CXG,Lee,CELLxGENE,Scanorama,42,40000,18,20,0.4508656651673542,0.1751568615436554,0.14943420886993408,results/benchmarks/luad_multicohort_v1/Histologic_LUAD_CXG/metrics.csv
+Histologic_LUAD_CXG,Lee,CELLxGENE,Scanorama + GenoRefine,42,40000,18,18,0.4469446983898285,0.22165820002555847,0.18130744993686676,results/benchmarks/luad_multicohort_v1/Histologic_LUAD_CXG/metrics.csv
+Lambrechts_EMTAB6149,Lambrechts,E-MTAB-6149 and E-MTAB-6653,Scanorama,42,23769,3,19,0.47570735595514657,0.10555250942707062,0.26867198944091797,results/benchmarks/luad_multicohort_v1/Lambrechts_EMTAB6149/metrics.csv
+Lambrechts_EMTAB6149,Lambrechts,E-MTAB-6149 and E-MTAB-6653,Scanorama + GenoRefine,42,23769,3,16,0.47164294434826276,0.1515820324420929,0.31330472230911255,results/benchmarks/luad_multicohort_v1/Lambrechts_EMTAB6149/metrics.csv
+Laughney_GSE123902,Laughney,GSE123902,Scanorama,42,11643,6,15,0.4614067006872577,0.12505720555782318,0.20168361067771912,results/benchmarks/luad_multicohort_v1/Laughney_GSE123902/metrics.csv
+Laughney_GSE123902,Laughney,GSE123902,Scanorama + GenoRefine,42,11643,6,14,0.4468261646248799,0.1813252717256546,0.23211726546287537,results/benchmarks/luad_multicohort_v1/Laughney_GSE123902/metrics.csv
+Maroni_GSE136246,Maroni,GSE136246,Scanorama,42,8914,5,10,0.7393463587590346,0.15384338796138763,0.3879730701446533,results/benchmarks/luad_multicohort_v1/Maroni_GSE136246/metrics.csv
+Maroni_GSE136246,Maroni,GSE136246,Scanorama + GenoRefine,42,8914,5,12,0.4422786975128955,0.42324134707450867,0.43715405464172363,results/benchmarks/luad_multicohort_v1/Maroni_GSE136246/metrics.csv
+Wu_GSE148071,Wu,GSE148071,Scanorama,42,16739,18,18,0.39601174488514407,0.01288483664393425,0.06268145143985748,results/benchmarks/luad_multicohort_v1/Wu_GSE148071/metrics.csv
+Wu_GSE148071,Wu,GSE148071,Scanorama + GenoRefine,42,16739,18,17,0.34884313514643617,-0.021501269191503525,0.11547538638114929,results/benchmarks/luad_multicohort_v1/Wu_GSE148071/metrics.csv
+Yang_GSE171145,Yang,GSE171145,Scanorama,42,34528,8,17,0.35659025504441183,0.24300430715084076,0.16751830279827118,results/benchmarks/luad_multicohort_v1/Yang_GSE171145/metrics.csv
+Yang_GSE171145,Yang,GSE171145,Scanorama + GenoRefine,42,34528,8,16,0.3457844380040135,0.3771982491016388,0.18587170541286469,results/benchmarks/luad_multicohort_v1/Yang_GSE171145/metrics.csv
+Zilionis_GSE127465,Zilionis,GSE127465,Scanorama,42,30639,5,13,0.8221461996170342,0.13583233952522278,0.37289077043533325,results/benchmarks/luad_multicohort_v1/Zilionis_GSE127465/metrics.csv
+Zilionis_GSE127465,Zilionis,GSE127465,Scanorama + GenoRefine,42,30639,5,17,0.44402027680989264,0.22353890538215637,0.3790256381034851,results/benchmarks/luad_multicohort_v1/Zilionis_GSE127465/metrics.csv

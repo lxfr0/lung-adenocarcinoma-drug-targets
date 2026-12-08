@@ -1,0 +1,11 @@
+{
+  "prepared_cohorts": "results/benchmarks/luad_multicohort_v1",
+  "archived_label_maps": "results/validation/luad_multicohort_v1",
+  "nonprotein_endpoint_audit": "results/biology/cellphonedb_dgidb_v1/excluded_nonprotein_proxies.csv",
+  "cohort_folder_aliases": {
+    "Lee_CELLxGENE": "Histologic_LUAD_CXG",
+    "Song_GSE117570": "Guo_GSE117570"
+  },
+  "min_donors_for_cohort_summary": 3,
+  "cohort_support_fraction": 0.6666666666666666
+}

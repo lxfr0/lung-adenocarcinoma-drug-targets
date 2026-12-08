@@ -1,0 +1,22 @@
+[
+  {
+    "variant": "secondary_N_plus4",
+    "rmsd_A": 0.24160596938909518,
+    "vina_score_kcal_mol": -3.198,
+    "closure_lengths_A": [
+      1.519408437517699,
+      1.510899731947803
+    ],
+    "output_sha256": "f5eaa24b3f82e6d6b3632c7f58ea52ede90164919648a55eae3da74d07c45276"
+  },
+  {
+    "variant": "linker_N_plus4",
+    "rmsd_A": 0.25692622157602785,
+    "vina_score_kcal_mol": -3.374,
+    "closure_lengths_A": [
+      1.5211249126879742,
+      1.5095068731211398
+    ],
+    "output_sha256": "507c223cf5e19cc191c7d64b4985b61eb5c7d0ab634d61590ab281bb5cfd71d3"
+  }
+]

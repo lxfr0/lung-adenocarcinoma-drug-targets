@@ -1,0 +1,9 @@
+study,platform,donor,compartment,mean_section_t_fraction,sections
+He 2022,CosMx,Lung12,Boundary and stroma,0.0561397133967706,1
+He 2022,CosMx,Lung12,Tumor interior,0.010705921712947474,1
+He 2022,CosMx,Lung13,Boundary and stroma,0.13319280679797116,1
+He 2022,CosMx,Lung13,Tumor interior,0.05493482309124767,1
+He 2022,CosMx,Lung5,Boundary and stroma,0.0762620518502601,3
+He 2022,CosMx,Lung5,Tumor interior,0.0034885304998904325,3
+He 2022,CosMx,Lung9,Boundary and stroma,0.12611500956412658,2
+He 2022,CosMx,Lung9,Tumor interior,0.02106421435004265,2

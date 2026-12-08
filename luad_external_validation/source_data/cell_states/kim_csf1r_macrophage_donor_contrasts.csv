@@ -1,0 +1,12 @@
+study,donor_id,method,state,gene_symbol,state_cells,state_minus_other_myeloid_log2_1_plus_cpm
+Kim_Lee_2020,Kim_Lee_2020_P0006,scanorama_genorefine,Myeloid_3,CSF1R,104,1.1433797574893072
+Kim_Lee_2020,Kim_Lee_2020_P0008,scanorama_genorefine,Myeloid_3,CSF1R,72,1.8108692302054301
+Kim_Lee_2020,Kim_Lee_2020_P0009,scanorama_genorefine,Myeloid_3,CSF1R,56,1.028550107442582
+Kim_Lee_2020,Kim_Lee_2020_P0018,scanorama_genorefine,Myeloid_3,CSF1R,126,0.5841724850720222
+Kim_Lee_2020,Kim_Lee_2020_P0019,scanorama_genorefine,Myeloid_3,CSF1R,46,1.6208799126701186
+Kim_Lee_2020,Kim_Lee_2020_P0020,scanorama_genorefine,Myeloid_3,CSF1R,20,1.3337233716703931
+Kim_Lee_2020,Kim_Lee_2020_P0025,scanorama_genorefine,Myeloid_3,CSF1R,35,1.8145048485885749
+Kim_Lee_2020,Kim_Lee_2020_P0028,scanorama_genorefine,Myeloid_3,CSF1R,50,1.4994421822771455
+Kim_Lee_2020,Kim_Lee_2020_P0030,scanorama_genorefine,Myeloid_3,CSF1R,33,1.8204936346642224
+Kim_Lee_2020,Kim_Lee_2020_P0031,scanorama_genorefine,Myeloid_3,CSF1R,83,1.372178065919794
+Kim_Lee_2020,Kim_Lee_2020_P0034,scanorama_genorefine,Myeloid_3,CSF1R,67,1.7236728616631343

@@ -1,0 +1,12 @@
+Study,Accession,Donors,Eligible cells,Fitted cells,Count or label source
+Kim,GSE131907,11,"39,030","39,030",Original UMI + LuCA labels
+Zilionis,GSE127465,5,"30,639","30,639",Original UMI + study labels
+Laughney,GSE123902,6,"11,643","11,643",LuCA UMI + LuCA labels
+He,CRA001963,5,"44,614","40,000",LuCA FASTQ reconstruction
+Lambrechts,E-MTAB-6149 and E-MTAB-6653,3,"23,769","23,769",LuCA FASTQ reconstruction
+Wu,GSE148071,18,"16,739","16,739",LuCA UMI + LuCA labels
+Lee,CELLxGENE,18,"107,563","40,000",Original deposit + study labels
+Song,GSE117570,3,"3,336","3,336",Original UMI + TISCH2 labels
+Maroni,GSE136246,5,"8,914","8,914",Original UMI + published reannotation
+Yang,GSE171145,8,"34,528","34,528",Original UMI + predicted labels
+Total,,82,"320,775","248,598",

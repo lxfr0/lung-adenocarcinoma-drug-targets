@@ -1,0 +1,10 @@
+published_broad_type,published_refined_type,published_subtype,cells,cxcl12_positive_cells,donors,donors_with_cxcl12_positive_cell
+Epithelial cells,Epithelial cells,tS1,1,0,1,0
+Fibroblasts,Fibroblasts,COL13A1+ matrix FBs,323,217,9,9
+Fibroblasts,Fibroblasts,COL14A1+ matrix FBs,98,75,7,6
+Fibroblasts,Fibroblasts,Mesothelial cells,9,3,2,2
+Fibroblasts,Fibroblasts,Myofibroblasts,134,50,9,9
+Fibroblasts,Fibroblasts,Pericytes,22,0,6,0
+Fibroblasts,Fibroblasts,Smooth muscle cells,72,17,10,6
+Fibroblasts,Fibroblasts,Undetermined,6,5,5,4
+Fibroblasts,NA,NA,20,7,6,4

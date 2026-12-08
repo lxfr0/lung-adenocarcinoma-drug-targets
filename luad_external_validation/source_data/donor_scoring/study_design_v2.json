@@ -1,0 +1,53 @@
+{
+  "analysis_version": "2.0.0",
+  "created": "2026-12-07",
+  "title": "Cross-cohort single-cell analysis prioritizes the stromal CXCL12-T-cell CXCR4 axis in lung adenocarcinoma",
+  "discovery_cohort": "Kim_GSE131907",
+  "external_cohorts": [
+    "Zilionis_GSE127465",
+    "Laughney_GSE123902",
+    "He_CRA001963",
+    "Lambrechts_EMTAB6149",
+    "Wu_GSE148071",
+    "Lee_CELLxGENE",
+    "Song_GSE117570",
+    "Maroni_GSE136246",
+    "Yang_GSE171145"
+  ],
+  "primary_axis": "CXCL12_CXCR4",
+  "primary_detection_fraction": 0.10,
+  "sensitivity_detection_fractions": [0.05, 0.20],
+  "primary_min_cells_per_compartment": 10,
+  "formal_inference_min_external_cohorts": 3,
+  "evidence_tiers": {
+    "primary": {
+      "min_external_cohorts": 4,
+      "min_external_donors": 12
+    },
+    "limited": {
+      "min_external_cohorts": 2,
+      "min_external_donors": 6
+    },
+    "exploratory": {
+      "min_external_cohorts": 1,
+      "min_external_donors": 1
+    }
+  },
+  "gate_policy": {
+    "stop_on": [
+      "missing_required_columns",
+      "duplicate_donor_cohort_identifier",
+      "unreadable_or_corrupt_input",
+      "strict_provenance_mismatch"
+    ],
+    "warn_and_continue_on": [
+      "small_denominator",
+      "high_heterogeneity",
+      "confidence_interval_crosses_null",
+      "threshold_instability",
+      "method_disagreement",
+      "leave_one_cohort_out_rank_instability"
+    ]
+  }
+}
+
