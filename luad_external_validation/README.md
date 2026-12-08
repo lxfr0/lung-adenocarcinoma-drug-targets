@@ -7,6 +7,10 @@ in the order shown in Figure 1. It links each analysis to its inputs, outputs,
 and manuscript figures and tables. The numbered scripts at the repository root
 provide the core analysis steps used across the four stages.
 
+The Kim LUAD cohort is the discovery cohort. The nine independent LUAD cohorts
+provide external validation for the cell-state and RNA co-detection analyses.
+Eight of the nine contributed the 49 matched donors for the focal comparison.
+
 ## Review the results
 
 Run from the repository root with Python 3.12:

@@ -2,7 +2,7 @@
 
 **From Cell States and T-Cell Signals to Drug Matching and Docking**
 
-Which signals between T cells and neighboring cells recur across patients with lung adenocarcinoma, and which of their receptors have known drugs and experimentally solved structures? This repository contains Alexander Rahman’s analysis code for that study. It uses tumors from the Kim study for discovery and nine additional cohorts to assess recurrence.
+Which signals between T cells and neighboring cells recur across patients with lung adenocarcinoma, and which of their receptors have known drugs and experimentally solved structures? This repository contains Alexander Rahman’s analysis code for that study. The Kim LUAD cohort is the discovery cohort. Nine independent LUAD cohorts make up the external validation set for the cell-state and RNA co-detection analyses.
 
 ## Study workflow and reproducibility
 
