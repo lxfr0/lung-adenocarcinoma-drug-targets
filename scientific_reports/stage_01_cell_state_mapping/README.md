@@ -2,8 +2,8 @@
 
 **Figure 1a. GenoRefine and Leiden**
 
-The study used the Kim cohort to discover T/NK cell states and nine external
-cohorts to compare embeddings and evaluate frozen signatures. The executable
+The study used the Kim LUAD cohort to discover T/NK cell states and nine independent
+LUAD cohorts for external validation of embeddings and frozen signatures. The executable
 files live in the repository's original `scripts/` directory. Open the linked
 scripts to see their inputs and outputs.
 
