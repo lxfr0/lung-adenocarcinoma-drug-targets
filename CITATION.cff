@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the study analysis code."
+title: "Lung adenocarcinoma single-cell analysis, drug matching and docking"
+type: software
+authors:
+  - family-names: Rahman
+    given-names: Alexander
+repository-code: "https://github.com/lxfr0/lung-adenocarcinoma-drug-targets"

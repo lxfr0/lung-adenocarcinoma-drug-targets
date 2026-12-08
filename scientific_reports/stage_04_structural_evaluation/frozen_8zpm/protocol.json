@@ -1,0 +1,251 @@
+{
+  "config": {
+    "vina_version": "1.2.7",
+    "exhaustiveness": 32,
+    "cpu_per_run": 4,
+    "max_parallel_runs": 2,
+    "num_modes": 20,
+    "energy_range": 6,
+    "vina_executable": "vina"
+  },
+  "pair": {
+    "id": "CXCR4_mavorixafor_8ZPM",
+    "target": "CXCR4",
+    "drug": "Mavorixafor",
+    "pdb_id": "8ZPM",
+    "chain": "R",
+    "ligand": "A1D8L",
+    "ligand_residue": 401,
+    "run_docking": true,
+    "ligand_heavy_atoms": 26,
+    "ccd_formal_charge": 0,
+    "missing_modeled_residue_atoms": [],
+    "missing_atoms_near_pocket": [],
+    "experimental_contacts_5A": [
+      {
+        "chain": "R",
+        "residue": "TYR",
+        "id": "45",
+        "minimum_distance": 3.172821299726808
+      },
+      {
+        "chain": "R",
+        "residue": "PHE",
+        "id": "87",
+        "minimum_distance": 4.690218118595342
+      },
+      {
+        "chain": "R",
+        "residue": "LEU",
+        "id": "91",
+        "minimum_distance": 4.579948034639718
+      },
+      {
+        "chain": "R",
+        "residue": "TRP",
+        "id": "94",
+        "minimum_distance": 3.397045775376022
+      },
+      {
+        "chain": "R",
+        "residue": "ASP",
+        "id": "97",
+        "minimum_distance": 2.726368463726048
+      },
+      {
+        "chain": "R",
+        "residue": "HIS",
+        "id": "113",
+        "minimum_distance": 4.321368533231119
+      },
+      {
+        "chain": "R",
+        "residue": "TYR",
+        "id": "116",
+        "minimum_distance": 3.498425645915611
+      },
+      {
+        "chain": "R",
+        "residue": "ILE",
+        "id": "185",
+        "minimum_distance": 4.812854662256087
+      },
+      {
+        "chain": "R",
+        "residue": "CYS",
+        "id": "186",
+        "minimum_distance": 3.255428236039015
+      },
+      {
+        "chain": "R",
+        "residue": "ASP",
+        "id": "187",
+        "minimum_distance": 3.3657707883930605
+      },
+      {
+        "chain": "R",
+        "residue": "HIS",
+        "id": "289",
+        "minimum_distance": 3.4787707599093083
+      },
+      {
+        "chain": "R",
+        "residue": "ILE",
+        "id": "292",
+        "minimum_distance": 3.789260877796617
+      },
+      {
+        "chain": "R",
+        "residue": "SER",
+        "id": "293",
+        "minimum_distance": 3.544764449155968
+      },
+      {
+        "chain": "R",
+        "residue": "GLU",
+        "id": "296",
+        "minimum_distance": 2.617851982064684
+      },
+      {
+        "chain": "R",
+        "residue": "PHE",
+        "id": "300",
+        "minimum_distance": 3.3091137786422564
+      }
+    ],
+    "removed_nonprotein_residues": [
+      {
+        "residue": "A1D8L",
+        "id": "401",
+        "atoms": 26
+      },
+      {
+        "residue": "CLR",
+        "id": "402",
+        "atoms": 28
+      },
+      {
+        "residue": "CLR",
+        "id": "403",
+        "atoms": 28
+      }
+    ],
+    "box_center": [
+      125.386,
+      138.3755,
+      117.49000000000001
+    ],
+    "box_size": [
+      22.889999999999986,
+      20.0,
+      20.0
+    ],
+    "ccd_bond_orders_retained": true,
+    "ligand_atom_indices": {
+      "C14": 1,
+      "C15": 2,
+      "C16": 3,
+      "C17": 4,
+      "C18": 5,
+      "C19": 6,
+      "C20": 7,
+      "C21": 8,
+      "N2": 9,
+      "C1": 10,
+      "C10": 11,
+      "C11": 12,
+      "C12": 13,
+      "C13": 14,
+      "C2": 15,
+      "C3": 16,
+      "C4": 17,
+      "C5": 18,
+      "C6": 19,
+      "C7": 20,
+      "C8": 21,
+      "C9": 22,
+      "N1": 23,
+      "N3": 24,
+      "N4": 25,
+      "N5": 26
+    },
+    "variants": [
+      {
+        "id": "pH7p4",
+        "formal_charge": 2,
+        "seeds": [
+          11,
+          29,
+          47
+        ],
+        "torsional_degrees": 8
+      },
+      {
+        "id": "ccd_charge_sensitivity",
+        "formal_charge": 0,
+        "seeds": [
+          11
+        ],
+        "torsional_degrees": 8
+      }
+    ],
+    "receptor_chemistry_audit": {
+      "modeled_atoms": [],
+      "observed_heavy_coordinates_changed": false,
+      "peptide_bonds": 281,
+      "disulfide_bonds": 1,
+      "histidine_state": "Neutral HIE (NE2-H) hypothesis for every His; pocket pKa/tautomer sampling not performed",
+      "unresolved_chain_breaks": [],
+      "bond_length_min": 1.2279857491029615,
+      "bond_length_max": 1.8203573824938892,
+      "aromatic_atoms_from_CCD": 297,
+      "terminal_model": "Unresolved breaks not bridged; no loops or terminal oxygen atoms modeled; incomplete terminal valence receives implicit H."
+    },
+    "ready": true
+  },
+  "audit": {
+    "pair": "CXCR4_mavorixafor_8ZPM",
+    "observed_atoms": 2292,
+    "modeled_sidechain_atoms": 0,
+    "maximum_observed_coordinate_shift_A": 0.0,
+    "pdbqt_heavy_coordinates_match": true,
+    "aromatic_carbon_atoms": 278,
+    "neutral_histidine_acceptors": 6,
+    "ligand_checks": [
+      {
+        "variant": "pH7p4",
+        "formal_charge": 2,
+        "heavy_coordinates_preserved": true
+      },
+      {
+        "variant": "ccd_charge_sensitivity",
+        "formal_charge": 0,
+        "heavy_coordinates_preserved": true
+      }
+    ],
+    "passed": true
+  },
+  "signature": {
+    "inputs": {
+      "vina_1.2.7_win.exe": "e0c4b2715e0c1a74f6e92d0f3be0328ac97542eafbc111e6b1efad897a73cce5",
+      "receptor.pdbqt": "81bab530b49c00bd6f6e347777b1581191039265050ac7971f370c6758563ac3",
+      "pH7p4_ligand.pdbqt": "329f56144b4aad8c0bf0398b98934c6a4093a1f2dd9fd12ae42d3a1ebd096993",
+      "box.txt": "ce9941e79755a72e0246f047792aa681dd4a847b08eafa3e5154dc10c1553af4"
+    },
+    "seed": 11,
+    "exhaustiveness": 32,
+    "cpu_per_run": 4,
+    "num_modes": 20,
+    "energy_range": 6
+  },
+  "archived_run_metrics": "baseline_run_metrics.csv",
+  "input_sha256": {
+    "receptor.pdbqt": "81bab530b49c00bd6f6e347777b1581191039265050ac7971f370c6758563ac3",
+    "pH7p4_ligand.pdbqt": "329f56144b4aad8c0bf0398b98934c6a4093a1f2dd9fd12ae42d3a1ebd096993",
+    "box.txt": "ce9941e79755a72e0246f047792aa681dd4a847b08eafa3e5154dc10c1553af4",
+    "experimental_ligand.sdf": "45f9ee963449d1dd93413e394d888bbd60eb08804756f76d36bf692ad025c141",
+    "pH7p4_reference.sdf": "45faa047513569354e609774440be3b7a5514ea853ebf2b1e5c6b5541beb85d7",
+    "receptor_completed.pdb": "6291760636a868cf5d058d3e946e2adc2f7c08d497eabeed310221e62f5dd62d"
+  },
+  "vina_distribution": "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_win.exe"
+}

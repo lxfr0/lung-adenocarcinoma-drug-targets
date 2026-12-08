@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Alexander Rahman
 # Build AutoGrid 4.2.9 using its original source files and published parameter tables.
 set -euo pipefail
 : "${AUTOGRID_SOURCE:?Set AUTOGRID_SOURCE to the AutoGrid v4.2.9 source directory}"

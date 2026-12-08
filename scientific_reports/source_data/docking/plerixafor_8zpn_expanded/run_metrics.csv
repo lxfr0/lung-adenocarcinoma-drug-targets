@@ -1,0 +1,4 @@
+variant,seed,poses,closure_passes,top_rmsd_A,top_score_kcal_mol,top_passes_closure,best_sampled_rmsd_A,best_sampled_rank,best_closed_rmsd_A,best_closed_rank,top_closed_within_2A,any_closed_within_2A
+linker_N_plus4,11,60,60,8.657420102624878,-4.987,True,4.759031933539053,51,4.759031933539053,51,False,False
+linker_N_plus4,29,60,60,8.784152548766443,-4.817,True,4.788324138522326,51,4.788324138522326,51,False,False
+linker_N_plus4,47,60,60,8.860988847815527,-4.851,True,5.0336373804414825,9,5.0336373804414825,9,False,False

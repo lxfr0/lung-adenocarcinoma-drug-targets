@@ -1,0 +1,15 @@
+study,platform,donor,section,compartment,t_cells,all_cells,t_cell_fraction
+He 2022,CosMx,Lung12,Lung12,Boundary and stroma,2472,44033,0.0561397133967706
+He 2022,CosMx,Lung12,Lung12,Tumor interior,64,5978,0.010705921712947474
+He 2022,CosMx,Lung13,Lung13,Boundary and stroma,2022,15181,0.13319280679797116
+He 2022,CosMx,Lung13,Lung13,Tumor interior,590,10740,0.05493482309124767
+He 2022,CosMx,Lung5,Lung5_Rep1,Boundary and stroma,4399,62629,0.07023902664899648
+He 2022,CosMx,Lung5,Lung5_Rep1,Tumor interior,54,15480,0.0034883720930232558
+He 2022,CosMx,Lung5,Lung5_Rep2,Boundary and stroma,5350,65223,0.08202627907333303
+He 2022,CosMx,Lung5,Lung5_Rep2,Tumor interior,47,15785,0.0029775102945834653
+He 2022,CosMx,Lung5,Lung5_Rep3,Boundary and stroma,4639,60624,0.07652084982845078
+He 2022,CosMx,Lung5,Lung5_Rep3,Tumor interior,55,13751,0.003999709112064577
+He 2022,CosMx,Lung9,Lung9_Rep1,Boundary and stroma,5702,43011,0.1325707377182581
+He 2022,CosMx,Lung9,Lung9_Rep1,Tumor interior,639,36926,0.017304880030330934
+He 2022,CosMx,Lung9,Lung9_Rep2,Boundary and stroma,2641,22071,0.11965928140999502
+He 2022,CosMx,Lung9,Lung9_Rep2,Tumor interior,2578,103853,0.024823548669754364

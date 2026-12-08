@@ -1,0 +1,4 @@
+seed,returned_poses,closest_conformer,closest_rmsd_A,closest_mode_within_run,top_in_same_run_rmsd_A,closest_rank_one_rmsd_A,closest_rank_one_conformer,lowest_raw_vina_score,lowest_raw_score_ties,lowest_raw_score_min_rmsd_A,lowest_raw_score_max_rmsd_A,closest_pose_pooled_raw_score_rank,closest_pose_pooled_raw_score_ties
+11,319,conformer_14,2.61571008523498,4,7.214274230071012,6.3251761723379,conformer_08,-10.415,1,8.881668272658889,8.881668272658889,167,1
+29,320,conformer_14,2.6056843470893862,4,7.241951239134383,6.330533201169639,conformer_08,-10.427,1,8.90108807799486,8.90108807799486,157,1
+47,320,conformer_14,2.612332849517198,4,7.249487980003982,6.333642036336159,conformer_08,-10.435,1,8.893890674689752,8.893890674689752,153,3

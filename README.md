@@ -4,7 +4,25 @@
 
 Which signals between T cells and neighboring cells recur across patients with lung adenocarcinoma, and which of their receptors have known drugs and experimentally solved structures? This repository contains Alexander Rahman’s analysis code for that study. It uses tumors from the Kim study for discovery and nine additional cohorts to assess recurrence.
 
-## Run a first example
+## Scientific Reports analysis
+
+Start with the [Scientific Reports review guide](scientific_reports/README.md).
+It follows the four panels in Figure 1 and links each figure and table to its
+code and source data. The author of the study code is **Alexander Rahman**.
+
+Run a check using the Python standard library and the files included with this release:
+
+```sh
+python scientific_reports/check_source_data.py
+```
+
+## Baseline workflow
+
+The examples and stage numbers below refer to the original release. The
+[Scientific Reports map](scientific_reports/README.md#paper-to-code-map)
+uses the current figure and table numbers.
+
+### Run a baseline example
 
 With Git and Python 3.11 or later, run the following commands. The example uses the two small study tables included in the repository and requires only the Python standard library.
 

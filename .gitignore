@@ -4,6 +4,9 @@
 /tmp/
 /archive/
 /tools/
+/scientific_reports/data/
+/scientific_reports/results/
+/scientific_reports/tmp/
 /docs/*_results.md
 /docs/*_results.html
 /docs/original_count_benchmark_v2.md

@@ -1,0 +1,4 @@
+pair,target,drug,variant,seed,poses_returned,top_score,top_pose_rmsd_A,top_pose_pass_2A,best_rmsd_A,best_rmsd_mode,elapsed_seconds
+CXCR4_mavorixafor_8ZPM,CXCR4,Mavorixafor,pH7p4,11,20,-7.914,7.978822276694534,False,1.2733960499389019,11,36.97778606414795
+CXCR4_mavorixafor_8ZPM,CXCR4,Mavorixafor,pH7p4,29,20,-7.948,7.957360144013745,False,1.052195579947728,13,33.98723363876343
+CXCR4_mavorixafor_8ZPM,CXCR4,Mavorixafor,pH7p4,47,20,-7.942,7.971234044507018,False,3.3746263838785553,2,34.20505404472351

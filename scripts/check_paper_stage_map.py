@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate and display the reviewer-facing paper-stage map.
 
+Author: Alexander Rahman
 Purpose: Confirm that every numbered analysis script belongs to exactly one
 paper-stage group, shared uses are declared consistently, and linked guides
 and optional result artifacts are present.

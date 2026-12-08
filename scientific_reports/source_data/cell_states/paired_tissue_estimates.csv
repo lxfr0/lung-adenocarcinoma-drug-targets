@@ -1,0 +1,8 @@
+Target,Matched atlas cell type,Kim,Laughney,He
+CXCR4,Plasmacytoid dendritic cell,0.851 (7),−0.090 (1),0.813 (3)
+TGFBR1,Macrophage,−0.048 (10),1.167 (2),0.689 (5)
+CCR5,CD8 T cell,1.448 (10),1.403 (3),0.610 (5)
+CSF1R,Macrophage,0.064 (10),1.248 (2),0.929 (5)
+CTLA4,Regulatory T cell,−0.015 (10),0.980 (3),−0.096 (5)
+PDCD1,CD8 T cell,1.109 (10),0.557 (3),1.408 (5)
+TNFRSF4,Regulatory T cell,−0.002 (10),0.296 (3),0.043 (5)

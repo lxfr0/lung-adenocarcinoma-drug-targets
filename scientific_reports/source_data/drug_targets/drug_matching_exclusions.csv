@@ -1,0 +1,7 @@
+agent_or_class,related_protein,documented_action,reason_excluded_from_pathway_blockade_options,source
+STRO-001,CD74,CD74-directed antibody-drug conjugate,CD74 binding delivers a cytotoxic payload that confounds a signaling blockade assay,https://www.cancer.gov/research/participate/clinical-trials-search/v?id=NCI-2018-00484
+Repotrectinib,CD74-ROS1 fusion,ROS1 and TRK kinase inhibitor with activity in CD74-ROS1 fusion models,Its labeled kinase targets address ROS1 or TRK activity in the fusion context,https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/218213s001lbl.pdf
+SNS-314,CD74 database association,Pan-Aurora kinase inhibitor,The PRISM association leaves direct CD74 engagement unresolved,https://pubmed.ncbi.nlm.nih.gov/19649632/
+Lecanemab and donanemab,Amyloid-beta from APP,Target aggregated amyloid-beta species,Label mechanisms concern amyloid species and leave the APP-CD74 interaction untested,https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761269s011lbl.pdf | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=190352d4-ef62-4679-b4fa-e846e2766afa
+BACE and gamma-secretase inhibitors,APP processing,Change cleavage of APP and related substrates,APP processing changes leave target engagement at the APP-CD74 interface unresolved,https://pmc.ncbi.nlm.nih.gov/articles/PMC2770512/
+MIF-directed agents,CD74 pathway via MIF,Interfere with MIF signaling through CD74,The ligand being perturbed is MIF and an APP-dependent effect requires its own evidence,https://www.nature.com/articles/s41598-025-10301-w
