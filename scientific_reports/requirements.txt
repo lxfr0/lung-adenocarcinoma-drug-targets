@@ -1,4 +1,4 @@
-# Direct dependencies for the Scientific Reports donor, clinical and plotting workflows.
+# Direct dependencies for the LUAD donor, clinical and plotting workflows.
 # Recorded under Python 3.12. Baseline CellPhoneDB and docking use their own environments.
 anndata==0.13.2
 numpy==2.4.6

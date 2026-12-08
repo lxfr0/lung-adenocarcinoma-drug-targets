@@ -1,4 +1,4 @@
-# Rebuild the Scientific Reports figures
+# Rebuild the lung adenocarcinoma study figures
 
 Alexander Rahman’s figure scripts use the [released source data](../source_data/) and the input assets in this folder. The commands below were checked with Python 3.12. Run them from the repository root in a Python environment with the packages shown.
 

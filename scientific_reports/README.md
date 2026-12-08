@@ -1,11 +1,11 @@
-# Scientific Reports analysis and reviewer guide
+# Lung adenocarcinoma analysis and reviewer guide
 
 **Code author:** Alexander Rahman
 
-This release accompanies *Prioritizing drug targets in lung adenocarcinoma:
-from cell states and T-cell signals to drug matching and docking*. The folders
-follow the four panels in Figure 1. The existing numbered scripts at the
-repository root retain their original paths so the baseline runs can be reproduced.
+This guide organizes the code and source data for the lung adenocarcinoma study
+in the order shown in Figure 1. It links each analysis to its inputs, outputs,
+and manuscript figures and tables. The numbered scripts at the repository root
+provide the core analysis steps used across the four stages.
 
 ## Review the results
 
@@ -63,7 +63,7 @@ and test files.
 
 ## Software and data
 
-The Scientific Reports [Python dependencies](requirements.txt) cover the
+The [Python dependencies](requirements.txt) cover the
 donor, target, clinical and plotting scripts. The baseline has separate
 [environments](../requirements/) for discovery, CellPhoneDB and docking.
 Large count matrices, downloaded clinical archives and local run outputs

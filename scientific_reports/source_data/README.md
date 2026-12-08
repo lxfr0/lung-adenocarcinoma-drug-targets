@@ -1,6 +1,6 @@
 # Supplementary Data 1
 
-These files provide tables and model outputs for the Scientific Reports manuscript.
+These files contain the tables and model outputs for the lung adenocarcinoma study.
 
 The baseline_snapshot directory contains the archived aggregate CellPhoneDB and donor-recurrence files used to verify the discovery handoff and freeze candidates. Whole-cohort count matrices are obtained through the study accessions in the stage guides.
 

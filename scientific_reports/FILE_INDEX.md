@@ -6,7 +6,7 @@ See the [reviewer guide](README.md#paper-to-code-map) for paper items and input 
 
 Stage 1 reuses the original analysis files. Start with its [run guide](stage_01_cell_state_mapping/README.md).
 
-## Scientific Reports Stage 2
+## Stage 2. T-cell signaling and external donor analysis
 
 - [`00_verify_baseline.py`](stage_02_tcell_signaling/00_verify_baseline.py) — Check the archived discovery-call and donor-recurrence handoff against study totals.
 - [`01_collect_baseline_inputs.py`](stage_02_tcell_signaling/01_collect_baseline_inputs.py) — Prepare the discovery and cohort-recurrence handoff from regenerated baseline outputs.
@@ -21,12 +21,12 @@ Stage 1 reuses the original analysis files. Start with its [run guide](stage_01_
 - [`70_prepare_gse161537.py`](stage_02_tcell_signaling/70_prepare_gse161537.py) — Retrieve GSE161537 series data and prepare the 55 histology-confirmed LUAD patients for clinical modeling.
 - [`70_prepare_su2c.py`](stage_02_tcell_signaling/70_prepare_su2c.py) — Read relevant members of the SU2C-MARK source archive and prepare the lung adenocarcinoma subset.
 
-## Scientific Reports Stage 3
+## Stage 3. Target prioritization and drug matching
 
 - [`80_match_drugs.py`](stage_03_drug_matching/80_match_drugs.py) — Cross-reference source-curated candidate agents with the four focal genes in the pinned DGIdb interaction release.
 - [`80_rank_targets.py`](stage_03_drug_matching/80_rank_targets.py) — Rank the two focal communication hypotheses by LIANA+ specificity and summarize the supporting recurrence and clinical evidence.
 
-## Scientific Reports Stage 4
+## Stage 4. Structural evaluation
 
 - [`90_evaluate_mavorixafor.py`](stage_04_structural_evaluation/90_evaluate_mavorixafor.py) — Evaluate symmetry-corrected heavy-atom RMSD in the fixed 8ZPM receptor frame.
 - [`90_run_mavorixafor.py`](stage_04_structural_evaluation/90_run_mavorixafor.py) — Rerun the frozen 8ZPM protocol and three additional seeds in a new output folder.
@@ -126,7 +126,7 @@ Stage 1 reuses the original analysis files. Start with its [run guide](stage_01_
 - [`genorefine_model.py`](../scripts/genorefine_model.py) — Apply the lung study's GenoMap transformation and ConvIDEC refinement.
 - [`verify_original_count_recovery.py`](../scripts/verify_original_count_recovery.py) — Independently check recovered Kim counts, mitochondrial QC and normalization.
 
-## Scientific Reports configuration
+## Analysis configuration
 
 - [`donor_scoring_v2.json`](configs/donor_scoring_v2.json) — Coverage and detection thresholds for donor scores.
 - [`study_design_v2.json`](configs/study_design_v2.json) — Planned stages and evidence-coverage thresholds.
