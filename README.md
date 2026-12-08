@@ -6,8 +6,10 @@ Which signals between T cells and neighboring cells recur across patients with l
 
 ## Study workflow and reproducibility
 
-The [LUAD external validation guide](luad_external_validation/README.md) follows the four panels
-in Figure 1 and links each figure and table to its code and source data.
+Start with the [LUAD external validation guide](luad_external_validation/README.md).
+Its [paper-to-code map](luad_external_validation/README.md#paper-to-code-map)
+links each figure and table in the current manuscript to its scripts and released
+source data. The guide also provides the commands to rerun each stage.
 
 Run a check using the Python standard library and the files included with this release:
 
@@ -15,59 +17,13 @@ Run a check using the Python standard library and the files included with this r
 python luad_external_validation/check_source_data.py
 ```
 
-## Core analysis scripts
+## Supporting computational workflows
 
-The numbered scripts below cover cohort preparation, cell-state mapping,
-communication, drug matching, and docking. Use the
-[paper-to-code map](luad_external_validation/README.md#paper-to-code-map) to locate
-the inputs and outputs for a specific figure or table.
-
-### Run a baseline example
-
-With Git and Python 3.11 or later, run the following commands. The example uses the two small study tables included in the repository and requires only the Python standard library.
-
-```sh
-git clone https://github.com/lxfr0/lung-adenocarcinoma-drug-targets.git
-cd lung-adenocarcinoma-drug-targets
-python scripts/check_study_summary.py
-```
-
-The example sums the cohorts to **82 donors, 320,775 eligible cells and 248,598 cells used for model fitting**. It also recalculates how often the top-ranked pose fell within 2 Å of the experimental ligand position across three runs per structure. To generate the underlying results from the source data, follow the guides below.
-
-## Run the study
-
-Run commands from the repository root. Each guide gives the environment, input files, commands in dependency order and output locations for that part of the study.
-
-| Analysis | What the code does | Run instructions |
-| --- | --- | --- |
-| Kim discovery and cell states | Recover the original counts, integrate donors with Scanorama, refine the embedding with GenoRefine, and identify states with Leiden clustering. Generate donor-level summaries and the expression-based drug ranking. | [Discovery and ranking](docs/discovery.md) |
-| T-cell communication and drug matching | Run CellPhoneDB on the Kim cell states and query DGIdb for genes from candidate ligand–receptor pairs. Match drugs by target and mechanism. | [CellPhoneDB and DGIdb](docs/data-and-validation.md) |
-| Structural redocking | Prepare experimental receptor–ligand complexes, run AutoDock Vina, measure pose error and render PyMOL overlays. The two linked structures are CXCR4–mavorixafor and TGFBR1–SB-431542. | [Redocking and PyMOL](DOCKING.md) |
-| Cross-cohort recurrence and method comparisons | Benchmark embeddings on matched cells and measure how often eligible donors express both endpoints of a candidate signal. | [Ten-cohort validation](docs/data-and-validation.md) |
-
-### Paper-stage code map
-
-Stage numbers record development chronology; the paper presents the analyses in scientific evidence order. The four groups below reference the original numbered scripts without moving or renaming them. Some scripts contribute to more than one paper stage.
-
-| Paper stage | Numbered scripts | Main paper items | Primary reproducibility artifacts |
-| --- | --- | --- | --- |
-| **1. Cell-State Mapping and Benchmarking** | 00–16, 41–47 | Table I; Figures 1–3 state/benchmark inputs | `method_summary.csv`, `cell_state_assignments.csv`, `state_summary.csv`, `study_paired_metrics.csv` |
-| **2. T-Cell Communication and Donor Recurrence** | 17, 37, 40, 45, 47–49 | Figure 4; Figures 1–2 recurrence inputs | `t_cell_exploratory_calls.csv`, `cellphonedb_sensitivity.json`, `study_edge_recurrence.csv` |
-| **3. Drug Matching and Prioritization** | 18–22, 38 | Table II; Figure 2(b); Supplementary Tables S6 and S8 | `consensus_drug_ranking.csv`, `ranking_weight_sensitivity.csv`, `verified_candidates.csv` |
-| **4. Structural Evaluation** | 23–36, 39 | Figure 5; Table II structural fields; Supplementary Table S7 | baseline and probe `pair_summary.csv` files and PyMOL views |
-
-Stages 45 and 47 are shared by Stages 1 and 2. Stages 15 and 18 produce intermediate state- and gene-level priorities; Supplementary Table S6 reports the Stage 22 drug-pair ranking. Stages 04 and 06 document earlier benchmark-version checks; Table I uses Stages 41–42.
-
-See the [detailed four-stage workflow index](workflows/README.md) and its [machine-readable manifest](workflows/paper_stages.json). Validate or display the grouping with:
-
-```sh
-python scripts/check_paper_stage_map.py
-python scripts/check_paper_stage_map.py --stage 3
-```
-
-For a full run, complete Kim discovery first. The CellPhoneDB screen (stage 37) and the baseline structural runs (stages 23–25) can then run independently. The DGIdb script (stage 38) selects candidates from the screen and appends the baseline pose measurements. Stage 39 uses those curated records to run the additional TGFBR1 probe. The ten-cohort analysis follows the validation guide.
-
-The historical drug ranking and the CellPhoneDB-directed DGIdb query are separate analyses. The structural test measures recovery of a bound drug’s experimental pose. Demonstrating an effect on T-cell movement or treatment response requires additional experiments.
+The [workflow index](workflows/README.md) and its
+[machine-readable manifest](workflows/paper_stages.json) organize the original
+numbered scripts that prepare inputs, rerun analyses, or reproduce archived
+intermediate results. The current stage guides explain how to connect those
+scripts to the released analyses.
 
 ## Datasets
 
@@ -82,3 +38,9 @@ The Kim discovery analysis uses the original UMI count matrix (409 MB compressed
 | Lambrechts | [E-MTAB-6149](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-6149) | Yang | [GSE171145](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171145) |
 
 For the original method and structural records, see the [GenoRefine implementation](https://github.com/arianarahman/GenoRefine), [CellPhoneDB database](https://github.com/ventolab/cellphonedb-data), [DGIdb](https://dgidb.org/), [PDB 8ZPM](https://www.rcsb.org/structure/8ZPM) and [PDB 3TZM](https://www.rcsb.org/structure/3TZM).
+
+## License
+
+The original analysis software and its documentation are available under the
+[MIT License](LICENSE). Datasets, figure and structure assets, and third-party
+materials retain their applicable source terms.

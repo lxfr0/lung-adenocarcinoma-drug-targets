@@ -1,16 +1,19 @@
 # Stage 1 — Cell-State Mapping and Benchmarking
 
-## Paper scope
+## Current manuscript
 
-This group supports Table I, Figures 1–3, Supplementary Sections S1–S3 and the benchmarking/frozen-state components of Supplementary Section S8.
+See the [cell-state mapping and benchmarking guide](../luad_external_validation/stage_01_cell_state_mapping/README.md)
+for Table 1, Figure 1a, Figure 2a, Supplementary Figure S1, and Supplementary
+Table S1. The [paper-to-code map](../luad_external_validation/README.md#paper-to-code-map)
+links the released tables.
 
 ## Code groups
 
-- **Source, provenance and preparation:** Stages 00–06. Stages 04 and 06 are earlier benchmark-version checks and are not the source of Table I.
+- **Source, provenance and preparation:** Scripts 00–06, including earlier benchmark-version checks in scripts 04 and 06.
 - **Scanorama, GenoRefine and discovery diagnostics:** Stages 07–11.
 - **Leiden lineage states and frozen transfer:** Stages 12–14.
 - **Intermediate state interpretation:** Stages 15–16.
-- **Current Kim benchmark:** Stages 41–42. These stages generate Table I.
+- **Current Kim benchmark:** Scripts 41–42 generate the results reported in Table 1.
 - **External cohort preparation and benchmarking:** Stages 43–44 and 46.
 - **Shared external analysis:** Stages 45 and 47 also contribute to Paper Stage 2.
 
@@ -18,7 +21,10 @@ This group supports Table I, Figures 1–3, Supplementary Sections S1–S3 and t
 
 This stage crosses the analysis, TensorFlow/GenoRefine, scVI and metric-evaluation environments. Use the commands and interpreter variables defined in [discovery.md](../docs/discovery.md) and [data-and-validation.md](../docs/data-and-validation.md).
 
-## Primary artifacts
+## Local numbered-script outputs
+
+These paths are under the local `results/` directory after reruns. The
+Scanorama–GenoRefine comparison from scripts 07–08 is a diagnostic output.
 
 - `results/benchmarks/scanorama_genorefine_v1/comparison.png`
 - `results/benchmarks/scanorama_genorefine_v1/comparison_metrics.csv`

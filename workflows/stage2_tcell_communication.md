@@ -1,8 +1,12 @@
 # Stage 2 — T-Cell Communication and Donor Recurrence
 
-## Paper scope
+## Current manuscript
 
-This group supports Figure 4, the donor-recurrence results, Supplementary Section S4 and the recurrence/CSF1R components of Supplementary Section S8.
+The numbered scripts supply the Kim screen for Figure 2b,c and broad cell-group
+recurrence inputs for Supplementary Figure S1. Follow the
+[current Stage 2 guide](../luad_external_validation/stage_02_tcell_signaling/README.md)
+for matched-donor recurrence, specificity controls, LIANA+, spatial localization
+and clinical association analyses in Figures 3–4 and Supplementary Tables S2–S11.
 
 ## Code groups
 
@@ -13,13 +17,16 @@ This group supports Figure 4, the donor-recurrence results, Supplementary Sectio
 - **CSF1R ligand-source comparison:** Stage 48.
 - **PD-L1/PD-1 presence check:** Stage 49.
 
-The external recurrence code evaluates the CXCL12–CXCR4 and TGFB1–TGFBR1/TGFBR2 axes frozen in `configs/luad_multicohort_validation_v1.json`. It does not rerun CellPhoneDB in every external cohort.
+Scripts 45 and 47 evaluate the CXCL12–CXCR4 and TGFB1–TGFBR1/TGFBR2 axes frozen
+in `configs/luad_multicohort_validation_v1.json`. The current matched-donor
+pipeline takes the frozen discovery calls as input and recalculates donor-level
+co-detection, cohort estimates and consensus communication scores.
 
 ## Environments
 
 Stage 37 uses the CellPhoneDB environment. The donor and cross-cohort summaries use the analysis environment. Follow [data-and-validation.md](../docs/data-and-validation.md).
 
-## Primary artifacts
+## Local numbered-script outputs
 
 - `results/biology/cellphonedb_v5_discovery_v1/t_cell_exploratory_calls.csv`
 - `results/biology/cellphonedb_v5_discovery_v1/statistical_analysis_means_kim_luad.txt`
