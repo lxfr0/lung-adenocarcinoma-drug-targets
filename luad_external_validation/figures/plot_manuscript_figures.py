@@ -1,4 +1,4 @@
-"""Render main Figures 2–5 and Supplementary Figure S4 from released data.
+"""Render main Figures 2–5 and Supplementary Figures S4–S6 from released data.
 
 Author: Alexander Rahman.
 """
@@ -258,21 +258,95 @@ def draw_clinical_forest(individual_ax, joint_ax, clinical):
                   va="bottom", fontsize=8.1, color=DARK)
 
 
-def spatial_clinical_figure(source, out):
-    spatial = source / "spatial_compartments"
-    fig = plt.figure(figsize=(7.1, 4.95))
-    tissue = fig.add_axes([.015, .565, .45, .35])
-    section_map(tissue, spatial / "cosmx_section_map.csv.gz")
-    fig.text(.005, .972, r"$\bf{a}$  T-cell locations in a LUAD section", weight="bold", color=DARK)
-    fractions = fig.add_axes([.605, .565, .36, .355])
-    draw_compartment_fractions(fractions, records(spatial / "donor_compartment_t_fraction.csv"))
-    fig.text(.555, .972, r"$\bf{b}$  Paired compartment fractions", weight="bold", color=DARK)
+def proximity_data(source, endpoint="proximity"):
+    """Select one 35-µm, one-transcript CXCL12–CXCR4 endpoint."""
+    spatial = source / "spatial_proximity"
+    donors = [r for r in records(spatial / "donor_effects.csv")
+              if r["endpoint"] == endpoint and r["route"] == "CXCL12-CXCR4"
+              and r["radius_um"] == "35" and r["min_transcripts"] == "1"]
+    donors.sort(key=lambda r: (r["platform"], r["study"], r["donor"]))
+    total, = [r for r in records(spatial / "combined_estimates.csv")
+              if r["endpoint"] == endpoint and r["route"] == "CXCL12-CXCR4"
+              and r["scope"] == "All patients" and r["radius_um"] == "35"
+              and r["min_transcripts"] == "1"]
+    assert len(donors) == int(total["donors"])
+    return donors, total
 
-    clinical = fig.add_axes([.30, .109, .32, .273])
-    joint = fig.add_axes([.66, .109, .265, .273])
-    draw_clinical_forest(clinical, joint, records(source / "clinical/effects.csv"))
-    fig.text(.005, .478, r"$\bf{c}$  Clinical outcome associations", weight="bold", color=DARK)
+
+def draw_proximity(ax, donors, total):
+    """Draw the donor effects and donor-equal interval used in Figure 4a."""
+    positions = np.arange(len(donors), 0, -1)
+    for platform, color, marker in [("CosMx", CX, "o"), ("Xenium", APP, "s")]:
+        rows = [(y, r) for y, r in zip(positions, donors) if r["platform"] == platform]
+        ax.scatter([float(r["effect_pp"]) for _, r in rows], [y for y, _ in rows],
+                   color=color, marker=marker, s=23, zorder=3, label=platform)
+    estimate, lower, upper = map(
+        float, (total["mean_pp"], total["ci95_low_pp"], total["ci95_high_pp"])
+    )
+    interval(ax, 0, estimate, lower, upper, DARK, "D")
+    labels = [f"{r['donor']} · {r['study']} · {r['platform']}" for r in donors]
+    ax.set_yticks([*positions, 0], [*labels, "Donor-equal mean (95% CI)"], fontsize=7.25)
+    ax.set(xlim=(-2, 3), ylim=(-.65, len(donors)+.55),
+           xlabel="Observed minus expected under local receptor-label null (percentage points)")
+    ax.set_xticks([-2, -1, 0, 1, 2, 3])
+    ax.axvline(0, c=GRAY, lw=.85, ls="--")
+    ax.axhline(.55, c="#C9D0D5", lw=.65)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.005), ncols=2, frameon=False,
+              fontsize=7.4, handletextpad=.35, columnspacing=.85, borderaxespad=0)
+    tune(ax)
+
+
+def spatial_clinical_figure(source, out):
+    donors, total = proximity_data(source)
+    fig = plt.figure(figsize=(7.1, 5.8))
+    proximity = fig.add_axes([.29, .535, .67, .39])
+    draw_proximity(proximity, donors, total)
+    fig.text(.005, .975, r"$\bf{a}$  CXCL12–CXCR4 proximity across spatial donors",
+             weight="bold", color=DARK)
+    clinical = fig.add_axes([.30, .105, .32, .255])
+    joint = fig.add_axes([.66, .105, .265, .255])
+    draw_clinical_forest(clinical, joint, records(source / "clinical" / "effects.csv"))
+    fig.text(.005, .45, r"$\bf{b}$  Clinical outcome associations", weight="bold", color=DARK)
     fig.savefig(out / "spatial_clinical.pdf", bbox_inches="tight", pad_inches=.08, dpi=325)
+    plt.close(fig)
+
+
+def cosmx_compartment_figure(source, out):
+    """Render the earlier CosMx map and compartment fractions as Figure S6."""
+    spatial = source / "spatial_compartments"
+    fig = plt.figure(figsize=(7.1, 3.0))
+    tissue = fig.add_axes([.015, .22, .45, .63])
+    section_map(tissue, spatial / "cosmx_section_map.csv.gz")
+    fig.text(.005, .955, r"$\bf{a}$  T-cell locations in a LUAD section", weight="bold", color=DARK)
+    fractions = fig.add_axes([.605, .22, .36, .64])
+    draw_compartment_fractions(fractions, records(spatial / "donor_compartment_t_fraction.csv"))
+    fig.text(.555, .955, r"$\bf{b}$  Paired compartment fractions", weight="bold", color=DARK)
+    fig.savefig(out / "cosmx_compartment_supplement.pdf", bbox_inches="tight", pad_inches=.08, dpi=325)
+    plt.close(fig)
+
+
+def spatial_supplement_figure(source, out):
+    """Render the two descriptive spatial endpoints shown in Figure S5."""
+    proximity, proximity_total = proximity_data(source)
+    joint, joint_total = proximity_data(source, "near_ligand_far_malignant")
+    fig, axes = plt.subplots(1, 2, figsize=(12.6, 6.8), gridspec_kw={"width_ratios": [1.22, .9]})
+    for ax, donors, total, title in [
+        (axes[0], proximity, proximity_total, r"$\bf{a}$  Fibroblast-to-T-cell proximity"),
+        (axes[1], joint, joint_total, r"$\bf{b}$  Joint proximity and tumor distance"),
+    ]:
+        draw_proximity(ax, donors, total)
+        ax.set_title(title, loc="left", pad=20, fontsize=11)
+    axes[0].text(0, 1.015, "CXCR4+ T cell within 35 µm of a CXCL12+ fibroblast",
+                 transform=axes[0].transAxes, fontsize=8.6, color=DARK, va="bottom")
+    axes[1].text(0, 1.015, "Same T cell near a CXCL12+ fibroblast and >35 µm from malignant cells",
+                 transform=axes[1].transAxes, fontsize=8.6, color=DARK, va="bottom")
+    fig.suptitle("Spatial CXCL12–CXCR4 localization in lung adenocarcinoma",
+                 x=.055, y=.98, ha="left", fontsize=14, fontweight="bold")
+    fig.text(.055, .925, "35 µm radius · one-transcript cutoff · donor-level effects · donor-equal summaries",
+             ha="left", fontsize=9.2, color=DARK)
+    fig.subplots_adjust(left=.22, right=.985, top=.86, bottom=.13, wspace=.37)
+    fig.savefig(out / "figure_supp_spatial_cxcl12_cxcr4.pdf",
+                bbox_inches="tight", pad_inches=.08, dpi=325)
     plt.close(fig)
 
 
@@ -400,6 +474,8 @@ def main():
     discovery_figure(source / "cell_states", out)
     donor_figure(source / "donor_scoring", out)
     spatial_clinical_figure(source, out)
+    spatial_supplement_figure(source, out)
+    cosmx_compartment_figure(source, out)
     docking_figure(source / "docking", out, source / "cell_states", opts.assets)
     plerixafor_overlay(source / "docking/plerixafor_8zpn_rigid_ensemble", out, opts.assets)
 

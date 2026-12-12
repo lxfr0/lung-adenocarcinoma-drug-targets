@@ -16,7 +16,12 @@ Stage 1 reuses the original analysis files. Start with its [run guide](stage_01_
 - [`40_specificity_controls.py`](stage_02_tcell_signaling/40_specificity_controls.py) — Evaluate expression-matched reference pairs and within-cohort donor shuffles for the focal axes.
 - [`50_liana_consensus.py`](stage_02_tcell_signaling/50_liana_consensus.py) — Run LIANA+ per donor and summarize the within-donor magnitude and specificity placements for the focal axes.
 - [`60_extract_spatial_cosmx.py`](stage_02_tcell_signaling/60_extract_spatial_cosmx.py) — Extract focal counts, cell types, niches and coordinates for the published seven CosMx LUAD sections.
-- [`61_summarize_spatial_compartments.py`](stage_02_tcell_signaling/61_summarize_spatial_compartments.py) — Reproduce the paired T-cell compartment fractions and median-section map in Figure 4.
+- [`60_compare_spatial.py`](stage_02_tcell_signaling/60_compare_spatial.py) — Apply the local receptor-label null used for spatial proximity and comparator analyses.
+- [`60_extract_qiao_spatial.py`](stage_02_tcell_signaling/60_extract_qiao_spatial.py) — Extract focal counts and marker-based cell labels from GSE287472.
+- [`61_fetch_10x_members.py`](stage_02_tcell_signaling/61_fetch_10x_members.py) — Retrieve only the documented cell-level members of the public 10x LUAD Xenium archive.
+- [`61_extract_xenium_spatial.py`](stage_02_tcell_signaling/61_extract_xenium_spatial.py) — Convert public Xenium matrices and centroids to the common spatial schema.
+- [`61_expand_spatial.py`](stage_02_tcell_signaling/61_expand_spatial.py) — Calculate region, donor, platform and pooled spatial effects across the four public sources.
+- [`61_summarize_spatial_compartments.py`](stage_02_tcell_signaling/61_summarize_spatial_compartments.py) — Reproduce the paired T-cell compartment fractions and median-section map in Figure S6.
 - [`70_compare_clinical.py`](stage_02_tcell_signaling/70_compare_clinical.py) — Fit composition-adjusted response and survival models for the two bulk expression scores.
 - [`70_prepare_gse161537.py`](stage_02_tcell_signaling/70_prepare_gse161537.py) — Retrieve GSE161537 series data and prepare the 55 histology-confirmed LUAD patients for clinical modeling.
 - [`70_prepare_su2c.py`](stage_02_tcell_signaling/70_prepare_su2c.py) — Read relevant members of the SU2C-MARK source archive and prepare the lung adenocarcinoma subset.
@@ -42,7 +47,7 @@ Stage 1 reuses the original analysis files. Start with its [run guide](stage_01_
 ## Figure assembly and source-data checks
 
 - [`check_source_data.py`](check_source_data.py) — Summarize the paper's key source-data values without installing analysis packages.
-- [`plot_manuscript_figures.py`](figures/plot_manuscript_figures.py) — Render main Figures 2–5 and Supplementary Figure S4 from released data.
+- [`plot_manuscript_figures.py`](figures/plot_manuscript_figures.py) — Render main Figures 2–5 and Supplementary Figures S4–S6 from released data.
 - [`plot_workflow_figure.py`](figures/plot_workflow_figure.py) — Arrange the original vector workflow panels into the four stages of Figure 1.
 - [`style_schematics.py`](figures/style_schematics.py) — Apply the publication palette to the Figure 1 and Figure 6 vector schematics.
 

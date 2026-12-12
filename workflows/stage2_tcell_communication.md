@@ -5,8 +5,9 @@
 The numbered scripts supply the Kim screen for Figure 2b,c and broad cell-group
 recurrence inputs for Supplementary Figure S1. Follow the
 [current Stage 2 guide](../luad_external_validation/stage_02_tcell_signaling/README.md)
-for matched-donor recurrence, specificity controls, LIANA+, spatial localization
-and clinical association analyses in Figures 3–4 and Supplementary Tables S2–S11.
+for matched-donor recurrence, specificity controls, LIANA+, spatial localization,
+matched discovery sensitivity and clinical association analyses in Figures 3–4,
+Supplementary Figures S5–S6 and Supplementary Tables S2–S11 and S15–S16.
 
 ## Code groups
 

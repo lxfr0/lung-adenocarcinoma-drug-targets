@@ -44,6 +44,17 @@ def show_communication():
     donors = primary["paired_donors"]
     print(f"  Matched co-detection: CXCL12-CXCR4 {primary['cx_hits']}/{donors}; "
           f"APP-CD74 {primary['app_hits']}/{donors}")
+    matched = read_rows("discovery_embedding_sensitivity/cxcl12_cxcr4_matched_summary.csv")
+    states = {row["branch"]: row["evaluated_stromal_to_t_state_entries"] for row in matched}
+    print(f"  Matched discovery sensitivity: Scanorama {states['Scanorama']}/7 states; "
+          f"Scanorama + GenoRefine {states['Scanorama + GenoRefine']}/8 states")
+    spatial = [row for row in read_rows("spatial_proximity/spatial_summary_source_data.csv")
+               if row["figure_panel"] == "a"]
+    primary_spatial, = spatial
+    print(f"  Spatial proximity: {primary_spatial['donors']} donors, "
+          f"{float(primary_spatial['mean_pp']):.3f} percentage points "
+          f"(95% CI {float(primary_spatial['ci95_low_pp']):.3f} to "
+          f"{float(primary_spatial['ci95_high_pp']):.3f})")
 
 
 def show_agent_matching():
@@ -72,6 +83,10 @@ def show_structural_followup():
           f"at rank {mavorixafor['best_sampled_mode']}")
     print(f"  8ZPN plerixafor: closest pose {float(closest['fixed_frame_rmsd_A']):.2f} angstrom "
           f"at rank {closest['mode']}; same-run rank 1 {float(top['fixed_frame_rmsd_A']):.2f} angstrom")
+    mavorixafor_scores = read_rows("docking/fixed_pose_rescoring/mavorixafor_ad4_epdb_pose_rescoring_6seeds.csv")
+    plerixafor_scores = read_rows("docking/fixed_pose_rescoring/plerixafor_rigid_ensemble_ad4_epdb_pose_rescoring.csv")
+    print(f"  Fixed-pose AutoDock4 scores: {len(mavorixafor_scores)} mavorixafor poses; "
+          f"{len(plerixafor_scores)} rigid-ring plerixafor poses")
 
 
 def main():

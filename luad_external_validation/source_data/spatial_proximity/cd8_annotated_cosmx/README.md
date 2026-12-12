@@ -1,0 +1,1 @@
+Sensitivity analysis in He CosMx sections with subtype labels. The original spatial comparison was repeated with the T-cell population restricted to the source annotations T CD8 memory and T CD8 naive. Other cell populations, distance radii, transcript cutoffs, local exchange and donor-level aggregation were preserved.

@@ -1,0 +1,3 @@
+method,seed,cells,donors,clusters,annotation_ari,annotation_asw,donor_ilisi,source_file,embedding_sha256
+Scanorama,42,39030,11,18,0.6606814190817426,0.18570445477962494,0.2089647352695465,results/benchmarks/kim_seed_benchmark_v1/evaluation/scanorama_42.json,131b392059c3255273c77c503a5141dbac1e3027ae289e81d4331e1be4588269
+Scanorama + GenoRefine,42,39030,11,18,0.5784784348371667,0.3175470232963562,0.25125521421432495,results/benchmarks/kim_seed_benchmark_v1/evaluation/scanorama_genorefine_42.json,c9069b7de48969ced7b0966693a2bfe99ccad7617e135add0be44ab8ffadc5c8

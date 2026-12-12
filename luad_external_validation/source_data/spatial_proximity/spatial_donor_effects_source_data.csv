@@ -1,0 +1,15 @@
+figure_panel,endpoint_label,study,platform,donor,endpoint,radius_um,min_transcripts,route,effect_pp,regions
+a,CXCR4-positive T cell within 35 um of a CXCL12-positive fibroblast,GSE287472,CosMx,LCO,proximity,35,1,CXCL12-CXCR4,0.0980392156862741,1
+a,CXCR4-positive T cell within 35 um of a CXCL12-positive fibroblast,He 2022,CosMx,Lung12,proximity,35,1,CXCL12-CXCR4,1.4620989341606885,1
+a,CXCR4-positive T cell within 35 um of a CXCL12-positive fibroblast,He 2022,CosMx,Lung13,proximity,35,1,CXCL12-CXCR4,-0.2686801248477533,1
+a,CXCR4-positive T cell within 35 um of a CXCL12-positive fibroblast,He 2022,CosMx,Lung5,proximity,35,1,CXCL12-CXCR4,0.8929727173127863,3
+a,CXCR4-positive T cell within 35 um of a CXCL12-positive fibroblast,He 2022,CosMx,Lung9,proximity,35,1,CXCL12-CXCR4,-1.2764409323345216,2
+a,CXCR4-positive T cell within 35 um of a CXCL12-positive fibroblast,10x post-Xenium LUAD,Xenium,Avaden LUAD,proximity,35,1,CXCL12-CXCR4,0.6040426991290426,1
+a,CXCR4-positive T cell within 35 um of a CXCL12-positive fibroblast,GSE311609,Xenium,L1,proximity,35,1,CXCL12-CXCR4,0.5941920459730132,2
+a,CXCR4-positive T cell within 35 um of a CXCL12-positive fibroblast,GSE311609,Xenium,L2,proximity,35,1,CXCL12-CXCR4,2.440392706872363,1
+a,CXCR4-positive T cell within 35 um of a CXCL12-positive fibroblast,GSE311609,Xenium,L3,proximity,35,1,CXCL12-CXCR4,-0.3356774382226701,1
+a,CXCR4-positive T cell within 35 um of a CXCL12-positive fibroblast,GSE311609,Xenium,L7,proximity,35,1,CXCL12-CXCR4,0.0495869744231991,1
+b,Same T cell near CXCL12-positive fibroblast and farther than 35 um from malignant cells,He 2022,CosMx,Lung12,near_ligand_far_malignant,35,1,CXCL12-CXCR4,0.1490022249511613,1
+b,Same T cell near CXCL12-positive fibroblast and farther than 35 um from malignant cells,He 2022,CosMx,Lung13,near_ligand_far_malignant,35,1,CXCL12-CXCR4,-0.0188745823096442,1
+b,Same T cell near CXCL12-positive fibroblast and farther than 35 um from malignant cells,He 2022,CosMx,Lung5,near_ligand_far_malignant,35,1,CXCL12-CXCR4,0.9294271658517652,3
+b,Same T cell near CXCL12-positive fibroblast and farther than 35 um from malignant cells,He 2022,CosMx,Lung9,near_ligand_far_malignant,35,1,CXCL12-CXCR4,-0.0829588580848101,2

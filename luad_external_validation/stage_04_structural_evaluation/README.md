@@ -28,6 +28,16 @@ pose-level results used in the manuscript. The [earlier redocking
 guide](../../DOCKING.md#additional-tgfbr1-probe) documents the SB-431542
 benchmark using the public 3TZM structure.
 
+The supplementary fixed-pose comparison is released under
+[`source_data/docking/fixed_pose_rescoring/`](../source_data/docking/fixed_pose_rescoring/).
+AutoDock 4.2.6 `epdb` scored 120 returned mavorixafor poses and 959 returned
+rigid-ring plerixafor poses without changing their coordinates or protonation.
+The per-pose and per-search tables preserve rankings within each original
+search, and `score_only_provenance.json` records the AutoGrid, AutoDock, map and
+input hashes. This release maps the fixed outputs and provenance; it does not
+include the environment-specific driver that invoked `epdb` or the large grid
+map files.
+
 ## Setup
 
 Run commands from the repository root. Use Python 3.12, Vina 1.2.7 and the

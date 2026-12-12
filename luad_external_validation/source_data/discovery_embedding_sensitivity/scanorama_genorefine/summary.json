@@ -1,0 +1,51 @@
+{
+  "branch": "Scanorama + GenoRefine",
+  "state_column": "scanorama_genorefine_state",
+  "software": {
+    "cellphonedb": "5.0.1",
+    "anndata": "0.13.4",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6"
+  },
+  "database": "v5.0.0",
+  "seed": 42,
+  "iterations": 1000,
+  "threshold": 0.1,
+  "threads": 1,
+  "min_cells_per_donor_group": 5,
+  "min_donors_per_group": 3,
+  "max_cells_per_donor_group": 100,
+  "cells": 12642,
+  "genes": 1497,
+  "donors": 11,
+  "groups": [
+    "B_plasma",
+    "Endothelial",
+    "Epithelial",
+    "Mast",
+    "Myeloid",
+    "NK",
+    "Stromal",
+    "T_NK_0",
+    "T_NK_1",
+    "T_NK_2",
+    "T_NK_3",
+    "T_NK_4",
+    "T_NK_5",
+    "T_NK_6",
+    "T_NK_7"
+  ],
+  "input_sha256": {
+    "expression": "957cc1b211d167225757e779d59252e72e0a784b9da4dbe90d7f9b131c5532a2",
+    "state_assignments": "43194089a005d118177683eca18831e65d7d9478f2dc3a7db060dfe650c8f61f",
+    "database_zip": "b726745421b6c8f091f9b464e1d20fc676908d18a6669a969eb08877f6dff07f",
+    "database_genes": "538fff62a77d9077e0307337552bed087817632da015c620f17666d088066623"
+  },
+  "interpretation": "Pooled label-shuffle screen without donor-level inference or multiplicity adjustment.",
+  "database_interaction_rows": 2189,
+  "ordered_t_cell_group_pairs": 176,
+  "tested_t_cell_interaction_group_entries": 385264,
+  "t_cell_positive_mean_entries": 102238,
+  "t_cell_unadjusted_p_lt_005_entries": 1961,
+  "distinct_interactions_with_unadjusted_support": 178
+}

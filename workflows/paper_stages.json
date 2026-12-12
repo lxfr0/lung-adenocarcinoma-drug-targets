@@ -76,7 +76,8 @@
         "Figure 3",
         "Figure 4",
         "Supplementary Figure S1",
-        "Supplementary Tables S2–S11"
+        "Supplementary Figures S5–S6",
+        "Supplementary Tables S2–S11 and S15–S16"
       ],
       "environments": [
         "CellPhoneDB",
@@ -109,10 +110,13 @@
         {"path": "luad_external_validation/source_data/donor_controls/donor_permutations.csv", "paper_items": ["Supplementary Table S6"],"kind": "donor permutations"},
         {"path": "luad_external_validation/source_data/donor_controls/matched_control_comparison.csv", "paper_items": ["Supplementary Table S7"],"kind": "matched controls"},
         {"path": "luad_external_validation/source_data/communication_consensus/paired_consensus_summary.csv", "paper_items": ["Supplementary Table S8"],"kind": "LIANA+ consensus"},
-        {"path": "luad_external_validation/source_data/spatial_compartments/cosmx_section_map.csv.gz", "paper_items": ["Figure 4a"],"kind": "spatial section map"},
-        {"path": "luad_external_validation/source_data/spatial_compartments/donor_compartment_t_fraction.csv", "paper_items": ["Figure 4b", "Supplementary Table S9"],"kind": "donor compartment fractions"},
+        {"path": "luad_external_validation/source_data/spatial_proximity/donor_effects.csv", "paper_items": ["Figure 4a", "Supplementary Figure S5"],"kind": "spatial donor effects"},
+        {"path": "luad_external_validation/source_data/spatial_proximity/spatial_eligibility_by_source_platform.csv", "paper_items": ["Supplementary Table S15"],"kind": "spatial eligibility"},
+        {"path": "luad_external_validation/source_data/spatial_compartments/cosmx_section_map.csv.gz", "paper_items": ["Supplementary Figure S6"],"kind": "spatial section map"},
+        {"path": "luad_external_validation/source_data/spatial_compartments/donor_compartment_t_fraction.csv", "paper_items": ["Supplementary Figure S6", "Supplementary Table S9"],"kind": "donor compartment fractions"},
         {"path": "luad_external_validation/source_data/clinical/denominators.csv", "paper_items": ["Supplementary Table S10"],"kind": "endpoint denominators"},
-        {"path": "luad_external_validation/source_data/clinical/effects.csv", "paper_items": ["Figure 4c", "Supplementary Table S11"],"kind": "clinical model effects and joint contrasts"}
+        {"path": "luad_external_validation/source_data/clinical/effects.csv", "paper_items": ["Figure 4b", "Supplementary Table S11"],"kind": "clinical model effects and joint contrasts"},
+        {"path": "luad_external_validation/source_data/discovery_embedding_sensitivity/cxcl12_cxcr4_matched_summary.csv", "paper_items": ["Supplementary Table S16"],"kind": "matched discovery-screen sensitivity"}
       ],
       "analysis_entry_points": [
         "scripts/37_run_cellphonedb.py",
@@ -123,6 +127,11 @@
         "luad_external_validation/stage_02_tcell_signaling/40_specificity_controls.py",
         "luad_external_validation/stage_02_tcell_signaling/50_liana_consensus.py",
         "luad_external_validation/stage_02_tcell_signaling/60_extract_spatial_cosmx.py",
+        "luad_external_validation/stage_02_tcell_signaling/60_compare_spatial.py",
+        "luad_external_validation/stage_02_tcell_signaling/60_extract_qiao_spatial.py",
+        "luad_external_validation/stage_02_tcell_signaling/61_fetch_10x_members.py",
+        "luad_external_validation/stage_02_tcell_signaling/61_extract_xenium_spatial.py",
+        "luad_external_validation/stage_02_tcell_signaling/61_expand_spatial.py",
         "luad_external_validation/stage_02_tcell_signaling/61_summarize_spatial_compartments.py",
         "luad_external_validation/stage_02_tcell_signaling/70_prepare_gse161537.py",
         "luad_external_validation/stage_02_tcell_signaling/70_prepare_su2c.py",
@@ -215,7 +224,8 @@
         {"path": "luad_external_validation/source_data/docking/plerixafor_8zpn_rigid_ensemble/selected_pose_metrics.csv", "paper_items": ["Figure 5c", "Supplementary Figure S4"],"kind": "selected rigid-ring poses"},
         {"path": "luad_external_validation/source_data/docking/plerixafor_8zpn_rigid_ensemble/closest_returned.sdf", "paper_items": ["Figure 5c", "Supplementary Figure S4", "Supplementary Table S14"],"kind": "representative pose coordinates"},
         {"path": "luad_external_validation/source_data/docking/plerixafor_8zpn_rigid_ensemble/run_metrics.csv", "paper_items": ["Figure 5a", "Supplementary Table S13"],"kind": "rigid-ring search results"},
-        {"path": "luad_external_validation/source_data/docking/tgfbr1_sb431542_3tzm/run_metrics.csv", "paper_items": ["Figure 5a", "Supplementary Table S13"],"kind": "TGFBR1 probe"}
+        {"path": "luad_external_validation/source_data/docking/tgfbr1_sb431542_3tzm/run_metrics.csv", "paper_items": ["Figure 5a", "Supplementary Table S13"],"kind": "TGFBR1 probe"},
+        {"path": "luad_external_validation/source_data/docking/fixed_pose_rescoring/score_only_provenance.json", "paper_items": ["Supplementary fixed-pose rescoring"],"kind": "AutoDock4 score-only provenance"}
       ],
       "analysis_entry_points": [
         "scripts/39_redock_cellphonedb_dgidb_probe.py",

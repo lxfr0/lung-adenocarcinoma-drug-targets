@@ -55,26 +55,59 @@ The [matched controls and permutations](../source_data/donor_controls/) support
 Tables S6–S7. The [paired LIANA+ scores and summary](../source_data/communication_consensus/)
 support Table S8.
 
-## Spatial and clinical analyses
+## Spatial localization
 
 ```sh
 python luad_external_validation/stage_02_tcell_signaling/60_extract_spatial_cosmx.py
+python luad_external_validation/stage_02_tcell_signaling/60_compare_spatial.py
+python luad_external_validation/stage_02_tcell_signaling/60_extract_qiao_spatial.py
+python luad_external_validation/stage_02_tcell_signaling/61_fetch_10x_members.py
+python luad_external_validation/stage_02_tcell_signaling/61_extract_xenium_spatial.py --help
+python luad_external_validation/stage_02_tcell_signaling/61_expand_spatial.py --help
 python luad_external_validation/stage_02_tcell_signaling/61_summarize_spatial_compartments.py
+```
+
+The spatial expansion combines histology-confirmed LUAD sections from two
+CosMx and two Xenium sources using the settings in
+[`configs/spatial_expansion.json`](../configs/spatial_expansion.json). Each
+section is scored with receptor labels exchanged within 250-µm tiles and
+T-cell subtypes. Section effects are averaged within donors, and donor means
+are equally weighted. The released `source_data/spatial_proximity/` tables
+support Figure 4a, Figure S5 and Table S15. The primary 35-µm,
+one-transcript result contains 10 eligible donors. The joint fibroblast-near,
+malignant-far endpoint contains four He donors because only that source has
+independent malignant-cell and niche annotations. The paired APP–CD74
+comparison contains five CosMx donors because the Xenium panels do not jointly
+measure APP and CD74.
+
+The earlier He CosMx compartment analysis remains separately reproducible from
+`60_extract_spatial_cosmx.py` and `61_summarize_spatial_compartments.py`; its
+released tables support Figure S6 and Table S9.
+
+## Discovery sensitivity and clinical analyses
+
+The matched Scanorama and Scanorama + GenoRefine CellPhoneDB outputs in
+`source_data/discovery_embedding_sensitivity/` support Table S16. The public
+discovery runner and summary scripts are linked above; the release provides the
+matched calls, coverage, software settings and hashes rather than a second,
+path-specific wrapper around those same commands.
+
+```sh
 python luad_external_validation/stage_02_tcell_signaling/70_prepare_gse161537.py
 python luad_external_validation/stage_02_tcell_signaling/70_prepare_su2c.py
 python luad_external_validation/stage_02_tcell_signaling/70_compare_clinical.py --cohort GSE161537 --cohort SU2C_MARK
 ```
 
-The extraction uses [He et al.'s CosMx sections](https://doi.org/10.1038/s41587-022-01483-z)
+The compartment extraction uses [He et al.'s CosMx sections](https://doi.org/10.1038/s41587-022-01483-z)
 and their labels from the pinned [SpatialCorpus-110M H5AD](https://huggingface.co/datasets/theislab/SpatialCorpus-110M/blob/5494a62f93d612cbc8a4ef773dc82f6b1e7a1218/nanostring_lung_annotated_filtered.h5ad).
 The compartment summary averages section-level fractions within each of the
 four LUAD donors. Its outputs in `luad_external_validation/results/61_spatial_compartments/`
-support Figure 4a,b and Table S9.
+support Figure S6 and Table S9.
 
 The clinical preparation scripts use [GSE161537](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161537)
 and [SU2C-MARK](https://doi.org/10.5281/zenodo.7849582).
 The clinical model outputs in `luad_external_validation/results/70_clinical_relevance/`
-support Figure 4c and Tables S10–S11.
+support Figure 4b and Tables S10–S11.
 
 **Handoff to Stage 3.** Use the paired-donor specificity ranks to order the
 two candidate routes. Retain the co-detection, control, and clinical evidence

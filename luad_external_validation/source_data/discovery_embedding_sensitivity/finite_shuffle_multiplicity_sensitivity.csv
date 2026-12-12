@@ -1,0 +1,3 @@
+branch,test_family_entries,reported_p_zero_entries,finite_shuffle_floor,bh_0_05_hits_after_finite_shuffle_floor,interpretation
+Scanorama,320754,1579,0.000999000999000999,0,Numerical sensitivity to finite permutation resolution only; the pooled label-shuffle null does not model donor dependence.
+Scanorama + GenoRefine,385264,1748,0.000999000999000999,0,Numerical sensitivity to finite permutation resolution only; the pooled label-shuffle null does not model donor dependence.

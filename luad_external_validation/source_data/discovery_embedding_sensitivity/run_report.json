@@ -1,0 +1,101 @@
+{
+  "purpose": "Matched Scanorama-only sensitivity for the Kim discovery CellPhoneDB screen.",
+  "status": "complete",
+  "primary_branch_source": "matched stage-62 rerun",
+  "primary_branch_path": "/analysis/results/62_scanorama_discovery_sensitivity/scanorama_genorefine",
+  "sensitivity_branch_path": "/analysis/results/62_scanorama_discovery_sensitivity/scanorama",
+  "matched_parameters": {
+    "seed": 42,
+    "iterations": 1000,
+    "threshold": 0.1,
+    "min_cells_per_donor_group": 5,
+    "min_donors_per_group": 3,
+    "max_cells_per_donor_group": 100,
+    "expression_input_sha256": "957cc1b211d167225757e779d59252e72e0a784b9da4dbe90d7f9b131c5532a2",
+    "state_assignments_sha256": "43194089a005d118177683eca18831e65d7d9478f2dc3a7db060dfe650c8f61f",
+    "database_zip_sha256": "b726745421b6c8f091f9b464e1d20fc676908d18a6669a969eb08877f6dff07f"
+  },
+  "intentional_difference": "T-cell state labels use frozen scanorama_state instead of scanorama_genorefine_state. This yields seven rather than eight T-cell states, so tested ordered group-pair denominators are reported separately and should not be compared as equal-sized hypothesis families.",
+  "software": {
+    "sensitivity": {
+      "cellphonedb": "5.0.1",
+      "anndata": "0.13.4",
+      "pandas": "2.3.3",
+      "numpy": "2.2.6"
+    },
+    "primary": {
+      "cellphonedb": "5.0.1",
+      "anndata": "0.13.4",
+      "pandas": "2.3.3",
+      "numpy": "2.2.6"
+    },
+    "comparison_runtime": {
+      "cellphonedb": "5.0.1",
+      "anndata": "0.13.4",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "scanpy": "1.12.6"
+    }
+  },
+  "execution": {
+    "python": "3.12.16 (main, Nov 24 2026, 05:00:06) [GCC 14.2.0]",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "container_image": "lung-cellphonedb:5.0.1-pinned",
+    "container_image_digest": "sha256:e992e22609bd6daf51bf9b75000ff249314ef1fc3b7dda9bec87b87188cb7b8f",
+    "dockerfile": "docker/cellphonedb/Dockerfile"
+  },
+  "screen_robustness": {
+    "scanorama_supported_interactions": 177,
+    "genorefine_supported_interactions": 178,
+    "shared_supported_interactions": 176,
+    "scanorama_only_supported_interactions": 1,
+    "genorefine_only_supported_interactions": 2,
+    "supported_interaction_jaccard": 0.9832402234636871,
+    "spearman_nominal_pair_count": 0.9548393870560485,
+    "spearman_median_mean": 0.9766853078889224,
+    "interpretation": "Descriptive agreement among interactions with positive-mean nominal P<0.05 support; no multiplicity-adjusted discovery claim is made."
+  },
+  "finite_shuffle_multiplicity_sensitivity": [
+    {
+      "branch": "Scanorama",
+      "test_family_entries": 320754,
+      "reported_p_zero_entries": 1579,
+      "finite_shuffle_floor": 0.000999000999000999,
+      "bh_0_05_hits_after_finite_shuffle_floor": 0,
+      "interpretation": "Numerical sensitivity to finite permutation resolution only; the pooled label-shuffle null does not model donor dependence."
+    },
+    {
+      "branch": "Scanorama + GenoRefine",
+      "test_family_entries": 385264,
+      "reported_p_zero_entries": 1748,
+      "finite_shuffle_floor": 0.000999000999000999,
+      "bh_0_05_hits_after_finite_shuffle_floor": 0,
+      "interpretation": "Numerical sensitivity to finite permutation resolution only; the pooled label-shuffle null does not model donor dependence."
+    }
+  ],
+  "archive_reproduction": {
+    "byte_identical": {
+      "meta.tsv": true,
+      "sampled_cells.csv": true,
+      "donor_group_coverage.csv": true,
+      "pvalues": true,
+      "calls": true
+    },
+    "means_maximum_absolute_difference": 1.000000000001e-06,
+    "means_differing_rounded_entries": 1,
+    "means_total_entries": 492525,
+    "conclusion": "The matched GenoRefine rerun reproduces the archived sampling, P values, and exploratory-call table byte-for-byte; one reported mean differs by 1e-6 because of platform-level rounding."
+  },
+  "outputs": {
+    "interaction_ranks": "interaction_ranks.csv",
+    "central_axis": "cxcl12_cxcr4_matched_summary.csv",
+    "donor_codetection": "cxcl12_cxcr4_donor_codetection.csv",
+    "donor_codetection_summary": "cxcl12_cxcr4_donor_codetection_summary.csv",
+    "embedding_benchmark": "seed42_embedding_benchmark.csv",
+    "screen_robustness": "screen_robustness_summary.json",
+    "multiplicity_sensitivity": "finite_shuffle_multiplicity_sensitivity.csv",
+    "archive_reproduction": "archive_reproduction_check.json"
+  }
+}

@@ -1,0 +1,13 @@
+analysis,study,platform,available_donors,available_sections,cxcl12_cxcr4_measured_sections,app_cd74_measured_sections,independently_annotated_malignant_cells,niche_annotated_t_cells,eligible_donors,eligible_sections,eligibility_note
+CXCL12-CXCR4 proximity,10x post-Xenium LUAD,Xenium,1,1,1,0,False,False,1,1,Eligible: focal genes and endpoint annotations passed the coverage gate.
+CXCL12-CXCR4 proximity,GSE287472,CosMx,1,1,1,1,False,False,1,1,Eligible: focal genes and endpoint annotations passed the coverage gate.
+CXCL12-CXCR4 proximity,GSE311609,Xenium,4,5,5,0,False,False,4,5,Eligible: focal genes and endpoint annotations passed the coverage gate.
+CXCL12-CXCR4 proximity,He 2022,CosMx,4,7,7,7,True,True,4,7,Eligible: focal genes and endpoint annotations passed the coverage gate.
+CXCL12-CXCR4 joint fibroblast-near / malignant-far,10x post-Xenium LUAD,Xenium,1,1,1,0,False,False,0,0,Not eligible: no independently annotated malignant cells and niche-annotated T cells; epithelial-neighbor results are a separate proxy.
+CXCL12-CXCR4 joint fibroblast-near / malignant-far,GSE287472,CosMx,1,1,1,1,False,False,0,0,Not eligible: no independently annotated malignant cells and niche-annotated T cells; epithelial-neighbor results are a separate proxy.
+CXCL12-CXCR4 joint fibroblast-near / malignant-far,GSE311609,Xenium,4,5,5,0,False,False,0,0,Not eligible: no independently annotated malignant cells and niche-annotated T cells; epithelial-neighbor results are a separate proxy.
+CXCL12-CXCR4 joint fibroblast-near / malignant-far,He 2022,CosMx,4,7,7,7,True,True,4,7,Eligible: focal genes and endpoint annotations passed the coverage gate.
+Paired CXCL12-CXCR4 versus APP-CD74 proximity,10x post-Xenium LUAD,Xenium,1,1,1,0,False,False,0,0,Not eligible: APP and CD74 were not jointly measured in the available Xenium panel(s).
+Paired CXCL12-CXCR4 versus APP-CD74 proximity,GSE287472,CosMx,1,1,1,1,False,False,1,1,Eligible: both pairs measured and endpoint gate passed.
+Paired CXCL12-CXCR4 versus APP-CD74 proximity,GSE311609,Xenium,4,5,5,0,False,False,0,0,Not eligible: APP and CD74 were not jointly measured in the available Xenium panel(s).
+Paired CXCL12-CXCR4 versus APP-CD74 proximity,He 2022,CosMx,4,7,7,7,True,True,4,7,Eligible: both pairs measured and endpoint gate passed.

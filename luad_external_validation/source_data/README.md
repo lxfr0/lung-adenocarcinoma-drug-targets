@@ -9,9 +9,11 @@ The baseline_snapshot directory contains the archived aggregate CellPhoneDB and 
 - donor_scoring contains the frozen candidate set and external donor co-detection, beta-binomial recurrence and cohort-removal summaries.
 - donor_controls and communication_consensus contain matched references, permutation tests and LIANA+ outputs.
 - spatial_compartments records section and donor T-cell fractions in tumor interior and boundary/stroma for the same four LUAD donors. cosmx_section_map.csv.gz contains the coordinates, compartment and T-cell status of cells shown in the illustrative median-sized section (Lung5_Rep1), using the He CosMx sections and labels distributed through Nicheformer's SpatialCorpus-110M.
+- spatial_proximity records region coverage and effects, donor means, pooled intervals, source/platform eligibility and matched APP-CD74 comparisons. Effects are observed minus locally expected frequencies in percentage points. Figure 4a uses the ten-donor 35-µm, one-transcript endpoint; Figure S5 includes the four-donor joint endpoint; Table S15 records eligibility.
+- discovery_embedding_sensitivity contains the matched Scanorama and Scanorama + GenoRefine CellPhoneDB calls, donor coverage, focal-route summaries and run provenance used in Table S16.
 - clinical contains primary and sensitivity clinical model outputs and endpoint denominators.
 - drug_targets contains DGIdb claim records and mechanism curation.
-- docking contains run-level and pose-level structural evaluation results and the representative rigid-ring plerixafor structures.
+- docking contains run-level and pose-level structural evaluation results and the representative rigid-ring plerixafor structures. `docking/fixed_pose_rescoring/` gives AutoDock4 score-only results for 120 frozen mavorixafor poses and 959 rigid-ring plerixafor poses, with executable and input hashes in `score_only_provenance.json`. Coordinates and protonation were not changed during this independent scoring step.
 
 Column names are preserved from the original analysis exports. Signs and units are defined in the associated manuscript or Supplementary Information. Trace file identifiers and method settings against the manuscript methods and cohort accessions.
 

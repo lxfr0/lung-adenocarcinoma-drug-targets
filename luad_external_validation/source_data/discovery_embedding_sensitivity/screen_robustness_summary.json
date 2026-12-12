@@ -1,0 +1,11 @@
+{
+  "scanorama_supported_interactions": 177,
+  "genorefine_supported_interactions": 178,
+  "shared_supported_interactions": 176,
+  "scanorama_only_supported_interactions": 1,
+  "genorefine_only_supported_interactions": 2,
+  "supported_interaction_jaccard": 0.9832402234636871,
+  "spearman_nominal_pair_count": 0.9548393870560485,
+  "spearman_median_mean": 0.9766853078889224,
+  "interpretation": "Descriptive agreement among interactions with positive-mean nominal P<0.05 support; no multiplicity-adjusted discovery claim is made."
+}

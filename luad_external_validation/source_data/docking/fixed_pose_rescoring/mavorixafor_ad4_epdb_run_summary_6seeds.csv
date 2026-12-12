@@ -1,0 +1,7 @@
+"ligand","recipe","seed","seed_set","ad4_top_original_vina_rank","ad4_top_rmsd_A","ad4_top_binding_energy_kcal_mol","closest_original_vina_rank","closest_rmsd_A","closest_ad4_rank","closest_ad4_binding_energy_kcal_mol"
+"mavorixafor","pH7p4_frozen","11","frozen_replay","4","8.78014134720638","-8.53","11","1.2733960499389019","11","-7.52"
+"mavorixafor","pH7p4_frozen","29","frozen_replay","3","3.3555410546185804","-8.25","13","1.052195579947728","7","-7.74"
+"mavorixafor","pH7p4_frozen","47","frozen_replay","3","7.945780251661402","-9.29","2","3.3746263838785553","3","-8.3"
+"mavorixafor","pH7p4_frozen","101","additional_seeds","4","7.931833411590965","-9.38","3","3.375170645258606","3","-8.36"
+"mavorixafor","pH7p4_frozen","149","additional_seeds","4","7.9624340837749825","-9.28","13","2.34166318276956","11","-7.62"
+"mavorixafor","pH7p4_frozen","197","additional_seeds","3","7.941686892109743","-9.2","15","1.0896900582628601","13","-7.63"

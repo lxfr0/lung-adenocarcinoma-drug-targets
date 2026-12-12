@@ -1,0 +1,16 @@
+branch,cell_type,donors_with_both_groups,donors_detecting_both
+Scanorama,T_NK_0,11,11
+Scanorama,T_NK_1,11,11
+Scanorama,T_NK_2,11,11
+Scanorama,T_NK_3,11,11
+Scanorama,T_NK_4,11,11
+Scanorama,T_NK_5,10,10
+Scanorama,T_NK_6,8,8
+Scanorama + GenoRefine,T_NK_0,11,11
+Scanorama + GenoRefine,T_NK_1,11,11
+Scanorama + GenoRefine,T_NK_2,11,11
+Scanorama + GenoRefine,T_NK_3,11,11
+Scanorama + GenoRefine,T_NK_4,11,11
+Scanorama + GenoRefine,T_NK_5,10,10
+Scanorama + GenoRefine,T_NK_6,11,11
+Scanorama + GenoRefine,T_NK_7,7,7

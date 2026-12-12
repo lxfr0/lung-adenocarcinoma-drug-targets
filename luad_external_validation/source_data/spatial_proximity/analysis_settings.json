@@ -1,0 +1,10 @@
+{
+  "primary_radius_um": 35,
+  "sensitivity_radii_um": [20, 50],
+  "primary_transcript_count": 1,
+  "sensitivity_transcript_count": 2,
+  "conditioning_tile_um": 250,
+  "minimum_endpoint_cells": 10,
+  "routes": [["CXCL12", "CXCR4"], ["APP", "CD74"]],
+  "scope": "Histology-confirmed human LUAD tumor tissue with a verified patient assignment and segmented cell coordinates. Evaluate each route only where its two genes were measured. Retain repeated regions under the same patient and use the shared units for direct route comparison."
+}

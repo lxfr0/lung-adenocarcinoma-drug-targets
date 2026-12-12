@@ -1,0 +1,3 @@
+branch,id_cp_interaction,axis,evaluated_stromal_to_t_state_entries,positive_mean_entries,nominal_p_lt_005_entries,reported_p_zero_entries,mean_minimum,mean_maximum,nominal_support_rank_among_supported_interactions,ranking_definition
+Scanorama,CPI-SS0A28DCA72,CXCL12_CXCR4,7,7,7,7,1.549372,2.073616,64,"Descending count of nominal P<0.05 positive-mean ordered T-cell group pairs; ties by descending median mean, then interaction name. This is descriptive only."
+Scanorama + GenoRefine,CPI-SS0A28DCA72,CXCL12_CXCR4,8,8,8,8,1.503822,2.061551,60,"Descending count of nominal P<0.05 positive-mean ordered T-cell group pairs; ties by descending median mean, then interaction name. This is descriptive only."

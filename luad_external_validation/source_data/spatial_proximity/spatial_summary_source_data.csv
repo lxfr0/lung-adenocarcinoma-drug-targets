@@ -1,0 +1,7 @@
+figure_panel,included_in_figure,route_or_contrast,endpoint,radius_um,min_transcripts,donors,positive_donors,mean_pp,ci95_low_pp,ci95_high_pp,eligibility_scope
+a,True,CXCL12-CXCR4,proximity,35,1,10,7,0.4260526798152421,-0.3135190958668016,1.165624455497286,10 donors: 5 CosMx and 5 Xenium
+b,True,CXCL12-CXCR4,near_ligand_far_malignant,35,1,4,2,0.244148987602118,-0.4992775699907599,0.987575545194996,4 He 2022 CosMx donors
+Comparator A,False,APP-CD74,proximity,35,1,5,3,-0.1768295188785853,-1.7309622085438914,1.3773031707867207,5 CosMx donors
+Paired contrast A,False,CXCL12-CXCR4 minus APP-CD74,proximity,35,1,5,3,0.35842748087408,-1.501024061097257,2.217879022845417,5 paired CosMx donors
+Comparator B,False,APP-CD74,near_ligand_far_malignant,35,1,4,2,0.2696207796436926,-1.4815488250075948,2.02079038429498,4 He 2022 donors
+Paired contrast B,False,CXCL12-CXCR4 minus APP-CD74,near_ligand_far_malignant,35,1,4,2,-0.0254717920415745,-1.3297462359365595,1.2788026518534104,4 paired He 2022 donors

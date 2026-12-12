@@ -1,0 +1,33 @@
+{
+  "purpose": "Independent score-only rescoring of already-returned frozen poses; no search, redocking, minimization, or parameter tuning.",
+  "software": {
+    "autogrid": "AutoGrid 4.2.6 official Windows binary",
+    "autogrid_sha256": "797EFCE687D1AE82DF59726461E0E1966B3D8EDB0F8B187F982FA1AB0C12DA9E",
+    "autodock": "AutoDock 4.2.6 official Windows binary; epdb single-point evaluation",
+    "autodock_sha256": "36C0B16C04D7DF8E6225737BAE65BB04058D1F4C90ACCFAF2D230DBC913954BF",
+    "parameter_file_sha256": "472840FB754C67E45BA5553EEAB7057DFE367EDC3BBF2259BD13CEB91F026ADE"
+  },
+  "controls": {
+    "upstream_reference_maps": "All 8 map value arrays (A,C,HD,N,NA,OA,e,d; 125 values each) had max absolute delta 0.00 versus supplied py_hsg1_sm reference arrays.",
+    "deterministic_repeat": "seed 11 original Vina rank 1 returned -8.00 kcal/mol in both independent epdb executions.",
+    "native_like_input_energy_kcal_mol": -8.15
+  },
+  "reference_structure": "8ZPM",
+  "scored_poses": 120,
+  "original_vina_seeds": [
+    11,
+    29,
+    47,
+    101,
+    149,
+    197
+  ],
+  "plerixafor_rigid_ensemble": {
+    "reference_structure": "8ZPN",
+    "scored_poses": 959,
+    "original_searches": 48,
+    "original_recipe_count": 16,
+    "ranking_scope": "within each conformer and seed",
+    "excluded_preparation": "Flexible-macrocycle PDBQT poses contain glue atom types absent from AutoDock4 parameters."
+  }
+}

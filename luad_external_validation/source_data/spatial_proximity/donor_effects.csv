@@ -1,0 +1,281 @@
+study,platform,donor,endpoint,radius_um,min_transcripts,route,effect_pp,regions
+10x post-Xenium LUAD,Xenium,Avaden LUAD,epithelial_neighbor_proxy,20,1,CXCL12-CXCR4,-0.6922957570903665,1
+10x post-Xenium LUAD,Xenium,Avaden LUAD,epithelial_neighbor_proxy,20,2,CXCL12-CXCR4,-1.1500326005305705,1
+10x post-Xenium LUAD,Xenium,Avaden LUAD,epithelial_neighbor_proxy,35,1,CXCL12-CXCR4,-0.4658407798712627,1
+10x post-Xenium LUAD,Xenium,Avaden LUAD,epithelial_neighbor_proxy,35,2,CXCL12-CXCR4,-0.7751657168538317,1
+10x post-Xenium LUAD,Xenium,Avaden LUAD,epithelial_neighbor_proxy,50,1,CXCL12-CXCR4,-0.17377462320765646,1
+10x post-Xenium LUAD,Xenium,Avaden LUAD,epithelial_neighbor_proxy,50,2,CXCL12-CXCR4,-0.299121393331625,1
+10x post-Xenium LUAD,Xenium,Avaden LUAD,proximity,20,1,CXCL12-CXCR4,0.47622373108380245,1
+10x post-Xenium LUAD,Xenium,Avaden LUAD,proximity,20,2,CXCL12-CXCR4,0.5402217141322024,1
+10x post-Xenium LUAD,Xenium,Avaden LUAD,proximity,35,1,CXCL12-CXCR4,0.6040426991290426,1
+10x post-Xenium LUAD,Xenium,Avaden LUAD,proximity,35,2,CXCL12-CXCR4,0.5912275538066253,1
+10x post-Xenium LUAD,Xenium,Avaden LUAD,proximity,50,1,CXCL12-CXCR4,0.6095503612731923,1
+10x post-Xenium LUAD,Xenium,Avaden LUAD,proximity,50,2,CXCL12-CXCR4,0.8348940757747614,1
+GSE287472,CosMx,LCO,epithelial_neighbor_proxy,20,1,APP-CD74,3.650793650793649,1
+GSE287472,CosMx,LCO,epithelial_neighbor_proxy,20,1,CXCL12-CXCR4,5.88235294117647,1
+GSE287472,CosMx,LCO,epithelial_neighbor_proxy,20,2,APP-CD74,6.388888888888891,1
+GSE287472,CosMx,LCO,epithelial_neighbor_proxy,35,1,APP-CD74,7.817460317460317,1
+GSE287472,CosMx,LCO,epithelial_neighbor_proxy,35,1,CXCL12-CXCR4,6.372549019607843,1
+GSE287472,CosMx,LCO,epithelial_neighbor_proxy,35,2,APP-CD74,10.902777777777784,1
+GSE287472,CosMx,LCO,epithelial_neighbor_proxy,50,1,APP-CD74,6.26984126984127,1
+GSE287472,CosMx,LCO,epithelial_neighbor_proxy,50,1,CXCL12-CXCR4,7.647058823529412,1
+GSE287472,CosMx,LCO,epithelial_neighbor_proxy,50,2,APP-CD74,9.027777777777779,1
+GSE287472,CosMx,LCO,proximity,20,1,APP-CD74,1.8253968253968216,1
+GSE287472,CosMx,LCO,proximity,20,1,CXCL12-CXCR4,1.2745098039215697,1
+GSE287472,CosMx,LCO,proximity,20,2,APP-CD74,1.3888888888888888,1
+GSE287472,CosMx,LCO,proximity,35,1,APP-CD74,-2.341269841269844,1
+GSE287472,CosMx,LCO,proximity,35,1,CXCL12-CXCR4,0.09803921568627416,1
+GSE287472,CosMx,LCO,proximity,35,2,APP-CD74,3.4722222222222223,1
+GSE287472,CosMx,LCO,proximity,50,1,APP-CD74,-2.7380952380952395,1
+GSE287472,CosMx,LCO,proximity,50,1,CXCL12-CXCR4,3.3333333333333326,1
+GSE287472,CosMx,LCO,proximity,50,2,APP-CD74,2.4305555555555567,1
+GSE311609,Xenium,L1,epithelial_neighbor_proxy,20,1,CXCL12-CXCR4,1.5861361024311655,2
+GSE311609,Xenium,L1,epithelial_neighbor_proxy,20,2,CXCL12-CXCR4,1.991936029816363,2
+GSE311609,Xenium,L1,epithelial_neighbor_proxy,35,1,CXCL12-CXCR4,0.45641795013367514,2
+GSE311609,Xenium,L1,epithelial_neighbor_proxy,35,2,CXCL12-CXCR4,-3.7169229598424947,2
+GSE311609,Xenium,L1,epithelial_neighbor_proxy,50,1,CXCL12-CXCR4,1.3150636313113362,2
+GSE311609,Xenium,L1,epithelial_neighbor_proxy,50,2,CXCL12-CXCR4,1.434296644622024,2
+GSE311609,Xenium,L1,proximity,20,1,CXCL12-CXCR4,1.497205794017098,2
+GSE311609,Xenium,L1,proximity,20,2,CXCL12-CXCR4,2.52002165007043,2
+GSE311609,Xenium,L1,proximity,35,1,CXCL12-CXCR4,0.5941920459730132,2
+GSE311609,Xenium,L1,proximity,35,2,CXCL12-CXCR4,0.7239175660621515,2
+GSE311609,Xenium,L1,proximity,50,1,CXCL12-CXCR4,0.0008762856292809929,2
+GSE311609,Xenium,L1,proximity,50,2,CXCL12-CXCR4,0.010951752379761981,2
+GSE311609,Xenium,L2,epithelial_neighbor_proxy,20,1,CXCL12-CXCR4,-7.232351566152396,1
+GSE311609,Xenium,L2,epithelial_neighbor_proxy,20,2,CXCL12-CXCR4,-17.127329192546586,1
+GSE311609,Xenium,L2,epithelial_neighbor_proxy,35,1,CXCL12-CXCR4,-8.17554932211313,1
+GSE311609,Xenium,L2,epithelial_neighbor_proxy,35,2,CXCL12-CXCR4,-16.739130434782613,1
+GSE311609,Xenium,L2,epithelial_neighbor_proxy,50,1,CXCL12-CXCR4,-6.860181660321906,1
+GSE311609,Xenium,L2,epithelial_neighbor_proxy,50,2,CXCL12-CXCR4,-19.044661342797987,1
+GSE311609,Xenium,L2,proximity,20,1,CXCL12-CXCR4,-0.32658785814465574,1
+GSE311609,Xenium,L2,proximity,20,2,CXCL12-CXCR4,8.85586118505373,1
+GSE311609,Xenium,L2,proximity,35,1,CXCL12-CXCR4,2.440392706872363,1
+GSE311609,Xenium,L2,proximity,35,2,CXCL12-CXCR4,5.647490880410139,1
+GSE311609,Xenium,L2,proximity,50,1,CXCL12-CXCR4,-1.236559139784943,1
+GSE311609,Xenium,L2,proximity,50,2,CXCL12-CXCR4,4.653209109730855,1
+GSE311609,Xenium,L3,epithelial_neighbor_proxy,20,1,CXCL12-CXCR4,-0.40528905269683474,1
+GSE311609,Xenium,L3,epithelial_neighbor_proxy,20,2,CXCL12-CXCR4,-0.2209503166943072,1
+GSE311609,Xenium,L3,epithelial_neighbor_proxy,35,1,CXCL12-CXCR4,-1.0163041331657325,1
+GSE311609,Xenium,L3,epithelial_neighbor_proxy,35,2,CXCL12-CXCR4,-1.1559689879371198,1
+GSE311609,Xenium,L3,epithelial_neighbor_proxy,50,1,CXCL12-CXCR4,-1.4784370601932273,1
+GSE311609,Xenium,L3,epithelial_neighbor_proxy,50,2,CXCL12-CXCR4,-1.1219748810185282,1
+GSE311609,Xenium,L3,proximity,20,1,CXCL12-CXCR4,-0.1560620631042675,1
+GSE311609,Xenium,L3,proximity,20,2,CXCL12-CXCR4,-2.216131437757718,1
+GSE311609,Xenium,L3,proximity,35,1,CXCL12-CXCR4,-0.33567743822267015,1
+GSE311609,Xenium,L3,proximity,35,2,CXCL12-CXCR4,0.2575157693267993,1
+GSE311609,Xenium,L3,proximity,50,1,CXCL12-CXCR4,0.4809273449383422,1
+GSE311609,Xenium,L3,proximity,50,2,CXCL12-CXCR4,0.8177424405321543,1
+GSE311609,Xenium,L7,proximity,20,1,CXCL12-CXCR4,0.01741382390745283,1
+GSE311609,Xenium,L7,proximity,20,2,CXCL12-CXCR4,1.1687927414011505,1
+GSE311609,Xenium,L7,proximity,35,1,CXCL12-CXCR4,0.04958697442319915,1
+GSE311609,Xenium,L7,proximity,35,2,CXCL12-CXCR4,5.102456497533248,1
+GSE311609,Xenium,L7,proximity,50,1,CXCL12-CXCR4,-0.483090351691029,1
+GSE311609,Xenium,L7,proximity,50,2,CXCL12-CXCR4,6.50875463915293,1
+He 2022,CosMx,Lung12,far_malignant_among_ligand_neighbors,20,1,APP-CD74,1.6200686747713244,1
+He 2022,CosMx,Lung12,far_malignant_among_ligand_neighbors,20,1,CXCL12-CXCR4,-1.085072170598489,1
+He 2022,CosMx,Lung12,far_malignant_among_ligand_neighbors,20,2,APP-CD74,2.450980392156854,1
+He 2022,CosMx,Lung12,far_malignant_among_ligand_neighbors,20,2,CXCL12-CXCR4,-0.9696969696969648,1
+He 2022,CosMx,Lung12,far_malignant_among_ligand_neighbors,35,1,APP-CD74,0.793260426495479,1
+He 2022,CosMx,Lung12,far_malignant_among_ligand_neighbors,35,1,CXCL12-CXCR4,-0.746118641291138,1
+He 2022,CosMx,Lung12,far_malignant_among_ligand_neighbors,35,2,APP-CD74,4.108362294982005,1
+He 2022,CosMx,Lung12,far_malignant_among_ligand_neighbors,35,2,CXCL12-CXCR4,-0.7967111808648508,1
+He 2022,CosMx,Lung12,far_malignant_among_ligand_neighbors,50,1,APP-CD74,0.9168315832054158,1
+He 2022,CosMx,Lung12,far_malignant_among_ligand_neighbors,50,1,CXCL12-CXCR4,0.4531348254514317,1
+He 2022,CosMx,Lung12,far_malignant_among_ligand_neighbors,50,2,APP-CD74,2.6562038716643976,1
+He 2022,CosMx,Lung12,far_malignant_among_ligand_neighbors,50,2,CXCL12-CXCR4,-0.4590897068013744,1
+He 2022,CosMx,Lung12,malignant_neighbor,20,1,APP-CD74,-1.567913914286706,1
+He 2022,CosMx,Lung12,malignant_neighbor,20,1,CXCL12-CXCR4,-1.2799588192144884,1
+He 2022,CosMx,Lung12,malignant_neighbor,20,2,APP-CD74,-1.5767084031299172,1
+He 2022,CosMx,Lung12,malignant_neighbor,20,2,CXCL12-CXCR4,-2.6130907087267286,1
+He 2022,CosMx,Lung12,malignant_neighbor,35,1,APP-CD74,-1.1866411025662105,1
+He 2022,CosMx,Lung12,malignant_neighbor,35,1,CXCL12-CXCR4,-0.7800250932726405,1
+He 2022,CosMx,Lung12,malignant_neighbor,35,2,APP-CD74,-1.850187503495504,1
+He 2022,CosMx,Lung12,malignant_neighbor,35,2,CXCL12-CXCR4,-2.7869430167784204,1
+He 2022,CosMx,Lung12,malignant_neighbor,50,1,APP-CD74,-0.7715389984029986,1
+He 2022,CosMx,Lung12,malignant_neighbor,50,1,CXCL12-CXCR4,0.230160745483321,1
+He 2022,CosMx,Lung12,malignant_neighbor,50,2,APP-CD74,-1.4782164957311883,1
+He 2022,CosMx,Lung12,malignant_neighbor,50,2,CXCL12-CXCR4,-1.7836381253453548,1
+He 2022,CosMx,Lung12,near_ligand_far_malignant,20,1,APP-CD74,-0.23633944073822577,1
+He 2022,CosMx,Lung12,near_ligand_far_malignant,20,1,CXCL12-CXCR4,0.8370184326983887,1
+He 2022,CosMx,Lung12,near_ligand_far_malignant,20,2,APP-CD74,0.9947060048564993,1
+He 2022,CosMx,Lung12,near_ligand_far_malignant,20,2,CXCL12-CXCR4,3.114282182596151,1
+He 2022,CosMx,Lung12,near_ligand_far_malignant,35,1,APP-CD74,1.1425559261590668,1
+He 2022,CosMx,Lung12,near_ligand_far_malignant,35,1,CXCL12-CXCR4,0.14900222495116133,1
+He 2022,CosMx,Lung12,near_ligand_far_malignant,35,2,APP-CD74,2.3535984419256097,1
+He 2022,CosMx,Lung12,near_ligand_far_malignant,35,2,CXCL12-CXCR4,0.8305625651812393,1
+He 2022,CosMx,Lung12,near_ligand_far_malignant,50,1,APP-CD74,1.0927206752707475,1
+He 2022,CosMx,Lung12,near_ligand_far_malignant,50,1,CXCL12-CXCR4,0.2763031831297308,1
+He 2022,CosMx,Lung12,near_ligand_far_malignant,50,2,APP-CD74,1.9901419744936157,1
+He 2022,CosMx,Lung12,near_ligand_far_malignant,50,2,CXCL12-CXCR4,-1.0497184774906743,1
+He 2022,CosMx,Lung12,proximity,20,1,APP-CD74,-0.3945824198920478,1
+He 2022,CosMx,Lung12,proximity,20,1,CXCL12-CXCR4,0.6029031876503166,1
+He 2022,CosMx,Lung12,proximity,20,2,APP-CD74,0.22198233508292226,1
+He 2022,CosMx,Lung12,proximity,20,2,CXCL12-CXCR4,4.341294716314536,1
+He 2022,CosMx,Lung12,proximity,35,1,APP-CD74,0.7165541033169243,1
+He 2022,CosMx,Lung12,proximity,35,1,CXCL12-CXCR4,1.4620989341606883,1
+He 2022,CosMx,Lung12,proximity,35,2,APP-CD74,1.3662895338532182,1
+He 2022,CosMx,Lung12,proximity,35,2,CXCL12-CXCR4,3.298484441353189,1
+He 2022,CosMx,Lung12,proximity,50,1,APP-CD74,0.6133355584312494,1
+He 2022,CosMx,Lung12,proximity,50,1,CXCL12-CXCR4,1.20579504390389,1
+He 2022,CosMx,Lung12,proximity,50,2,APP-CD74,3.6277821281850366,1
+He 2022,CosMx,Lung12,proximity,50,2,CXCL12-CXCR4,0.15639787675292838,1
+He 2022,CosMx,Lung12,tumor_interior,35,1,APP-CD74,-0.40570619182517204,1
+He 2022,CosMx,Lung12,tumor_interior,35,1,CXCL12-CXCR4,0.011636233440744624,1
+He 2022,CosMx,Lung12,tumor_interior,35,2,APP-CD74,-0.1969617828850006,1
+He 2022,CosMx,Lung12,tumor_interior,35,2,CXCL12-CXCR4,-0.3032879818594104,1
+He 2022,CosMx,Lung13,far_malignant_among_ligand_neighbors,20,1,APP-CD74,0.02238602314735827,1
+He 2022,CosMx,Lung13,far_malignant_among_ligand_neighbors,20,1,CXCL12-CXCR4,1.7165944462140037,1
+He 2022,CosMx,Lung13,far_malignant_among_ligand_neighbors,20,2,APP-CD74,-0.5434309280463068,1
+He 2022,CosMx,Lung13,far_malignant_among_ligand_neighbors,20,2,CXCL12-CXCR4,-1.3461538461538525,1
+He 2022,CosMx,Lung13,far_malignant_among_ligand_neighbors,35,1,APP-CD74,-0.2998948778371896,1
+He 2022,CosMx,Lung13,far_malignant_among_ligand_neighbors,35,1,CXCL12-CXCR4,-0.3537478203984701,1
+He 2022,CosMx,Lung13,far_malignant_among_ligand_neighbors,35,2,APP-CD74,-0.478028367418884,1
+He 2022,CosMx,Lung13,far_malignant_among_ligand_neighbors,35,2,CXCL12-CXCR4,-3.333818958818963,1
+He 2022,CosMx,Lung13,far_malignant_among_ligand_neighbors,50,1,APP-CD74,0.2808585002777045,1
+He 2022,CosMx,Lung13,far_malignant_among_ligand_neighbors,50,1,CXCL12-CXCR4,1.3913249092944322,1
+He 2022,CosMx,Lung13,far_malignant_among_ligand_neighbors,50,2,APP-CD74,0.8535066640505962,1
+He 2022,CosMx,Lung13,far_malignant_among_ligand_neighbors,50,2,CXCL12-CXCR4,-0.02914614121510839,1
+He 2022,CosMx,Lung13,malignant_neighbor,20,1,APP-CD74,0.715118331108705,1
+He 2022,CosMx,Lung13,malignant_neighbor,20,1,CXCL12-CXCR4,-2.4273233565876797,1
+He 2022,CosMx,Lung13,malignant_neighbor,20,2,APP-CD74,1.1551716198003326,1
+He 2022,CosMx,Lung13,malignant_neighbor,20,2,CXCL12-CXCR4,-2.090187962407841,1
+He 2022,CosMx,Lung13,malignant_neighbor,35,1,APP-CD74,0.3288700403293321,1
+He 2022,CosMx,Lung13,malignant_neighbor,35,1,CXCL12-CXCR4,-0.786485011880389,1
+He 2022,CosMx,Lung13,malignant_neighbor,35,2,APP-CD74,0.3278479953732094,1
+He 2022,CosMx,Lung13,malignant_neighbor,35,2,CXCL12-CXCR4,-1.0358737834791132,1
+He 2022,CosMx,Lung13,malignant_neighbor,50,1,APP-CD74,-0.1103227428526643,1
+He 2022,CosMx,Lung13,malignant_neighbor,50,1,CXCL12-CXCR4,-0.8066949489125674,1
+He 2022,CosMx,Lung13,malignant_neighbor,50,2,APP-CD74,-0.2711606791459098,1
+He 2022,CosMx,Lung13,malignant_neighbor,50,2,CXCL12-CXCR4,-0.1218549111902778,1
+He 2022,CosMx,Lung13,near_ligand_far_malignant,20,1,APP-CD74,-0.25405519290837564,1
+He 2022,CosMx,Lung13,near_ligand_far_malignant,20,1,CXCL12-CXCR4,1.065118967284523,1
+He 2022,CosMx,Lung13,near_ligand_far_malignant,20,2,APP-CD74,-0.2312978188563436,1
+He 2022,CosMx,Lung13,near_ligand_far_malignant,20,2,CXCL12-CXCR4,-0.5404572289098699,1
+He 2022,CosMx,Lung13,near_ligand_far_malignant,35,1,APP-CD74,-0.268945611368851,1
+He 2022,CosMx,Lung13,near_ligand_far_malignant,35,1,CXCL12-CXCR4,-0.018874582309644228,1
+He 2022,CosMx,Lung13,near_ligand_far_malignant,35,2,APP-CD74,-0.24864027138964892,1
+He 2022,CosMx,Lung13,near_ligand_far_malignant,35,2,CXCL12-CXCR4,0.3068746785083648,1
+He 2022,CosMx,Lung13,near_ligand_far_malignant,50,1,APP-CD74,0.19487831895851834,1
+He 2022,CosMx,Lung13,near_ligand_far_malignant,50,1,CXCL12-CXCR4,1.038518092401472,1
+He 2022,CosMx,Lung13,near_ligand_far_malignant,50,2,APP-CD74,0.31476535777077086,1
+He 2022,CosMx,Lung13,near_ligand_far_malignant,50,2,CXCL12-CXCR4,0.1424307371888027,1
+He 2022,CosMx,Lung13,proximity,20,1,APP-CD74,-0.18482499192438717,1
+He 2022,CosMx,Lung13,proximity,20,1,CXCL12-CXCR4,-0.528137293867148,1
+He 2022,CosMx,Lung13,proximity,20,2,APP-CD74,0.036848221082062815,1
+He 2022,CosMx,Lung13,proximity,20,2,CXCL12-CXCR4,-0.9077289486247392,1
+He 2022,CosMx,Lung13,proximity,35,1,APP-CD74,-0.15679597218694052,1
+He 2022,CosMx,Lung13,proximity,35,1,CXCL12-CXCR4,-0.2686801248477533,1
+He 2022,CosMx,Lung13,proximity,35,2,APP-CD74,0.19805026143497328,1
+He 2022,CosMx,Lung13,proximity,35,2,CXCL12-CXCR4,-0.016211311065561507,1
+He 2022,CosMx,Lung13,proximity,50,1,APP-CD74,0.03978156207786743,1
+He 2022,CosMx,Lung13,proximity,50,1,CXCL12-CXCR4,0.2643471674906306,1
+He 2022,CosMx,Lung13,proximity,50,2,APP-CD74,0.1684016160343471,1
+He 2022,CosMx,Lung13,proximity,50,2,CXCL12-CXCR4,-0.20132619033373378,1
+He 2022,CosMx,Lung13,tumor_interior,35,1,APP-CD74,0.11998068220254732,1
+He 2022,CosMx,Lung13,tumor_interior,35,1,CXCL12-CXCR4,-1.2536111201039701,1
+He 2022,CosMx,Lung13,tumor_interior,35,2,APP-CD74,-0.5418833658021649,1
+He 2022,CosMx,Lung13,tumor_interior,35,2,CXCL12-CXCR4,-0.884342318398304,1
+He 2022,CosMx,Lung5,far_malignant_among_ligand_neighbors,20,1,APP-CD74,0.48821267222742454,3
+He 2022,CosMx,Lung5,far_malignant_among_ligand_neighbors,20,1,CXCL12-CXCR4,-0.1624048589380737,3
+He 2022,CosMx,Lung5,far_malignant_among_ligand_neighbors,20,2,APP-CD74,0.959042936873622,3
+He 2022,CosMx,Lung5,far_malignant_among_ligand_neighbors,20,2,CXCL12-CXCR4,0.051227517090971876,3
+He 2022,CosMx,Lung5,far_malignant_among_ligand_neighbors,35,1,APP-CD74,0.3951982472268393,3
+He 2022,CosMx,Lung5,far_malignant_among_ligand_neighbors,35,1,CXCL12-CXCR4,-0.3106088302227546,3
+He 2022,CosMx,Lung5,far_malignant_among_ligand_neighbors,35,2,APP-CD74,0.16839980908582852,3
+He 2022,CosMx,Lung5,far_malignant_among_ligand_neighbors,35,2,CXCL12-CXCR4,0.5797618453457684,3
+He 2022,CosMx,Lung5,far_malignant_among_ligand_neighbors,50,1,APP-CD74,0.1947292959772103,3
+He 2022,CosMx,Lung5,far_malignant_among_ligand_neighbors,50,1,CXCL12-CXCR4,0.19893574940528236,3
+He 2022,CosMx,Lung5,far_malignant_among_ligand_neighbors,50,2,APP-CD74,0.39009106953084755,3
+He 2022,CosMx,Lung5,far_malignant_among_ligand_neighbors,50,2,CXCL12-CXCR4,-0.2828364182942078,3
+He 2022,CosMx,Lung5,malignant_neighbor,20,1,APP-CD74,-0.19282270533069076,3
+He 2022,CosMx,Lung5,malignant_neighbor,20,1,CXCL12-CXCR4,-0.1888940171724394,3
+He 2022,CosMx,Lung5,malignant_neighbor,20,2,APP-CD74,-0.2162564953079333,3
+He 2022,CosMx,Lung5,malignant_neighbor,20,2,CXCL12-CXCR4,-0.26466933501486795,3
+He 2022,CosMx,Lung5,malignant_neighbor,35,1,APP-CD74,-0.2991738795806549,3
+He 2022,CosMx,Lung5,malignant_neighbor,35,1,CXCL12-CXCR4,-0.30552301791713893,3
+He 2022,CosMx,Lung5,malignant_neighbor,35,2,APP-CD74,-0.39681339321061854,3
+He 2022,CosMx,Lung5,malignant_neighbor,35,2,CXCL12-CXCR4,-0.6516054329854579,3
+He 2022,CosMx,Lung5,malignant_neighbor,50,1,APP-CD74,-0.38245529781686294,3
+He 2022,CosMx,Lung5,malignant_neighbor,50,1,CXCL12-CXCR4,-0.49996748878462044,3
+He 2022,CosMx,Lung5,malignant_neighbor,50,2,APP-CD74,-0.4449927068009049,3
+He 2022,CosMx,Lung5,malignant_neighbor,50,2,CXCL12-CXCR4,-0.9355260579770448,3
+He 2022,CosMx,Lung5,near_ligand_far_malignant,20,1,APP-CD74,1.0840858904813826,3
+He 2022,CosMx,Lung5,near_ligand_far_malignant,20,1,CXCL12-CXCR4,0.6482135347501573,3
+He 2022,CosMx,Lung5,near_ligand_far_malignant,20,2,APP-CD74,0.893220243475403,3
+He 2022,CosMx,Lung5,near_ligand_far_malignant,20,2,CXCL12-CXCR4,0.2540307663800994,3
+He 2022,CosMx,Lung5,near_ligand_far_malignant,35,1,APP-CD74,1.2261464090136842,3
+He 2022,CosMx,Lung5,near_ligand_far_malignant,35,1,CXCL12-CXCR4,0.9294271658517651,3
+He 2022,CosMx,Lung5,near_ligand_far_malignant,35,2,APP-CD74,1.490488873256331,3
+He 2022,CosMx,Lung5,near_ligand_far_malignant,35,2,CXCL12-CXCR4,0.7573603258534464,3
+He 2022,CosMx,Lung5,near_ligand_far_malignant,50,1,APP-CD74,0.6385911829318173,3
+He 2022,CosMx,Lung5,near_ligand_far_malignant,50,1,CXCL12-CXCR4,0.8694334141285731,3
+He 2022,CosMx,Lung5,near_ligand_far_malignant,50,2,APP-CD74,1.526243239180116,3
+He 2022,CosMx,Lung5,near_ligand_far_malignant,50,2,CXCL12-CXCR4,1.2401565421638459,3
+He 2022,CosMx,Lung5,proximity,20,1,APP-CD74,0.28351573183823253,3
+He 2022,CosMx,Lung5,proximity,20,1,CXCL12-CXCR4,0.4326180155327033,3
+He 2022,CosMx,Lung5,proximity,20,2,APP-CD74,0.5122681677154489,3
+He 2022,CosMx,Lung5,proximity,20,2,CXCL12-CXCR4,0.4523680760044881,3
+He 2022,CosMx,Lung5,proximity,35,1,APP-CD74,0.4670627618536168,3
+He 2022,CosMx,Lung5,proximity,35,1,CXCL12-CXCR4,0.8929727173127863,3
+He 2022,CosMx,Lung5,proximity,35,2,APP-CD74,0.5638401224476536,3
+He 2022,CosMx,Lung5,proximity,35,2,CXCL12-CXCR4,0.5426361768530295,3
+He 2022,CosMx,Lung5,proximity,50,1,APP-CD74,0.3604517164542946,3
+He 2022,CosMx,Lung5,proximity,50,1,CXCL12-CXCR4,0.5360371096333546,3
+He 2022,CosMx,Lung5,proximity,50,2,APP-CD74,0.7586366722023433,3
+He 2022,CosMx,Lung5,proximity,50,2,CXCL12-CXCR4,0.6634160533657526,3
+He 2022,CosMx,Lung5,tumor_interior,35,1,APP-CD74,-0.150832957168994,3
+He 2022,CosMx,Lung5,tumor_interior,35,1,CXCL12-CXCR4,-0.03826715578329048,3
+He 2022,CosMx,Lung5,tumor_interior,35,2,APP-CD74,-0.12842645494866484,3
+He 2022,CosMx,Lung5,tumor_interior,35,2,CXCL12-CXCR4,0.04791892741834411,3
+He 2022,CosMx,Lung9,far_malignant_among_ligand_neighbors,20,1,APP-CD74,-0.13034433711131832,2
+He 2022,CosMx,Lung9,far_malignant_among_ligand_neighbors,20,1,CXCL12-CXCR4,3.757707855401926,2
+He 2022,CosMx,Lung9,far_malignant_among_ligand_neighbors,20,2,APP-CD74,0.4217472025691227,1
+He 2022,CosMx,Lung9,far_malignant_among_ligand_neighbors,20,2,CXCL12-CXCR4,-2.732766795054198,1
+He 2022,CosMx,Lung9,far_malignant_among_ligand_neighbors,35,1,APP-CD74,-1.6164365852521234,2
+He 2022,CosMx,Lung9,far_malignant_among_ligand_neighbors,35,1,CXCL12-CXCR4,1.7478871975605215,2
+He 2022,CosMx,Lung9,far_malignant_among_ligand_neighbors,35,2,APP-CD74,-2.859181050370531,2
+He 2022,CosMx,Lung9,far_malignant_among_ligand_neighbors,35,2,CXCL12-CXCR4,1.1105597000635792,1
+He 2022,CosMx,Lung9,far_malignant_among_ligand_neighbors,50,1,APP-CD74,-0.6715005096709148,2
+He 2022,CosMx,Lung9,far_malignant_among_ligand_neighbors,50,1,CXCL12-CXCR4,1.1579588204909195,2
+He 2022,CosMx,Lung9,far_malignant_among_ligand_neighbors,50,2,APP-CD74,0.12932613654305924,2
+He 2022,CosMx,Lung9,far_malignant_among_ligand_neighbors,50,2,CXCL12-CXCR4,-0.4232829112857023,1
+He 2022,CosMx,Lung9,malignant_neighbor,20,1,APP-CD74,1.0406739981924595,2
+He 2022,CosMx,Lung9,malignant_neighbor,20,1,CXCL12-CXCR4,0.05537358950323812,2
+He 2022,CosMx,Lung9,malignant_neighbor,20,2,APP-CD74,2.7581328019923577,2
+He 2022,CosMx,Lung9,malignant_neighbor,20,2,CXCL12-CXCR4,0.18107530754120915,2
+He 2022,CosMx,Lung9,malignant_neighbor,35,1,APP-CD74,0.8815754352343164,2
+He 2022,CosMx,Lung9,malignant_neighbor,35,1,CXCL12-CXCR4,0.09276854068560048,2
+He 2022,CosMx,Lung9,malignant_neighbor,35,2,APP-CD74,1.3769595883924401,2
+He 2022,CosMx,Lung9,malignant_neighbor,35,2,CXCL12-CXCR4,-0.030710108885700915,2
+He 2022,CosMx,Lung9,malignant_neighbor,50,1,APP-CD74,0.20550082166379546,2
+He 2022,CosMx,Lung9,malignant_neighbor,50,1,CXCL12-CXCR4,-0.016520939865311002,2
+He 2022,CosMx,Lung9,malignant_neighbor,50,2,APP-CD74,-0.21316272756021215,2
+He 2022,CosMx,Lung9,malignant_neighbor,50,2,CXCL12-CXCR4,0.015126412066163164,2
+He 2022,CosMx,Lung9,near_ligand_far_malignant,20,1,APP-CD74,-0.46252645512672613,2
+He 2022,CosMx,Lung9,near_ligand_far_malignant,20,1,CXCL12-CXCR4,0.0798721699034605,2
+He 2022,CosMx,Lung9,near_ligand_far_malignant,20,2,APP-CD74,0.13865282617427516,2
+He 2022,CosMx,Lung9,near_ligand_far_malignant,20,2,CXCL12-CXCR4,-0.1537677738759174,2
+He 2022,CosMx,Lung9,near_ligand_far_malignant,35,1,APP-CD74,-1.0212736052291296,2
+He 2022,CosMx,Lung9,near_ligand_far_malignant,35,1,CXCL12-CXCR4,-0.08295885808481013,2
+He 2022,CosMx,Lung9,near_ligand_far_malignant,35,2,APP-CD74,-0.1820382913279077,2
+He 2022,CosMx,Lung9,near_ligand_far_malignant,35,2,CXCL12-CXCR4,0.020974491537216866,2
+He 2022,CosMx,Lung9,near_ligand_far_malignant,50,1,APP-CD74,-0.7124717505069289,2
+He 2022,CosMx,Lung9,near_ligand_far_malignant,50,1,CXCL12-CXCR4,0.2617966843168251,2
+He 2022,CosMx,Lung9,near_ligand_far_malignant,50,2,APP-CD74,-0.24039521831340172,2
+He 2022,CosMx,Lung9,near_ligand_far_malignant,50,2,CXCL12-CXCR4,-0.37795013805541594,2
+He 2022,CosMx,Lung9,proximity,20,1,APP-CD74,0.17765821117684683,2
+He 2022,CosMx,Lung9,proximity,20,1,CXCL12-CXCR4,-0.6593652911843936,2
+He 2022,CosMx,Lung9,proximity,20,2,APP-CD74,0.9408202579813829,2
+He 2022,CosMx,Lung9,proximity,20,2,CXCL12-CXCR4,0.4464770977068367,2
+He 2022,CosMx,Lung9,proximity,35,1,APP-CD74,0.43030135389331703,2
+He 2022,CosMx,Lung9,proximity,35,1,CXCL12-CXCR4,-1.2764409323345216,2
+He 2022,CosMx,Lung9,proximity,35,2,APP-CD74,0.7128873060056538,2
+He 2022,CosMx,Lung9,proximity,35,2,CXCL12-CXCR4,0.23310215376780086,2
+He 2022,CosMx,Lung9,proximity,50,1,APP-CD74,-0.019688532972411688,2
+He 2022,CosMx,Lung9,proximity,50,1,CXCL12-CXCR4,-0.7632853463749423,2
+He 2022,CosMx,Lung9,proximity,50,2,APP-CD74,0.5738648741967771,2
+He 2022,CosMx,Lung9,proximity,50,2,CXCL12-CXCR4,-0.6269143518443127,2
+He 2022,CosMx,Lung9,tumor_interior,35,1,APP-CD74,0.23355445136424846,2
+He 2022,CosMx,Lung9,tumor_interior,35,1,CXCL12-CXCR4,0.9210420613648691,2
+He 2022,CosMx,Lung9,tumor_interior,35,2,APP-CD74,1.1086904524146624,2
+He 2022,CosMx,Lung9,tumor_interior,35,2,CXCL12-CXCR4,3.929536938344539,2
